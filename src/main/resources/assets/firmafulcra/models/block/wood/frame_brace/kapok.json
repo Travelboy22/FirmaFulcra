@@ -1,6 +1,6 @@
 {
   "parent": "firmafulcra:block/template/frame_brace",
   "textures": {
-    "texture": "tfc:block/wood/planks/kapok"
+    "texture": "tfc:block/wood/sheet/kapok"
   }
 }

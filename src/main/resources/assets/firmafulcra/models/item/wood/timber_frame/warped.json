@@ -1,0 +1,7 @@
+{
+  "parent": "firmafulcra:block/template/frame_inventory",
+  "textures": {
+    "post": "beneath:block/wood/sheet/warped",
+    "beam": "beneath:block/wood/sheet/warped"
+  }
+}

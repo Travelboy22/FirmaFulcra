@@ -225,4 +225,28 @@ public class SupportGameTests {
             KindStatsManager.set(original);
         });
     }
+
+    /** Addon woods (ArborFirmaCraft, Beneath): frames exist only when the addon is loaded, and hold like TFC woods. */
+    @GameTest(template = T)
+    public static void addonWoodFrames(GameTestHelper h) {
+        floor(h);
+        boolean afc = net.neoforged.fml.ModList.get().isLoaded("afc");
+        boolean beneath = net.neoforged.fml.ModList.get().isLoaded("beneath");
+        check(h, FFItems.COMPAT_TIMBER_FRAMES.containsKey("baobab") == afc, "baobab frame registered only with ArborFirmaCraft");
+        check(h, FFItems.COMPAT_TIMBER_FRAMES.containsKey("crimson") == beneath, "crimson frame registered only with Beneath");
+        int z = 4;
+        for (String wood : FFItems.COMPAT_TIMBER_FRAMES.keySet()) {
+            if (!wood.equals("baobab") && !wood.equals("crimson")) continue;
+            Item frame = FFItems.COMPAT_TIMBER_FRAMES.get(wood).get();
+            use(h, frame, 16, new BlockPos(4, 1, z), Direction.UP);
+            use(h, frame, 16, new BlockPos(10, 1, z), Direction.UP);
+            check(h, use(h, frame, 16, new BlockPos(4, 5, z), Direction.EAST).consumesAction(), wood + " span of 5");
+            check(h, supported(h, 14, 7, z) && !supported(h, 15, 7, z), wood + " frame reach 5 around");
+            BlockState beam = h.getBlockState(new BlockPos(7, 5, z));
+            boolean burns = beam.isFlammable(h.getLevel(), h.absolutePos(new BlockPos(7, 5, z)), Direction.UP);
+            check(h, burns == wood.equals("baobab"), wood + (wood.equals("baobab") ? " should burn" : " is Nether wood and should not burn"));
+            z += 14;
+        }
+        h.succeed();
+    }
 }

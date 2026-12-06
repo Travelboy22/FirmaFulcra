@@ -60,7 +60,7 @@ def main():
     entry('overview', 'Beyond the Timber Beam', '%s:wood/timber_frame/oak' % NS, 0, [
         text('A $(l:core_mechanics/support_beams)Support Beam$() holds the rock in a $(bold)9 x 5 x 9$() area, its posts stand $(bold)3$() high and its beams span $(bold)5$() blocks. Deeper mines and bigger halls need more.$(br2)Each support on the next pages is listed in the same support data as the timber beam, so collapses respect it in exactly the same way.', 'Mine Supports'),
         text('$(li)$(thing)Timber Frame$(): posts 4, span 5, holds 2 up, 2 down, 5 around.$(li)$(thing)Masonry Arch$(): piers 5, span 7, holds 3 up, 2 down, 5 around.$(li)$(thing)Masonry Column$(): 8 high, the capital holds 4 up, 2 down, 3 around.$(li)$(thing)Wrought Iron Girder$(): posts 4, span 9, holds 2/2/6.$(li)$(thing)Steel Truss$(): posts 6, span 9 or 13, holds 3/3/8.$(li)$(thing)Roman Concrete$(): no posts, holds 4/2/6.', 'At a Glance'),
-        text('Every spanning support is placed like a timber beam. Use it on top of a block to raise its posts. Use it on the $(thing)side$() of a post to fill the gap to the next post in line, if that post is close enough. A span costs one item per block it fills.$(br2)Timber burns. Stone, iron and concrete do not.', 'Building'),
+        text('Every spanning support is placed like a timber beam. Use it on top of a block to raise its posts. Use it on the $(thing)side$() of a post to fill the gap to the next post in line, if that post is close enough. A span costs one item per block it fills.$(br2)Timber burns. Stone, iron and concrete do not, and neither do timber frames of $(thing)Crimson$() or $(thing)Warped$() wood from Beneath.', 'Building'),
     ])
 
     oak_post = '%s:wood/frame_post/oak' % NS

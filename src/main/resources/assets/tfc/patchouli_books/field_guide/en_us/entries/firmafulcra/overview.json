@@ -17,7 +17,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Every spanning support is placed like a timber beam. Use it on top of a block to raise its posts. Use it on the $(thing)side$() of a post to fill the gap to the next post in line, if that post is close enough. A span costs one item per block it fills.$(br2)Timber burns. Stone, iron and concrete do not.",
+      "text": "Every spanning support is placed like a timber beam. Use it on top of a block to raise its posts. Use it on the $(thing)side$() of a post to fill the gap to the next post in line, if that post is close enough. A span costs one item per block it fills.$(br2)Timber burns. Stone, iron and concrete do not, and neither do timber frames of $(thing)Crimson$() or $(thing)Warped$() wood from Beneath.",
       "title": "Building"
     }
   ]

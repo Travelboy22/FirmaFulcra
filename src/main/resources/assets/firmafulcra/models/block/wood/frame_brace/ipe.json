@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/frame_brace",
+  "textures": {
+    "texture": "afc:block/wood/sheet/ipe"
+  }
+}

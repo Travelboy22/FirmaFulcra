@@ -52,6 +52,7 @@ public class FirmaFulcra {
 
         modBus.addListener(this::registerCapabilities);
         modBus.addListener(this::registerPayloads);
+        modBus.addListener(this::addCompatPacks);
         NeoForge.EVENT_BUS.addListener(this::addReloadListeners);
         NeoForge.EVENT_BUS.addListener(this::syncData);
     }
@@ -63,6 +64,22 @@ public class FirmaFulcra {
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
         // Formwork takes concrete from buckets, TFC barrels' outputs, Create pipes and spouts
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FFBlockEntities.FORMWORK.get(), (be, side) -> be.tank());
+    }
+
+    /**
+     * Support data for addon woods lives in built-in datapacks ({@code resourcepacks/compat_<mod>}) that are only
+     * added when the addon is installed: TFC's support loader ignores {@code neoforge:conditions}, and a support
+     * file naming blocks that are not registered fails to load.
+     */
+    private void addCompatPacks(net.neoforged.neoforge.event.AddPackFindersEvent event) {
+        if (event.getPackType() != net.minecraft.server.packs.PackType.SERVER_DATA) return;
+        for (String mod : new String[] {"afc", "beneath"}) {
+            if (!net.neoforged.fml.ModList.get().isLoaded(mod)) continue;
+            event.addPackFinders(id("resourcepacks/compat_" + mod), net.minecraft.server.packs.PackType.SERVER_DATA,
+                net.minecraft.network.chat.Component.literal("Firma Fulcra: " + mod + " woods"),
+                net.minecraft.server.packs.repository.PackSource.BUILT_IN, true,
+                net.minecraft.server.packs.repository.Pack.Position.TOP);
+        }
     }
 
     private void registerPayloads(RegisterPayloadHandlersEvent event) {

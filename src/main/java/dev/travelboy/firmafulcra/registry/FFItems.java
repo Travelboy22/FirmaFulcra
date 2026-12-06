@@ -27,6 +27,8 @@ public final class FFItems {
 
     public static final Map<Wood, DeferredItem<SpanSupportItem>> TIMBER_FRAMES = new EnumMap<>(Wood.class);
     public static final Map<Wood, DeferredItem<TooltipBlockItem>> FRAME_BRACES = new EnumMap<>(Wood.class);
+    public static final Map<String, DeferredItem<SpanSupportItem>> COMPAT_TIMBER_FRAMES = new java.util.LinkedHashMap<>();
+    public static final Map<String, DeferredItem<TooltipBlockItem>> COMPAT_FRAME_BRACES = new java.util.LinkedHashMap<>();
     public static final Map<Rock, DeferredItem<ColumnItem>> COLUMNS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredItem<ColumnItem>> CAPITALS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredItem<ArchItem>> ARCH_STONES = new EnumMap<>(Rock.class);
@@ -38,6 +40,13 @@ public final class FFItems {
                 FFBlocks.FRAME_POSTS.get(wood).get(), Kind.TIMBER_FRAME, FFBlocks.FRAME_BEAMS.get(wood), new Item.Properties())));
             FRAME_BRACES.put(wood, ITEMS.register("wood/frame_brace/" + w, () -> new TooltipBlockItem(
                 FFBlocks.FRAME_BRACES.get(wood).get(), "firmafulcra.tooltip.brace", new Item.Properties())));
+        }
+        for (CompatWoods.Entry e : CompatWoods.loaded()) {
+            String w = e.wood();
+            COMPAT_TIMBER_FRAMES.put(w, ITEMS.register("wood/timber_frame/" + w, () -> new SpanSupportItem(
+                FFBlocks.COMPAT_FRAME_POSTS.get(w).get(), Kind.TIMBER_FRAME, FFBlocks.COMPAT_FRAME_BEAMS.get(w), new Item.Properties())));
+            COMPAT_FRAME_BRACES.put(w, ITEMS.register("wood/frame_brace/" + w, () -> new TooltipBlockItem(
+                FFBlocks.COMPAT_FRAME_BRACES.get(w).get(), "firmafulcra.tooltip.brace", new Item.Properties())));
         }
         for (Rock rock : Rock.VALUES) {
             String r = rock.getSerializedName();

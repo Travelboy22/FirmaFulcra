@@ -39,6 +39,10 @@ public final class FFBlocks {
     public static final Map<Wood, DeferredBlock<KindPostBlock>> FRAME_POSTS = new EnumMap<>(Wood.class);
     public static final Map<Wood, DeferredBlock<KindBeamBlock>> FRAME_BEAMS = new EnumMap<>(Wood.class);
     public static final Map<Wood, DeferredBlock<FrameBraceBlock>> FRAME_BRACES = new EnumMap<>(Wood.class);
+    /** Timber frames for addon woods (see {@link CompatWoods}), keyed by wood name; empty when no addon is installed. */
+    public static final Map<String, DeferredBlock<KindPostBlock>> COMPAT_FRAME_POSTS = new java.util.LinkedHashMap<>();
+    public static final Map<String, DeferredBlock<KindBeamBlock>> COMPAT_FRAME_BEAMS = new java.util.LinkedHashMap<>();
+    public static final Map<String, DeferredBlock<FrameBraceBlock>> COMPAT_FRAME_BRACES = new java.util.LinkedHashMap<>();
     public static final Map<Rock, DeferredBlock<ColumnBlock>> COLUMNS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredBlock<CapitalBlock>> CAPITALS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredBlock<ArchBlock>> ARCHES = new EnumMap<>(Rock.class);
@@ -52,6 +56,15 @@ public final class FFBlocks {
                 () -> new KindBeamBlock(Kind.TIMBER_FRAME, FFItems.TIMBER_FRAMES.get(wood), woodProps(wood))));
             FRAME_BRACES.put(wood, BLOCKS.register("wood/frame_brace/" + w,
                 () -> new FrameBraceBlock(woodProps(wood))));
+        }
+        for (CompatWoods.Entry e : CompatWoods.loaded()) {
+            String w = e.wood();
+            COMPAT_FRAME_POSTS.put(w, BLOCKS.register("wood/frame_post/" + w,
+                () -> new KindPostBlock(Kind.TIMBER_FRAME, compatWoodProps(e))));
+            COMPAT_FRAME_BEAMS.put(w, BLOCKS.register("wood/frame_beam/" + w,
+                () -> new KindBeamBlock(Kind.TIMBER_FRAME, FFItems.COMPAT_TIMBER_FRAMES.get(w), compatWoodProps(e))));
+            COMPAT_FRAME_BRACES.put(w, BLOCKS.register("wood/frame_brace/" + w,
+                () -> new FrameBraceBlock(compatWoodProps(e))));
         }
         for (Rock rock : Rock.VALUES) {
             String r = rock.getSerializedName();
@@ -82,6 +95,12 @@ public final class FFBlocks {
 
     private static ExtendedProperties woodProps(Wood wood) {
         return ExtendedProperties.of(wood.woodColor()).strength(1.5F).sound(SoundType.WOOD).noOcclusion().flammableLikeLogs();
+    }
+
+    private static ExtendedProperties compatWoodProps(CompatWoods.Entry e) {
+        ExtendedProperties p = ExtendedProperties.of(e.flammable() ? MapColor.WOOD : MapColor.CRIMSON_STEM)
+            .strength(1.5F).sound(e.flammable() ? SoundType.WOOD : SoundType.NETHER_WOOD).noOcclusion();
+        return e.flammable() ? p.flammableLikeLogs() : p;
     }
 
     private static BlockBehaviour.Properties stoneProps(Rock rock) {

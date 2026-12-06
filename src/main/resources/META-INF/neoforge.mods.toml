@@ -48,3 +48,17 @@ type="optional"
 versionRange="[1.1.0,)"
 ordering="NONE"
 side="CLIENT"
+
+[[dependencies.firmafulcra]]
+modId="afc"
+type="optional"
+versionRange="[2.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.firmafulcra]]
+modId="beneath"
+type="optional"
+versionRange="[2.0,)"
+ordering="NONE"
+side="BOTH"

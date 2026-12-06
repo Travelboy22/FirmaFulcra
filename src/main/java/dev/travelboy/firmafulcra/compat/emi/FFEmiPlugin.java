@@ -27,7 +27,7 @@ import dev.travelboy.firmafulcra.registry.FFItems;
 public class FFEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
-        info(registry, Kind.TIMBER_FRAME, all(FFItems.TIMBER_FRAMES.values(), FFItems.FRAME_BRACES.values()));
+        info(registry, Kind.TIMBER_FRAME, all(FFItems.TIMBER_FRAMES.values(), FFItems.COMPAT_TIMBER_FRAMES.values(), FFItems.FRAME_BRACES.values(), FFItems.COMPAT_FRAME_BRACES.values()));
         info(registry, Kind.MASONRY_ARCH, all(FFItems.ARCH_STONES.values()));
         info(registry, Kind.MASONRY_COLUMN, all(FFItems.COLUMNS.values(), FFItems.CAPITALS.values()));
         info(registry, Kind.WROUGHT_IRON_GIRDER, List.of(EmiStack.of(FFItems.WROUGHT_IRON_GIRDER.get())));

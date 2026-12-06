@@ -1,6 +1,6 @@
 {
   "parent": "firmafulcra:block/template/frame_beam",
   "textures": {
-    "beam": "tfc:block/wood/planks/pine"
+    "beam": "tfc:block/wood/sheet/pine"
   }
 }

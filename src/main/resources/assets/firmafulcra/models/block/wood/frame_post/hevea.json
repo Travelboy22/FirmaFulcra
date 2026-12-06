@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/frame_post",
+  "textures": {
+    "post": "afc:block/wood/sheet/hevea"
+  }
+}

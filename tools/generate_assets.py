@@ -16,6 +16,10 @@ WOODS = ['acacia', 'ash', 'aspen', 'birch', 'blackwood', 'chestnut', 'douglas_fi
 ROCKS = ['granite', 'diorite', 'gabbro', 'shale', 'claystone', 'limestone', 'conglomerate', 'dolomite', 'chert',
          'chalk', 'tuff', 'rhyolite', 'basalt', 'andesite', 'dacite', 'quartzite', 'slate', 'phyllite', 'schist',
          'gneiss', 'marble']
+# Woods from TFC addons: (mod id, wood). Their blocks exist only when the addon is installed (CompatWoods.java),
+# so their recipes, loot tables and support data carry a neoforge:mod_loaded condition.
+COMPAT = [('afc', w) for w in ['araucaria', 'baobab', 'beech', 'cypress', 'eucalyptus', 'fig', 'ginkgo', 'hevea', 'ipe',
+                               'ironwood', 'mahoe', 'mahogany', 'teak', 'tualang']] + [('beneath', 'crimson'), ('beneath', 'warped')]
 FACES = ['north', 'east', 'south', 'west', 'up', 'down']
 
 lang = {}
@@ -69,7 +73,14 @@ def parent_models():
                                    'textures': {'particle': '#texture'},
                                    'elements': [{'from': [6, 12.5, -3.3], 'to': [10, 15.5, 19.3],
                                                  'rotation': {'angle': 45, 'axis': 'x', 'origin': [8, 14, 8], 'rescale': True},
-                                                 'faces': {d: {'texture': '#texture'} for d in FACES}}]})
+                                                 # explicit UVs: the plank reaches past the block edges, and
+                                                 # default UVs there would sample other textures in the atlas
+                                                 'faces': {'up': {'texture': '#texture', 'uv': [6, 0, 10, 16]},
+                                                           'down': {'texture': '#texture', 'uv': [6, 0, 10, 16]},
+                                                           'east': {'texture': '#texture', 'uv': [0, 6, 16, 9]},
+                                                           'west': {'texture': '#texture', 'uv': [0, 6, 16, 9]},
+                                                           'north': {'texture': '#texture', 'uv': [6, 0, 10, 3]},
+                                                           'south': {'texture': '#texture', 'uv': [6, 13, 10, 16]}}}]})
     write(m + 'column.json', {'parent': 'block/block', 'textures': {'particle': '#side'},
                               'elements': [{'from': [2, 0, 2], 'to': [14, 16, 14], 'faces': {
                                   'north': {'texture': '#side'}, 'east': {'texture': '#side'}, 'south': {'texture': '#side'},
@@ -97,13 +108,17 @@ def multipart(center, conn):
     ]}
 
 
-def loot(block_path, item):
-    write('data/%s/loot_table/blocks/%s.json' % (NS, block_path), {
+def cond(mod):
+    return {'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': mod}]} if mod else {}
+
+
+def loot(block_path, item, mod=None):
+    write('data/%s/loot_table/blocks/%s.json' % (NS, block_path), {**cond(mod),
         'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item}],
                                               'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 
 
-def post_beam(post_path, beam_path, item_path, shape, post_tex, beam_tex):
+def post_beam(post_path, beam_path, item_path, shape, post_tex, beam_tex, mod=None):
     t = 'assets/%s/' % NS
     write(t + 'models/block/%s.json' % post_path, model('%s:block/template/%s_post' % (NS, shape), post=post_tex))
     write(t + 'models/block/%s.json' % beam_path, model('%s:block/template/%s_beam' % (NS, shape), beam=beam_tex))
@@ -111,8 +126,8 @@ def post_beam(post_path, beam_path, item_path, shape, post_tex, beam_tex):
     write(t + 'blockstates/%s.json' % post_path, multipart('%s:block/%s' % (NS, post_path), '%s:block/%s_connection' % (NS, beam_path)))
     write(t + 'blockstates/%s.json' % beam_path, multipart('%s:block/%s' % (NS, beam_path), '%s:block/%s_connection' % (NS, beam_path)))
     write(t + 'models/item/%s.json' % item_path, model('%s:block/template/%s_inventory' % (NS, shape), post=post_tex, beam=beam_tex))
-    loot(post_path, '%s:%s' % (NS, item_path))
-    loot(beam_path, '%s:%s' % (NS, item_path))
+    loot(post_path, '%s:%s' % (NS, item_path), mod)
+    loot(beam_path, '%s:%s' % (NS, item_path), mod)
 
 
 def recipe(path, data):
@@ -136,29 +151,32 @@ def main():
                                'wrought_iron_girder', 'steel_truss', 'roman_concrete_vault']}
     axe, pick, all_supports = [], [], []
 
-    for w in WOODS:
-        planks = 'tfc:block/wood/planks/%s' % w
-        log = 'tfc:block/wood/log/%s' % w
-        post_beam('wood/frame_post/' + w, 'wood/frame_beam/' + w, 'wood/timber_frame/' + w, 'frame', log, planks)
+    for tex_ns, w, mod in [('tfc', w, None) for w in WOODS] + [(m, w, m) for m, w in COMPAT]:
+        # the planed-wood "sheet" texture TFC and its addons use for their own supports, on posts, beams and braces
+        sheet = '%s:block/wood/sheet/%s' % (tex_ns, w)
+        post_beam('wood/frame_post/' + w, 'wood/frame_beam/' + w, 'wood/timber_frame/' + w, 'frame', sheet, sheet, mod)
         brace = 'wood/frame_brace/' + w
-        write(t + 'models/block/%s.json' % brace, model('%s:block/template/frame_brace' % NS, texture=planks))
+        write(t + 'models/block/%s.json' % brace, model('%s:block/template/frame_brace' % NS, texture=sheet))
         write(t + 'blockstates/%s.json' % brace, {'variants': {
             'facing=%s' % f: ({'model': '%s:block/%s' % (NS, brace), 'y': r} if r else {'model': '%s:block/%s' % (NS, brace)})
             for f, r in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]}})
         write(t + 'models/item/%s.json' % brace, {'parent': '%s:block/%s' % (NS, brace)})
-        loot(brace, '%s:%s' % (NS, brace))
-        support['timber_frame_beam'].append('%s:wood/frame_beam/%s' % (NS, w))
-        support['timber_frame_brace'].append('%s:%s' % (NS, brace))
+        loot(brace, '%s:%s' % (NS, brace), mod)
+        key = 'timber_frame_beam' if mod is None else 'timber_frame_beam_' + mod
+        bkey = 'timber_frame_brace' if mod is None else 'timber_frame_brace_' + mod
+        support.setdefault(key, []).append('%s:wood/frame_beam/%s' % (NS, w))
+        support.setdefault(bkey, []).append('%s:%s' % (NS, brace))
         for p in ['wood/frame_post/', 'wood/frame_beam/', 'wood/frame_brace/']:
-            axe.append('%s:%s%s' % (NS, p, w))
+            bid = '%s:%s%s' % (NS, p, w)
+            axe.append(bid if mod is None else {'id': bid, 'required': False})
         name = title(w)
         lang['block.%s.wood.frame_post.%s' % (NS, w)] = '%s Timber Frame Post' % name
         lang['block.%s.wood.frame_beam.%s' % (NS, w)] = '%s Timber Frame Beam' % name
         lang['block.%s.wood.frame_brace.%s' % (NS, w)] = '%s Frame Brace' % name
         lang['item.%s.wood.timber_frame.%s' % (NS, w)] = '%s Timber Frame' % name
-        L, R = {'item': 'tfc:wood/lumber/' + w}, {'tag': 'c:rods/copper'}
-        recipe('crafting/wood/timber_frame/' + w, shaped(['LRL', 'L L'], {'L': L, 'R': R}, '%s:wood/timber_frame/%s' % (NS, w), 4))
-        recipe('crafting/wood/frame_brace/' + w, shaped([' L', 'RL'], {'L': L, 'R': R}, '%s:wood/frame_brace/%s' % (NS, w), 2))
+        L, R = {'item': '%s:wood/lumber/%s' % (tex_ns, w)}, {'tag': 'c:rods/copper'}
+        recipe('crafting/wood/timber_frame/' + w, {**cond(mod), **shaped(['LRL', 'L L'], {'L': L, 'R': R}, '%s:wood/timber_frame/%s' % (NS, w), 4)})
+        recipe('crafting/wood/frame_brace/' + w, {**cond(mod), **shaped([' L', 'RL'], {'L': L, 'R': R}, '%s:wood/frame_brace/%s' % (NS, w), 2)})
 
     for r in ROCKS:
         smooth = 'tfc:block/rock/smooth/%s' % r
@@ -244,10 +262,18 @@ def main():
              'masonry_capital': (4, 2, 3), 'wrought_iron_girder': (2, 2, 6), 'steel_truss': (3, 3, 8),
              'roman_concrete_vault': (4, 2, 6)}
     for name, blocks in support.items():
-        up, down, hor = reach[name]
-        write('data/%s/tfc/support/%s.json' % (NS, name), {'ingredient': blocks, 'support_up': up,
-                                                           'support_down': down, 'support_horizontal': hor})
-        all_supports += blocks
+        mod = 'afc' if name.endswith('_afc') else ('beneath' if name.endswith('_beneath') else None)
+        base = name[:-len('_' + mod)] if mod else name
+        up, down, hor = reach[base]
+        # TFC's support loader ignores neoforge:conditions, so addon woods go in a built-in datapack that
+        # FirmaFulcra enables only when that addon is installed (resourcepacks/compat_<mod>)
+        prefix = '' if mod is None else 'resourcepacks/compat_%s/' % mod
+        write(prefix + 'data/%s/tfc/support/%s.json' % (NS, name), {'ingredient': blocks, 'support_up': up,
+                                                                    'support_down': down, 'support_horizontal': hor})
+        if mod:
+            write('resourcepacks/compat_%s/pack.mcmeta' % mod, {'pack': {'pack_format': 48,
+                  'description': 'Firma Fulcra support data for %s woods' % mod}})
+        all_supports += blocks if mod is None else [{'id': b, 'required': False} for b in blocks]
 
     # support kind data: building numbers
     kinds = {'timber_frame': {'post_height': 4, 'span': 5}, 'masonry_arch': {'post_height': 5, 'span': 7},

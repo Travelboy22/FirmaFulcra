@@ -1,6 +1,6 @@
 {
   "parent": "firmafulcra:block/template/frame_brace",
   "textures": {
-    "texture": "tfc:block/wood/planks/ash"
+    "texture": "tfc:block/wood/sheet/ash"
   }
 }

@@ -1,3 +1,18 @@
+# Firma Fulcra 1.0.1 for Minecraft 1.21.1 (NeoForge)
+
+## New
+- Timber frames and frame braces in the woods of ArborFirmaCraft (araucaria, baobab, beech, cypress, eucalyptus, fig, ginkgo, hevea, ipe, ironwood, mahoe, mahogany, teak, tualang) and Beneath (crimson, warped). Same numbers as the TFC woods: posts 4, span 5, holds 2/2/5, braces 1/2/4.
+- Crimson and warped frames do not burn, like vanilla Nether wood. The other woods burn like TFC's supports.
+
+## Fixed
+- Frame braces showed see-through gaps and stray pink and green pixels at their ends: the tilted plank had no texture coordinates past the block edge. They now have explicit UVs.
+- Timber frame posts, beams and braces all use the wood's planed "sheet" texture, as TFC and ArborFirmaCraft supports do. Before, posts used bark and beams used planks, so smooth-barked woods such as baobab looked like stone posts under a wooden beam.
+
+## How it works
+- The blocks and items (`firmafulcra:wood/timber_frame/<wood>`, `wood/frame_post/<wood>`, `wood/frame_beam/<wood>`, `wood/frame_brace/<wood>`) are registered only when `afc` or `beneath` is installed, so the mod still runs without them.
+- Their recipes use the addon's own lumber (`afc:wood/lumber/<wood>`, `beneath:wood/lumber/<wood>`) and, like their loot tables, carry a `neoforge:mod_loaded` condition. Block tag entries are optional.
+- Their TFC support data lives in built-in datapacks (`resourcepacks/compat_afc`, `resourcepacks/compat_beneath`) that are added only when the addon is installed, because TFC's support loader does not read load conditions. To change their reach, override `data/firmafulcra/tfc/support/timber_frame_beam_afc.json` (and `_brace_afc`, `_beam_beneath`, `_brace_beneath`).
+
 # Firma Fulcra 1.0.0 for Minecraft 1.21.1 (NeoForge)
 
 First release. Requires TerraFirmaCraft 4.2.16 or newer.

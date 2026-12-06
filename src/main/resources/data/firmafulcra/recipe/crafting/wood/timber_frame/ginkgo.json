@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "afc"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LRL",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "afc:wood/lumber/ginkgo"
+    },
+    "R": {
+      "tag": "c:rods/copper"
+    }
+  },
+  "result": {
+    "id": "firmafulcra:wood/timber_frame/ginkgo",
+    "count": 4
+  }
+}

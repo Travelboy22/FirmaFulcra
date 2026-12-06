@@ -1,0 +1,21 @@
+{
+  "ingredient": [
+    "firmafulcra:wood/frame_brace/araucaria",
+    "firmafulcra:wood/frame_brace/baobab",
+    "firmafulcra:wood/frame_brace/beech",
+    "firmafulcra:wood/frame_brace/cypress",
+    "firmafulcra:wood/frame_brace/eucalyptus",
+    "firmafulcra:wood/frame_brace/fig",
+    "firmafulcra:wood/frame_brace/ginkgo",
+    "firmafulcra:wood/frame_brace/hevea",
+    "firmafulcra:wood/frame_brace/ipe",
+    "firmafulcra:wood/frame_brace/ironwood",
+    "firmafulcra:wood/frame_brace/mahoe",
+    "firmafulcra:wood/frame_brace/mahogany",
+    "firmafulcra:wood/frame_brace/teak",
+    "firmafulcra:wood/frame_brace/tualang"
+  ],
+  "support_up": 1,
+  "support_down": 2,
+  "support_horizontal": 4
+}

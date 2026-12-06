@@ -1,7 +1,7 @@
 {
   "parent": "firmafulcra:block/template/frame_inventory",
   "textures": {
-    "post": "tfc:block/wood/log/willow",
-    "beam": "tfc:block/wood/planks/willow"
+    "post": "tfc:block/wood/sheet/willow",
+    "beam": "tfc:block/wood/sheet/willow"
   }
 }

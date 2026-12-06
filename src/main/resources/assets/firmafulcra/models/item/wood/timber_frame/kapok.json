@@ -1,7 +1,7 @@
 {
   "parent": "firmafulcra:block/template/frame_inventory",
   "textures": {
-    "post": "tfc:block/wood/log/kapok",
-    "beam": "tfc:block/wood/planks/kapok"
+    "post": "tfc:block/wood/sheet/kapok",
+    "beam": "tfc:block/wood/sheet/kapok"
   }
 }

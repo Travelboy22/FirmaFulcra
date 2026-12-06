@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/frame_connection",
+  "textures": {
+    "beam": "afc:block/wood/sheet/mahoe"
+  }
+}

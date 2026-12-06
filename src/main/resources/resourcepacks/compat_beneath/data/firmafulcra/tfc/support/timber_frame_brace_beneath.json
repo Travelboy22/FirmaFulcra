@@ -1,0 +1,9 @@
+{
+  "ingredient": [
+    "firmafulcra:wood/frame_brace/crimson",
+    "firmafulcra:wood/frame_brace/warped"
+  ],
+  "support_up": 1,
+  "support_down": 2,
+  "support_horizontal": 4
+}

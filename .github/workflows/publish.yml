@@ -47,4 +47,6 @@ jobs:
             terrafirmacraft(required)
             jade(optional)
             emi(optional)
+            arborfirmacraft(optional)
+            beneath(optional)
             kubejs(optional)

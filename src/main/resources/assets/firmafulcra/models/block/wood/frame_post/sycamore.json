@@ -1,6 +1,6 @@
 {
   "parent": "firmafulcra:block/template/frame_post",
   "textures": {
-    "post": "tfc:block/wood/log/sycamore"
+    "post": "tfc:block/wood/sheet/sycamore"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "firmafulcra:block/wood/frame_brace/baobab"
+    },
+    "facing=east": {
+      "model": "firmafulcra:block/wood/frame_brace/baobab",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "firmafulcra:block/wood/frame_brace/baobab",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "firmafulcra:block/wood/frame_brace/baobab",
+      "y": 270
+    }
+  }
+}
