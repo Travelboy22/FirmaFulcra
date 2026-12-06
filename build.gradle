@@ -1,0 +1,79 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = "${mod_version}+${minecraft_version}"
+group = 'dev.travelboy.firmafulcra'
+base.archivesName = mod_id
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+sourceSets {
+    // Dev-only GameTests (runGameTestServer); never part of the mod jar.
+    gametest {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
+repositories {
+    // TerraFirmaCraft, Patchouli, EMI, Jade and KubeJS come from Modrinth's maven
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // TerraFirmaCraft: required. Reach is TFC's own Support data; the blocks extend TFC's support blocks.
+    implementation "maven.modrinth:terrafirmacraft:${tfc_version}"
+    // Patchouli: TFC needs it; our field guide pages are added to TFC's book.
+    implementation "maven.modrinth:patchouli:${patchouli_version}"
+
+    // Optional integrations, compiled against but never required at runtime
+    compileOnly "maven.modrinth:emi:${emi_version}"
+    compileOnly "maven.modrinth:jade:${jade_version}"
+    // Dev client: EMI, Jade and the pack's TFC Support Indicator, so all three can be checked in game
+    runtimeOnly "maven.modrinth:emi:${emi_version}"
+    runtimeOnly "maven.modrinth:jade:${jade_version}"
+    runtimeOnly "maven.modrinth:tfc-support-indicator:${support_indicator_version}"
+
+    // Testing the KubeJS events in the dev client: gradlew runClient -PwithKubeJS
+    if (project.hasProperty('withKubeJS')) {
+        runtimeOnly "maven.modrinth:kubejs:${kubejs_version}"
+        runtimeOnly "maven.modrinth:rhino:${rhino_version}"
+    }
+}
+
+neoForge {
+    version = project.neo_version
+    addModdingDependenciesTo sourceSets.gametest
+
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
+        gameTestServer {
+            type = 'gameTestServer'
+            sourceSet = sourceSets.gametest
+            gameDirectory = project.file('run-gametest')
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'firmafulcra'
+        }
+        configureEach { logLevel = org.slf4j.event.Level.INFO }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.gametest
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def props = [mod_version: mod_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

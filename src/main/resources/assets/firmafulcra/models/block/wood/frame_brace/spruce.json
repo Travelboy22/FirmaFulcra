@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/frame_brace",
+  "textures": {
+    "texture": "tfc:block/wood/planks/spruce"
+  }
+}

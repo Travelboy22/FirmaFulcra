@@ -1,0 +1,8 @@
+{
+  "parent": "firmafulcra:block/template/capital",
+  "textures": {
+    "side": "tfc:block/rock/smooth/rhyolite",
+    "end": "tfc:block/rock/smooth/rhyolite",
+    "top": "tfc:block/rock/bricks/rhyolite"
+  }
+}

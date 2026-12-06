@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=false": {
+      "model": "firmafulcra:block/formwork"
+    },
+    "filled=true": {
+      "model": "firmafulcra:block/formwork_filled"
+    }
+  }
+}

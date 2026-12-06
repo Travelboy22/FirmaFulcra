@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/arch_3",
+  "textures": {
+    "texture": "tfc:block/rock/bricks/tuff"
+  }
+}

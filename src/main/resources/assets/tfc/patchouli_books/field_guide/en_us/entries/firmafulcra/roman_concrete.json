@@ -1,0 +1,71 @@
+{
+  "name": "Roman Concrete",
+  "category": "tfc:firmafulcra",
+  "icon": "firmafulcra:roman_concrete_vault",
+  "sortnum": 5,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/concrete_mix",
+      "text": "$(thing)Opus caementicium$(). Mortar, lime, sand and a pozzolana such as $(thing)Wood Ash$() make the dry mix.",
+      "title": "Concrete Mix"
+    },
+    {
+      "type": "tfc:instant_barrel_recipe",
+      "recipe": "firmafulcra:barrel/roman_concrete",
+      "text": "Stir the mix into a barrel of water: each mix makes 250 mB of $(thing)Roman Concrete$(). Carry it in a bucket."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/formwork",
+      "text": "Pour a full bucket into $(thing)Formwork$(). The wet concrete then needs a day to cure, even while you are away.",
+      "title": "Formwork"
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "text": "Formwork filled with concrete, and the cured vault.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "FFF"
+            ],
+            [
+              "F0F"
+            ],
+            [
+              "FFF"
+            ]
+          ],
+          "mapping": {
+            "F": "firmafulcra:formwork[filled=true]",
+            "0": "firmafulcra:formwork[filled=true]"
+          }
+        },
+        {
+          "pattern": [
+            [
+              "VVV"
+            ],
+            [
+              "V0V"
+            ],
+            [
+              "VVV"
+            ]
+          ],
+          "mapping": {
+            "V": "firmafulcra:roman_concrete_vault",
+            "0": "firmafulcra:roman_concrete_vault"
+          }
+        }
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Cured, the formwork comes loose and the block becomes a $(thing)Roman Concrete Vault$(). A vault needs no posts at all and holds 4 up, 2 down and 6 around.$(br2)A vault cannot be taken down and used again: breaking it leaves nothing.",
+      "title": "The Vault"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "name": "Masonry Arches and Columns",
+  "category": "tfc:firmafulcra",
+  "icon": "firmafulcra:rock/capital/granite",
+  "sortnum": 2,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/rock/column/granite",
+      "text": "Column drums are made from bricks and $(thing)Mortar$(). Stack them one at a time, up to $(bold)8$() high.",
+      "title": "Column Drums"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/rock/capital/granite",
+      "text": "A $(thing)Capital$() crowns a column. Only the capital supports, but it reaches $(bold)4$() blocks up, good for tall chambers and stopes.",
+      "title": "Capital"
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "text": "A column with its capital.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "C"
+            ],
+            [
+              "D"
+            ],
+            [
+              "D"
+            ],
+            [
+              "D"
+            ],
+            [
+              "D"
+            ],
+            [
+              "0"
+            ]
+          ],
+          "mapping": {
+            "C": "firmafulcra:rock/capital/granite",
+            "D": "firmafulcra:rock/column/granite",
+            "0": "tfc:rock/raw/andesite"
+          }
+        }
+      ]
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/rock/arch_stones/granite",
+      "text": "Use $(thing)Arch Stones$() on the side of a column or capital to build a whole arch to the next pier in line, up to $(bold)7$() blocks away. Piers may be $(bold)5$() high.",
+      "title": "Arch Stones"
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "text": "An arch between two piers. It holds 3 up, 2 down and 5 around.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "D3218123D"
+            ],
+            [
+              "D       D"
+            ],
+            [
+              "D       D"
+            ],
+            [
+              "GGGG0GGGG"
+            ]
+          ],
+          "mapping": {
+            "D": "firmafulcra:rock/column/granite",
+            "3": "firmafulcra:rock/arch/granite[axis=x,depth=3]",
+            "2": "firmafulcra:rock/arch/granite[axis=x,depth=2]",
+            "1": "firmafulcra:rock/arch/granite[axis=x,depth=1]",
+            "8": "firmafulcra:rock/arch/granite[axis=x,depth=0]",
+            "G": "tfc:rock/raw/andesite",
+            "0": "tfc:rock/raw/andesite"
+          }
+        }
+      ]
+    },
+    {
+      "type": "patchouli:text",
+      "text": "An arch must stay closed. If a stone or a pier is taken out, the whole arch falls as loose bricks, and so does the rock it was holding if a collapse starts. Never mine out a pier under a working arch.",
+      "title": "Keep It Closed"
+    }
+  ]
+}

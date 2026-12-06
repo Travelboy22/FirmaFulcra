@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "firmafulcra:block/wood/frame_brace/douglas_fir"
+    },
+    "facing=east": {
+      "model": "firmafulcra:block/wood/frame_brace/douglas_fir",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "firmafulcra:block/wood/frame_brace/douglas_fir",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "firmafulcra:block/wood/frame_brace/douglas_fir",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/girder_connection",
+  "textures": {
+    "beam": "firmafulcra:block/wrought_iron_girder"
+  }
+}

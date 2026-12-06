@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "MCM"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/conglomerate"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    },
+    "C": {
+      "item": "firmafulcra:rock/column/conglomerate"
+    }
+  },
+  "result": {
+    "id": "firmafulcra:rock/capital/conglomerate",
+    "count": 1
+  }
+}

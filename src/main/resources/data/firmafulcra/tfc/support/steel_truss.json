@@ -1,0 +1,8 @@
+{
+  "ingredient": [
+    "firmafulcra:steel_truss"
+  ],
+  "support_up": 3,
+  "support_down": 3,
+  "support_horizontal": 8
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "firmafulcra:block/wood/frame_brace/pine"
+    },
+    "facing=east": {
+      "model": "firmafulcra:block/wood/frame_brace/pine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "firmafulcra:block/wood/frame_brace/pine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "firmafulcra:block/wood/frame_brace/pine",
+      "y": 270
+    }
+  }
+}

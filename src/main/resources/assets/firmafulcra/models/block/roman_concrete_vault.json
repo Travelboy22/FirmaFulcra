@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "firmafulcra:block/roman_concrete_vault"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "firmafulcra:block/template/girder_inventory",
+  "textures": {
+    "post": "firmafulcra:block/wrought_iron_post",
+    "beam": "firmafulcra:block/wrought_iron_girder"
+  }
+}

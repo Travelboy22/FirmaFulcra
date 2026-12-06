@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BMB",
+    "B B"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/slate"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    }
+  },
+  "result": {
+    "id": "firmafulcra:rock/arch_stones/slate",
+    "count": 3
+  }
+}

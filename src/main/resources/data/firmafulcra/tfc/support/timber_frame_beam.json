@@ -1,0 +1,27 @@
+{
+  "ingredient": [
+    "firmafulcra:wood/frame_beam/acacia",
+    "firmafulcra:wood/frame_beam/ash",
+    "firmafulcra:wood/frame_beam/aspen",
+    "firmafulcra:wood/frame_beam/birch",
+    "firmafulcra:wood/frame_beam/blackwood",
+    "firmafulcra:wood/frame_beam/chestnut",
+    "firmafulcra:wood/frame_beam/douglas_fir",
+    "firmafulcra:wood/frame_beam/hickory",
+    "firmafulcra:wood/frame_beam/kapok",
+    "firmafulcra:wood/frame_beam/mangrove",
+    "firmafulcra:wood/frame_beam/maple",
+    "firmafulcra:wood/frame_beam/oak",
+    "firmafulcra:wood/frame_beam/palm",
+    "firmafulcra:wood/frame_beam/pine",
+    "firmafulcra:wood/frame_beam/rosewood",
+    "firmafulcra:wood/frame_beam/sequoia",
+    "firmafulcra:wood/frame_beam/spruce",
+    "firmafulcra:wood/frame_beam/sycamore",
+    "firmafulcra:wood/frame_beam/white_cedar",
+    "firmafulcra:wood/frame_beam/willow"
+  ],
+  "support_up": 2,
+  "support_down": 2,
+  "support_horizontal": 5
+}

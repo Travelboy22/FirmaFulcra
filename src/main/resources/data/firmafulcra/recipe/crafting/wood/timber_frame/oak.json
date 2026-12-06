@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LRL",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/lumber/oak"
+    },
+    "R": {
+      "tag": "c:rods/copper"
+    }
+  },
+  "result": {
+    "id": "firmafulcra:wood/timber_frame/oak",
+    "count": 4
+  }
+}

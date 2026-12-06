@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    " L",
+    "RL"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/lumber/rosewood"
+    },
+    "R": {
+      "tag": "c:rods/copper"
+    }
+  },
+  "result": {
+    "id": "firmafulcra:wood/frame_brace/rosewood",
+    "count": 2
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "firmafulcra:block/template/truss_inventory",
+  "textures": {
+    "post": "firmafulcra:block/steel_post",
+    "beam": "firmafulcra:block/steel_truss"
+  }
+}

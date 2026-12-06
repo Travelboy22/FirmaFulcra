@@ -1,0 +1,277 @@
+"""Generates Firma Fulcra's JSON resources: blockstates, models, loot tables, recipes, tags, TFC support data,
+support kind data and the English lang file. Run from the repo root: python tools/generate_assets.py
+
+Wood and rock lists match TFC 4.2.16's Wood and Rock enums. Wood and stone parts use TFC's own textures by
+reference (tfc:block/wood/planks/<wood>, tfc:block/rock/bricks/<rock>), so every variant matches TFC's look;
+the metal and concrete textures are the mod's own (tools/generate_textures.py).
+"""
+import json
+import os
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', 'src', 'main', 'resources')
+NS = 'firmafulcra'
+
+WOODS = ['acacia', 'ash', 'aspen', 'birch', 'blackwood', 'chestnut', 'douglas_fir', 'hickory', 'kapok', 'mangrove',
+         'maple', 'oak', 'palm', 'pine', 'rosewood', 'sequoia', 'spruce', 'sycamore', 'white_cedar', 'willow']
+ROCKS = ['granite', 'diorite', 'gabbro', 'shale', 'claystone', 'limestone', 'conglomerate', 'dolomite', 'chert',
+         'chalk', 'tuff', 'rhyolite', 'basalt', 'andesite', 'dacite', 'quartzite', 'slate', 'phyllite', 'schist',
+         'gneiss', 'marble']
+FACES = ['north', 'east', 'south', 'west', 'up', 'down']
+
+lang = {}
+
+
+def title(s):
+    return ' '.join(w.capitalize() for w in s.split('_'))
+
+
+def write(path, data):
+    full = os.path.join(ROOT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(data, f, indent=2)
+        f.write('\n')
+
+
+def box(f, t, tex='#texture'):
+    return {'from': f, 'to': t, 'faces': {d: {'texture': tex} for d in FACES}}
+
+
+def model(parent, **textures):
+    return {'parent': parent, 'textures': textures}
+
+
+# ---------- shared parent models ----------
+def parent_models():
+    m = 'assets/%s/models/block/template/' % NS
+    # posts and beams, one shape set per kind: (post min, post max, beam bottom y)
+    shapes = {
+        'frame': (4, 12, 8),    # timber frame: 8 wide post, beam from y=8
+        'girder': (5, 11, 8),   # wrought iron: slim post and girder
+        'truss': (3, 13, 4),    # steel truss: deep truss from y=4
+    }
+    for name, (a, b, y) in shapes.items():
+        base = {'parent': 'block/block', 'render_type': 'minecraft:cutout'}
+        write(m + name + '_post.json', {**base, 'textures': {'particle': '#post'},
+                                        'elements': [box([a, 0, a], [b, 16, b], '#post')]})
+        write(m + name + '_beam.json', {**base, 'textures': {'particle': '#beam'},
+                                        'elements': [box([a, y, a], [b, 16, b], '#beam')]})
+        write(m + name + '_connection.json', {**base, 'textures': {'particle': '#beam'},
+                                              'elements': [box([b, y, a], [16, 16, b], '#beam')]})
+        # inventory: a post with beam stubs, like TFC's support item
+        write(m + name + '_inventory.json', {**base, 'textures': {'particle': '#post'},
+                                             'elements': [box([a, 0, a], [b, 16, b], '#post'),
+                                                          box([b, y, a], [16, 16, b], '#beam'),
+                                                          box([0, y, a], [a, 16, b], '#beam')]})
+    # knee brace: a plank at 45 degrees, rising away from the post (model faces north, post to the south)
+    write(m + 'frame_brace.json', {'parent': 'block/block', 'render_type': 'minecraft:cutout',
+                                   'textures': {'particle': '#texture'},
+                                   'elements': [{'from': [6, 6.5, -3.3], 'to': [10, 9.5, 19.3],
+                                                 'rotation': {'angle': -45, 'axis': 'x', 'origin': [8, 8, 8], 'rescale': True},
+                                                 'faces': {d: {'texture': '#texture'} for d in FACES}},
+                                                box([5, 0, 14], [11, 3, 16]),
+                                                box([5, 13, 0], [11, 16, 2])]})
+    write(m + 'column.json', {'parent': 'block/block', 'textures': {'particle': '#side'},
+                              'elements': [{'from': [2, 0, 2], 'to': [14, 16, 14], 'faces': {
+                                  'north': {'texture': '#side'}, 'east': {'texture': '#side'}, 'south': {'texture': '#side'},
+                                  'west': {'texture': '#side'}, 'up': {'texture': '#end', 'cullface': 'up'},
+                                  'down': {'texture': '#end', 'cullface': 'down'}}},
+                                  box([1.5, 14, 1.5], [14.5, 16, 14.5], '#end')]})
+    write(m + 'capital.json', {'parent': 'block/block', 'textures': {'particle': '#side'},
+                               'elements': [box([2, 0, 2], [14, 8, 14], '#side'),
+                                            box([1, 8, 1], [15, 11, 15], '#end'),
+                                            box([0, 11, 0], [16, 16, 16], '#top')]})
+    for d, y0 in enumerate([10, 7, 4, 0]):
+        write(m + 'arch_%d.json' % d, {'parent': 'block/block', 'textures': {'particle': '#texture'},
+                                       'elements': [box([0, y0, 0], [16, 16, 16])]})
+    write(m + 'truss_shoe.json', {'parent': 'block/block', 'textures': {'particle': '#texture'},
+                                  'elements': [box([4, 0, 4], [12, 10, 12]), box([1, 10, 1], [15, 16, 15])]})
+
+
+def multipart(center, conn):
+    return {'multipart': [
+        {'apply': {'model': center}},
+        {'when': {'north': 'true'}, 'apply': {'model': conn, 'y': 270}},
+        {'when': {'east': 'true'}, 'apply': {'model': conn}},
+        {'when': {'south': 'true'}, 'apply': {'model': conn, 'y': 90}},
+        {'when': {'west': 'true'}, 'apply': {'model': conn, 'y': 180}},
+    ]}
+
+
+def loot(block_path, item):
+    write('data/%s/loot_table/blocks/%s.json' % (NS, block_path), {
+        'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item}],
+                                              'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+
+
+def post_beam(post_path, beam_path, item_path, shape, post_tex, beam_tex):
+    t = 'assets/%s/' % NS
+    write(t + 'models/block/%s.json' % post_path, model('%s:block/template/%s_post' % (NS, shape), post=post_tex))
+    write(t + 'models/block/%s.json' % beam_path, model('%s:block/template/%s_beam' % (NS, shape), beam=beam_tex))
+    write(t + 'models/block/%s_connection.json' % beam_path, model('%s:block/template/%s_connection' % (NS, shape), beam=beam_tex))
+    write(t + 'blockstates/%s.json' % post_path, multipart('%s:block/%s' % (NS, post_path), '%s:block/%s_connection' % (NS, beam_path)))
+    write(t + 'blockstates/%s.json' % beam_path, multipart('%s:block/%s' % (NS, beam_path), '%s:block/%s_connection' % (NS, beam_path)))
+    write(t + 'models/item/%s.json' % item_path, model('%s:block/template/%s_inventory' % (NS, shape), post=post_tex, beam=beam_tex))
+    loot(post_path, '%s:%s' % (NS, item_path))
+    loot(beam_path, '%s:%s' % (NS, item_path))
+
+
+def recipe(path, data):
+    write('data/%s/recipe/%s.json' % (NS, path), data)
+
+
+def shaped(pattern, key, result, count):
+    return {'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern,
+            'key': key, 'result': {'id': result, 'count': count}}
+
+
+def anvil(ingredient_tag, result, count, rules, tier):
+    return {'type': 'tfc:anvil', 'ingredient': {'tag': ingredient_tag}, 'result': {'id': result, 'count': count},
+            'rules': rules, 'tier': tier}
+
+
+def main():
+    parent_models()
+    t = 'assets/%s/' % NS
+    support = {k: [] for k in ['timber_frame_beam', 'timber_frame_brace', 'masonry_arch', 'masonry_capital',
+                               'wrought_iron_girder', 'steel_truss', 'roman_concrete_vault']}
+    axe, pick, all_supports = [], [], []
+
+    for w in WOODS:
+        planks = 'tfc:block/wood/planks/%s' % w
+        log = 'tfc:block/wood/log/%s' % w
+        post_beam('wood/frame_post/' + w, 'wood/frame_beam/' + w, 'wood/timber_frame/' + w, 'frame', log, planks)
+        brace = 'wood/frame_brace/' + w
+        write(t + 'models/block/%s.json' % brace, model('%s:block/template/frame_brace' % NS, texture=planks))
+        write(t + 'blockstates/%s.json' % brace, {'variants': {
+            'facing=%s' % f: ({'model': '%s:block/%s' % (NS, brace), 'y': r} if r else {'model': '%s:block/%s' % (NS, brace)})
+            for f, r in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]}})
+        write(t + 'models/item/%s.json' % brace, {'parent': '%s:block/%s' % (NS, brace)})
+        loot(brace, '%s:%s' % (NS, brace))
+        support['timber_frame_beam'].append('%s:wood/frame_beam/%s' % (NS, w))
+        support['timber_frame_brace'].append('%s:%s' % (NS, brace))
+        for p in ['wood/frame_post/', 'wood/frame_beam/', 'wood/frame_brace/']:
+            axe.append('%s:%s%s' % (NS, p, w))
+        name = title(w)
+        lang['block.%s.wood.frame_post.%s' % (NS, w)] = '%s Timber Frame Post' % name
+        lang['block.%s.wood.frame_beam.%s' % (NS, w)] = '%s Timber Frame Beam' % name
+        lang['block.%s.wood.frame_brace.%s' % (NS, w)] = '%s Frame Brace' % name
+        lang['item.%s.wood.timber_frame.%s' % (NS, w)] = '%s Timber Frame' % name
+        L, R = {'item': 'tfc:wood/lumber/' + w}, {'tag': 'c:rods/copper'}
+        recipe('crafting/wood/timber_frame/' + w, shaped(['LRL', 'L L'], {'L': L, 'R': R}, '%s:wood/timber_frame/%s' % (NS, w), 4))
+        recipe('crafting/wood/frame_brace/' + w, shaped([' L', 'RL'], {'L': L, 'R': R}, '%s:wood/frame_brace/%s' % (NS, w), 2))
+
+    for r in ROCKS:
+        smooth = 'tfc:block/rock/smooth/%s' % r
+        bricks = 'tfc:block/rock/bricks/%s' % r
+        col, cap, arch = 'rock/column/' + r, 'rock/capital/' + r, 'rock/arch/' + r
+        write(t + 'models/block/%s.json' % col, model('%s:block/template/column' % NS, side=smooth, end=bricks))
+        write(t + 'models/block/%s.json' % cap, model('%s:block/template/capital' % NS, side=smooth, end=smooth, top=bricks))
+        write(t + 'blockstates/%s.json' % col, {'variants': {'': {'model': '%s:block/%s' % (NS, col)}}})
+        write(t + 'blockstates/%s.json' % cap, {'variants': {'': {'model': '%s:block/%s' % (NS, cap)}}})
+        for d in range(4):
+            write(t + 'models/block/%s_%d.json' % (arch, d), model('%s:block/template/arch_%d' % (NS, d), texture=bricks))
+        write(t + 'blockstates/%s.json' % arch, {'variants': {
+            'axis=%s,depth=%d' % (a, d): ({'model': '%s:block/%s_%d' % (NS, arch, d), 'y': 90} if a == 'z'
+                                          else {'model': '%s:block/%s_%d' % (NS, arch, d)})
+            for a in ['x', 'z'] for d in range(4)}})
+        write(t + 'models/item/%s.json' % col, {'parent': '%s:block/%s' % (NS, col)})
+        write(t + 'models/item/%s.json' % cap, {'parent': '%s:block/%s' % (NS, cap)})
+        write(t + 'models/item/rock/arch_stones/%s.json' % r, {'parent': '%s:block/%s_2' % (NS, arch)})
+        loot(col, '%s:%s' % (NS, col))
+        loot(cap, '%s:%s' % (NS, cap))
+        loot(arch, '%s:rock/arch_stones/%s' % (NS, r))
+        support['masonry_arch'].append('%s:%s' % (NS, arch))
+        support['masonry_capital'].append('%s:%s' % (NS, cap))
+        pick += ['%s:%s' % (NS, x) for x in [col, cap, arch]]
+        name = title(r)
+        lang['block.%s.rock.column.%s' % (NS, r)] = '%s Column Drum' % name
+        lang['block.%s.rock.capital.%s' % (NS, r)] = '%s Capital' % name
+        lang['block.%s.rock.arch.%s' % (NS, r)] = '%s Arch' % name
+        lang['item.%s.rock.arch_stones.%s' % (NS, r)] = '%s Arch Stones' % name
+        B, M = {'item': 'tfc:brick/' + r}, {'item': 'tfc:mortar'}
+        recipe('crafting/rock/column/' + r, shaped(['BMB', 'BMB'], {'B': B, 'M': M}, '%s:%s' % (NS, col), 2))
+        recipe('crafting/rock/capital/' + r, shaped(['BBB', 'MCM'], {'B': B, 'M': M, 'C': {'item': '%s:%s' % (NS, col)}}, '%s:%s' % (NS, cap), 1))
+        recipe('crafting/rock/arch_stones/' + r, shaped(['BMB', 'B B'], {'B': B, 'M': M}, '%s:rock/arch_stones/%s' % (NS, r), 3))
+
+    # metal kinds
+    post_beam('wrought_iron_post', 'wrought_iron_girder', 'wrought_iron_girder', 'girder',
+              '%s:block/wrought_iron_post' % NS, '%s:block/wrought_iron_girder' % NS)
+    post_beam('steel_post', 'steel_truss', 'steel_truss', 'truss', '%s:block/steel_post' % NS, '%s:block/steel_truss' % NS)
+    write(t + 'models/block/steel_truss_shoe.json', model('%s:block/template/truss_shoe' % NS, texture='%s:block/steel_truss_shoe' % NS))
+    write(t + 'blockstates/steel_truss_shoe.json', {'variants': {'': {'model': '%s:block/steel_truss_shoe' % NS}}})
+    write(t + 'models/item/steel_truss_shoe.json', {'parent': '%s:block/steel_truss_shoe' % NS})
+    loot('steel_truss_shoe', '%s:steel_truss_shoe' % NS)
+    support['wrought_iron_girder'].append('%s:wrought_iron_girder' % NS)
+    support['steel_truss'].append('%s:steel_truss' % NS)
+    pick += ['%s:%s' % (NS, x) for x in ['wrought_iron_post', 'wrought_iron_girder', 'steel_post', 'steel_truss',
+                                         'steel_truss_shoe', 'roman_concrete_vault']]
+    recipe('anvil/wrought_iron_girder', anvil('c:double_sheets/wrought_iron', '%s:wrought_iron_girder' % NS, 2,
+                                              ['hit_last', 'bend_second_last', 'punch_not_last'], 3))
+    recipe('anvil/steel_truss', anvil('c:double_sheets/steel', '%s:steel_truss' % NS, 2, ['hit_last', 'bend_not_last', 'draw_not_last'], 4))
+    recipe('anvil/steel_truss_shoe', anvil('c:double_ingots/steel', '%s:steel_truss_shoe' % NS, 1,
+                                           ['hit_last', 'upset_not_last', 'punch_not_last'], 4))
+
+    # Roman concrete
+    write(t + 'models/block/formwork.json', model('block/cube_bottom_top', side='%s:block/formwork_side' % NS,
+                                                  top='%s:block/formwork_top' % NS, bottom='%s:block/formwork_side' % NS))
+    write(t + 'models/block/formwork_filled.json', model('block/cube_bottom_top', side='%s:block/formwork_side' % NS,
+                                                         top='%s:block/wet_concrete' % NS, bottom='%s:block/formwork_side' % NS))
+    write(t + 'blockstates/formwork.json', {'variants': {'filled=false': {'model': '%s:block/formwork' % NS},
+                                                         'filled=true': {'model': '%s:block/formwork_filled' % NS}}})
+    write(t + 'models/item/formwork.json', {'parent': '%s:block/formwork' % NS})
+    loot('formwork', '%s:formwork' % NS)
+    axe.append('%s:formwork' % NS)
+    write(t + 'models/block/roman_concrete_vault.json', model('block/cube_all', all='%s:block/roman_concrete_vault' % NS))
+    write(t + 'blockstates/roman_concrete_vault.json', {'variants': {'': {'model': '%s:block/roman_concrete_vault' % NS}}})
+    write(t + 'models/item/roman_concrete_vault.json', {'parent': '%s:block/roman_concrete_vault' % NS})
+    write('data/%s/loot_table/blocks/roman_concrete_vault.json' % NS, {'type': 'minecraft:block', 'pools': []})
+    support['roman_concrete_vault'].append('%s:roman_concrete_vault' % NS)
+    write(t + 'models/block/fluid/roman_concrete.json', {'textures': {'particle': '%s:block/roman_concrete_still' % NS}})
+    write(t + 'blockstates/fluid/roman_concrete.json', {'variants': {'': {'model': '%s:block/fluid/roman_concrete' % NS}}})
+    write(t + 'models/item/concrete_mix.json', model('item/generated', layer0='%s:item/concrete_mix' % NS))
+    write(t + 'models/item/roman_concrete_bucket.json', model('item/generated', layer0='%s:item/roman_concrete_bucket' % NS))
+    recipe('crafting/formwork', shaped(['LLL', 'S S'], {'L': {'tag': 'tfc:lumber'}, 'S': {'tag': 'c:rods/wooden'}}, '%s:formwork' % NS, 2))
+    recipe('crafting/concrete_mix', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [
+        {'item': 'tfc:mortar'}, {'item': 'tfc:powder/lime'}, {'tag': '%s:pozzolana' % NS}, {'tag': 'c:sands'}],
+        'result': {'id': '%s:concrete_mix' % NS, 'count': 2}})
+    recipe('barrel/roman_concrete', {'type': 'tfc:barrel_instant',
+                                     'input_item': {'item': '%s:concrete_mix' % NS, 'count': 1},
+                                     'input_fluid': {'fluid': 'minecraft:water', 'amount': 250},
+                                     'output_fluid': {'id': '%s:roman_concrete' % NS, 'amount': 250}})
+
+    # TFC support data: reach of each supporting block (TFC's own format and loader)
+    reach = {'timber_frame_beam': (2, 2, 5), 'timber_frame_brace': (1, 2, 4), 'masonry_arch': (3, 2, 5),
+             'masonry_capital': (4, 2, 3), 'wrought_iron_girder': (2, 2, 6), 'steel_truss': (3, 3, 8),
+             'roman_concrete_vault': (4, 2, 6)}
+    for name, blocks in support.items():
+        up, down, hor = reach[name]
+        write('data/%s/tfc/support/%s.json' % (NS, name), {'ingredient': blocks, 'support_up': up,
+                                                           'support_down': down, 'support_horizontal': hor})
+        all_supports += blocks
+
+    # support kind data: building numbers
+    kinds = {'timber_frame': {'post_height': 4, 'span': 5}, 'masonry_arch': {'post_height': 5, 'span': 7},
+             'masonry_column': {'post_height': 8}, 'wrought_iron_girder': {'post_height': 4, 'span': 9},
+             'steel_truss': {'post_height': 6, 'span': 9, 'span_with_shoes': 13},
+             'roman_concrete': {'cure_ticks': 24000}}
+    for k, v in kinds.items():
+        write('data/%s/%s/support_kind/%s.json' % (NS, NS, k), v)
+
+    # tags
+    write('data/minecraft/tags/block/mineable/axe.json', {'values': axe})
+    write('data/minecraft/tags/block/mineable/pickaxe.json', {'values': pick})
+    write('data/%s/tags/block/supports.json' % NS, {'values': all_supports})
+    write('data/%s/tags/item/pozzolana.json' % NS, {'values': ['tfc:powder/wood_ash']})
+    write('data/%s/tags/fluid/roman_concrete.json' % NS, {'values': ['%s:roman_concrete' % NS]})
+    for tag in ['usable_in_barrel', 'usable_in_wooden_bucket', 'usable_in_red_steel_bucket', 'usable_in_blue_steel_bucket']:
+        write('data/tfc/tags/fluid/%s.json' % tag, {'replace': False, 'values': ['%s:roman_concrete' % NS]})
+
+    with open(os.path.join(os.path.dirname(__file__), 'lang_static.json'), encoding='utf-8') as f:
+        lang.update(json.load(f))
+    write('assets/%s/lang/en_us.json' % NS, dict(sorted(lang.items())))
+    print('done:', len(lang), 'lang keys')
+
+
+if __name__ == '__main__':
+    main()

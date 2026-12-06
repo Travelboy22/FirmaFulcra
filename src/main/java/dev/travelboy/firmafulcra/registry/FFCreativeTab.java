@@ -1,0 +1,39 @@
+package dev.travelboy.firmafulcra.registry;
+
+import net.dries007.tfc.common.blocks.rock.Rock;
+import net.dries007.tfc.common.blocks.wood.Wood;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import dev.travelboy.firmafulcra.FirmaFulcra;
+
+/** The mod's creative tab, ordered by age: timber, masonry, iron, steel, concrete. */
+public final class FFCreativeTab {
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FirmaFulcra.MOD_ID);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main", () -> CreativeModeTab.builder()
+        .title(Component.translatable("itemGroup.firmafulcra"))
+        .icon(() -> FFItems.STEEL_TRUSS.get().getDefaultInstance())
+        .displayItems((params, out) -> {
+            for (Wood w : Wood.VALUES) out.accept(FFItems.TIMBER_FRAMES.get(w).get());
+            for (Wood w : Wood.VALUES) out.accept(FFItems.FRAME_BRACES.get(w).get());
+            for (Rock r : Rock.VALUES) {
+                out.accept(FFItems.COLUMNS.get(r).get());
+                out.accept(FFItems.CAPITALS.get(r).get());
+                out.accept(FFItems.ARCH_STONES.get(r).get());
+            }
+            out.accept(FFItems.WROUGHT_IRON_GIRDER.get());
+            out.accept(FFItems.STEEL_TRUSS.get());
+            out.accept(FFItems.STEEL_TRUSS_SHOE.get());
+            out.accept(FFItems.FORMWORK.get());
+            out.accept(FFItems.CONCRETE_MIX.get());
+            out.accept(FFItems.ROMAN_CONCRETE_BUCKET.get());
+            out.accept(FFItems.ROMAN_CONCRETE_VAULT.get());
+        })
+        .build());
+
+    private FFCreativeTab() {}
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "firmafulcra:block/template/column",
+  "textures": {
+    "side": "tfc:block/rock/smooth/chalk",
+    "end": "tfc:block/rock/bricks/chalk"
+  }
+}

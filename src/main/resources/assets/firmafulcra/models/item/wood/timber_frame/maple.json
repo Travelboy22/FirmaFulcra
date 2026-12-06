@@ -1,0 +1,7 @@
+{
+  "parent": "firmafulcra:block/template/frame_inventory",
+  "textures": {
+    "post": "tfc:block/wood/log/maple",
+    "beam": "tfc:block/wood/planks/maple"
+  }
+}

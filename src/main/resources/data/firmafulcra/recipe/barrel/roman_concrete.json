@@ -1,0 +1,15 @@
+{
+  "type": "tfc:barrel_instant",
+  "input_item": {
+    "item": "firmafulcra:concrete_mix",
+    "count": 1
+  },
+  "input_fluid": {
+    "fluid": "minecraft:water",
+    "amount": 250
+  },
+  "output_fluid": {
+    "id": "firmafulcra:roman_concrete",
+    "amount": 250
+  }
+}

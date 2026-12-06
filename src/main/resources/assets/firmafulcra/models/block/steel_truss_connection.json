@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/truss_connection",
+  "textures": {
+    "beam": "firmafulcra:block/steel_truss"
+  }
+}

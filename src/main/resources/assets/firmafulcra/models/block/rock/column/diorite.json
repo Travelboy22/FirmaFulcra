@@ -1,0 +1,7 @@
+{
+  "parent": "firmafulcra:block/template/column",
+  "textures": {
+    "side": "tfc:block/rock/smooth/diorite",
+    "end": "tfc:block/rock/bricks/diorite"
+  }
+}

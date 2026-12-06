@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BMB",
+    "BMB"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/gabbro"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    }
+  },
+  "result": {
+    "id": "firmafulcra:rock/column/gabbro",
+    "count": 2
+  }
+}

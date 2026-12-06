@@ -1,0 +1,28 @@
+{
+  "ingredient": [
+    "firmafulcra:rock/capital/granite",
+    "firmafulcra:rock/capital/diorite",
+    "firmafulcra:rock/capital/gabbro",
+    "firmafulcra:rock/capital/shale",
+    "firmafulcra:rock/capital/claystone",
+    "firmafulcra:rock/capital/limestone",
+    "firmafulcra:rock/capital/conglomerate",
+    "firmafulcra:rock/capital/dolomite",
+    "firmafulcra:rock/capital/chert",
+    "firmafulcra:rock/capital/chalk",
+    "firmafulcra:rock/capital/tuff",
+    "firmafulcra:rock/capital/rhyolite",
+    "firmafulcra:rock/capital/basalt",
+    "firmafulcra:rock/capital/andesite",
+    "firmafulcra:rock/capital/dacite",
+    "firmafulcra:rock/capital/quartzite",
+    "firmafulcra:rock/capital/slate",
+    "firmafulcra:rock/capital/phyllite",
+    "firmafulcra:rock/capital/schist",
+    "firmafulcra:rock/capital/gneiss",
+    "firmafulcra:rock/capital/marble"
+  ],
+  "support_up": 4,
+  "support_down": 2,
+  "support_horizontal": 3
+}

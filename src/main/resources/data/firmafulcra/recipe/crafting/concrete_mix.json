@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "tfc:mortar"
+    },
+    {
+      "item": "tfc:powder/lime"
+    },
+    {
+      "tag": "firmafulcra:pozzolana"
+    },
+    {
+      "tag": "c:sands"
+    }
+  ],
+  "result": {
+    "id": "firmafulcra:concrete_mix",
+    "count": 2
+  }
+}

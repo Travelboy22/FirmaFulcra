@@ -1,0 +1,56 @@
+{
+  "name": "Steel Truss",
+  "category": "tfc:firmafulcra",
+  "icon": "firmafulcra:steel_truss",
+  "sortnum": 4,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "tfc:anvil_recipe",
+      "recipe": "firmafulcra:anvil/steel_truss",
+      "text": "Two truss pieces are worked from a $(thing)Double Steel Sheet$()."
+    },
+    {
+      "type": "tfc:anvil_recipe",
+      "recipe": "firmafulcra:anvil/steel_truss_shoe",
+      "text": "A $(thing)Truss Shoe$() is forged from a $(thing)Double Steel Ingot$() and set on top of a steel post."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Steel posts stand up to $(bold)6$() high. A truss spans $(bold)9$() blocks from post to post, or $(bold)13$() when it rests on a truss shoe at both ends.$(br2)It holds 3 up, 3 down and $(bold)8$() around: a single truss keeps a hall 29 blocks wide standing.",
+      "title": "Trusses"
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "text": "A long truss on two shoes.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "STTTTTTTTTTTTTS"
+            ],
+            [
+              "P             P"
+            ],
+            [
+              "P             P"
+            ],
+            [
+              "P             P"
+            ],
+            [
+              "RRRRRRR0RRRRRRR"
+            ]
+          ],
+          "mapping": {
+            "S": "firmafulcra:steel_truss_shoe",
+            "P": "firmafulcra:steel_post",
+            "T": "firmafulcra:steel_truss[east=true,west=true]",
+            "R": "tfc:rock/raw/andesite",
+            "0": "tfc:rock/raw/andesite"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "firmafulcra:block/fluid/roman_concrete"
+    }
+  }
+}

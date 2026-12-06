@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/girder_post",
+  "textures": {
+    "post": "firmafulcra:block/wrought_iron_post"
+  }
+}

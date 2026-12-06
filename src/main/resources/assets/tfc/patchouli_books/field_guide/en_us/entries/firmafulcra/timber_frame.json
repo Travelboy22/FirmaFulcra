@@ -1,0 +1,54 @@
+{
+  "name": "Timber Frame",
+  "category": "tfc:firmafulcra",
+  "icon": "firmafulcra:wood/timber_frame/oak",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/wood/timber_frame/oak",
+      "text": "Lumber held together with $(thing)Copper Rods$(). Posts stand up to $(bold)4$() high and a beam spans up to $(bold)5$() blocks.",
+      "title": "Timber Frame"
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "text": "A frame with a knee brace under its beam.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "PBBBBBQ"
+            ],
+            [
+              "PK    P"
+            ],
+            [
+              "P     P"
+            ],
+            [
+              "P     P"
+            ],
+            [
+              "GGG0GGG"
+            ]
+          ],
+          "mapping": {
+            "P": "firmafulcra:wood/frame_post/oak",
+            "Q": "firmafulcra:wood/frame_post/oak[west=true]",
+            "B": "firmafulcra:wood/frame_beam/oak[east=true,west=true]",
+            "K": "firmafulcra:wood/frame_brace/oak[facing=east]",
+            "G": "tfc:rock/raw/andesite",
+            "0": "tfc:rock/raw/andesite"
+          }
+        }
+      ]
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/wood/frame_brace/oak",
+      "text": "A $(thing)Frame Brace$() goes on the side of a frame post. It needs no footing of its own and holds the rock around it too, 1 up, 2 down and 4 around.",
+      "title": "Frame Brace"
+    }
+  ]
+}

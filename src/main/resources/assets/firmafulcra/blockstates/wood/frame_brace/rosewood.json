@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "firmafulcra:block/wood/frame_brace/rosewood"
+    },
+    "facing=east": {
+      "model": "firmafulcra:block/wood/frame_brace/rosewood",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "firmafulcra:block/wood/frame_brace/rosewood",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "firmafulcra:block/wood/frame_brace/rosewood",
+      "y": 270
+    }
+  }
+}

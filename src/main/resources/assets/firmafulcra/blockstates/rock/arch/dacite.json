@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "axis=x,depth=0": {
+      "model": "firmafulcra:block/rock/arch/dacite_0"
+    },
+    "axis=x,depth=1": {
+      "model": "firmafulcra:block/rock/arch/dacite_1"
+    },
+    "axis=x,depth=2": {
+      "model": "firmafulcra:block/rock/arch/dacite_2"
+    },
+    "axis=x,depth=3": {
+      "model": "firmafulcra:block/rock/arch/dacite_3"
+    },
+    "axis=z,depth=0": {
+      "model": "firmafulcra:block/rock/arch/dacite_0",
+      "y": 90
+    },
+    "axis=z,depth=1": {
+      "model": "firmafulcra:block/rock/arch/dacite_1",
+      "y": 90
+    },
+    "axis=z,depth=2": {
+      "model": "firmafulcra:block/rock/arch/dacite_2",
+      "y": 90
+    },
+    "axis=z,depth=3": {
+      "model": "firmafulcra:block/rock/arch/dacite_3",
+      "y": 90
+    }
+  }
+}

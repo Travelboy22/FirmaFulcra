@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/truss_post",
+  "textures": {
+    "post": "firmafulcra:block/steel_post"
+  }
+}

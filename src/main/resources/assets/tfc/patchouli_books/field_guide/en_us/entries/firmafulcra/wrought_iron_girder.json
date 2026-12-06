@@ -1,0 +1,51 @@
+{
+  "name": "Wrought Iron Girder",
+  "category": "tfc:firmafulcra",
+  "icon": "firmafulcra:wrought_iron_girder",
+  "sortnum": 3,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "tfc:anvil_recipe",
+      "recipe": "firmafulcra:anvil/wrought_iron_girder",
+      "text": "Two girders are worked from a $(thing)Double Wrought Iron Sheet$() on an anvil."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Iron posts stand up to $(bold)4$() high, and a girder spans up to $(bold)9$() blocks between them. It holds 2 up, 2 down and $(bold)6$() around, enough for a wide gallery.",
+      "title": "Girders"
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "text": "A girder spanning 9 blocks.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "PGGGGGGGGGQ"
+            ],
+            [
+              "P         P"
+            ],
+            [
+              "P         P"
+            ],
+            [
+              "P         P"
+            ],
+            [
+              "RRRRR0RRRRR"
+            ]
+          ],
+          "mapping": {
+            "P": "firmafulcra:wrought_iron_post[east=true]",
+            "Q": "firmafulcra:wrought_iron_post[west=true]",
+            "G": "firmafulcra:wrought_iron_girder[east=true,west=true]",
+            "R": "tfc:rock/raw/andesite",
+            "0": "tfc:rock/raw/andesite"
+          }
+        }
+      ]
+    }
+  ]
+}
