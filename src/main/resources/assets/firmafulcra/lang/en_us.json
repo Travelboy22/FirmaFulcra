@@ -211,5 +211,8 @@
   "item.firmafulcra.wood.timber_frame.white_cedar": "White Cedar Timber Frame",
   "item.firmafulcra.wood.timber_frame.willow": "Willow Timber Frame",
   "item.firmafulcra.wrought_iron_girder": "Wrought Iron Girder",
-  "itemGroup.firmafulcra": "Firma Fulcra"
+  "itemGroup.firmafulcra": "Firma Fulcra",
+  "tag.block.firmafulcra.supports": "Firma Fulcra Supports",
+  "tag.fluid.firmafulcra.roman_concrete": "Roman Concrete",
+  "tag.item.firmafulcra.pozzolana": "Pozzolana"
 }

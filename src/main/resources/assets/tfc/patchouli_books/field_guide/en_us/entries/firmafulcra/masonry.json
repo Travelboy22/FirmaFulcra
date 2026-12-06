@@ -77,10 +77,10 @@
           ],
           "mapping": {
             "D": "firmafulcra:rock/column/granite",
-            "3": "firmafulcra:rock/arch/granite[axis=x,depth=3]",
-            "2": "firmafulcra:rock/arch/granite[axis=x,depth=2]",
-            "1": "firmafulcra:rock/arch/granite[axis=x,depth=1]",
-            "8": "firmafulcra:rock/arch/granite[axis=x,depth=0]",
+            "3": "firmafulcra:rock/arch/granite[axis=z,depth=3]",
+            "2": "firmafulcra:rock/arch/granite[axis=z,depth=2]",
+            "1": "firmafulcra:rock/arch/granite[axis=z,depth=1]",
+            "8": "firmafulcra:rock/arch/granite[axis=z,depth=0]",
             "G": "tfc:rock/raw/andesite",
             "0": "tfc:rock/raw/andesite"
           }
@@ -89,7 +89,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "An arch must stay closed. If a stone or a pier is taken out, the whole arch falls as loose bricks, and so does the rock it was holding if a collapse starts. Never mine out a pier under a working arch.",
+      "text": "An arch must stay closed. If a stone or a pier is taken out, the whole arch falls as loose bricks and the rock above it is no longer held. Never mine out a pier under a working arch.",
       "title": "Keep It Closed"
     }
   ]

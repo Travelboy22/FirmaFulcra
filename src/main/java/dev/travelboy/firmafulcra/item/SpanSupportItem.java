@@ -47,6 +47,12 @@ public class SpanSupportItem extends BlockItem {
         return kind;
     }
 
+    /** BlockItem names itself after its block (the post); this item has its own name, like TFC's support item. */
+    @Override
+    public String getDescriptionId() {
+        return getOrCreateDescriptionId();
+    }
+
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         BlockState clicked = ctx.getLevel().getBlockState(ctx.getClickedPos());

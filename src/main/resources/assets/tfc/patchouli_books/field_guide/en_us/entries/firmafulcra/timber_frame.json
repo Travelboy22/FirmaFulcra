@@ -18,7 +18,7 @@
         {
           "pattern": [
             [
-              "PBBBBBQ"
+              "TBBBBBQ"
             ],
             [
               "PK    P"
@@ -35,9 +35,10 @@
           ],
           "mapping": {
             "P": "firmafulcra:wood/frame_post/oak",
-            "Q": "firmafulcra:wood/frame_post/oak[west=true]",
-            "B": "firmafulcra:wood/frame_beam/oak[east=true,west=true]",
-            "K": "firmafulcra:wood/frame_brace/oak[facing=east]",
+            "T": "firmafulcra:wood/frame_post/oak[south=true]",
+            "Q": "firmafulcra:wood/frame_post/oak[north=true]",
+            "B": "firmafulcra:wood/frame_beam/oak[north=true,south=true]",
+            "K": "firmafulcra:wood/frame_brace/oak[facing=south]",
             "G": "tfc:rock/raw/andesite",
             "0": "tfc:rock/raw/andesite"
           }

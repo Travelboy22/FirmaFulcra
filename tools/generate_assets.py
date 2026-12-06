@@ -63,14 +63,13 @@ def parent_models():
                                              'elements': [box([a, 0, a], [b, 16, b], '#post'),
                                                           box([b, y, a], [16, 16, b], '#beam'),
                                                           box([0, y, a], [a, 16, b], '#beam')]})
-    # knee brace: a plank at 45 degrees, rising away from the post (model faces north, post to the south)
+    # knee brace: a plank at 45 degrees, rising from the post to the underside of the beam above (beams start at
+    # y=8 of their block, so the plank runs from y=6 at the post to y=22, into the block above; post to the south)
     write(m + 'frame_brace.json', {'parent': 'block/block', 'render_type': 'minecraft:cutout',
                                    'textures': {'particle': '#texture'},
-                                   'elements': [{'from': [6, 6.5, -3.3], 'to': [10, 9.5, 19.3],
-                                                 'rotation': {'angle': -45, 'axis': 'x', 'origin': [8, 8, 8], 'rescale': True},
-                                                 'faces': {d: {'texture': '#texture'} for d in FACES}},
-                                                box([5, 0, 14], [11, 3, 16]),
-                                                box([5, 13, 0], [11, 16, 2])]})
+                                   'elements': [{'from': [6, 12.5, -3.3], 'to': [10, 15.5, 19.3],
+                                                 'rotation': {'angle': 45, 'axis': 'x', 'origin': [8, 14, 8], 'rescale': True},
+                                                 'faces': {d: {'texture': '#texture'} for d in FACES}}]})
     write(m + 'column.json', {'parent': 'block/block', 'textures': {'particle': '#side'},
                               'elements': [{'from': [2, 0, 2], 'to': [14, 16, 14], 'faces': {
                                   'north': {'texture': '#side'}, 'east': {'texture': '#side'}, 'south': {'texture': '#side'},

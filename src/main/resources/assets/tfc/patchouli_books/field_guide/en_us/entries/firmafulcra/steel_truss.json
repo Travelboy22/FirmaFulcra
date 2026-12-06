@@ -45,7 +45,7 @@
           "mapping": {
             "S": "firmafulcra:steel_truss_shoe",
             "P": "firmafulcra:steel_post",
-            "T": "firmafulcra:steel_truss[east=true,west=true]",
+            "T": "firmafulcra:steel_truss[north=true,south=true]",
             "R": "tfc:rock/raw/andesite",
             "0": "tfc:rock/raw/andesite"
           }

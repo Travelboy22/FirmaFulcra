@@ -22,7 +22,7 @@
         {
           "pattern": [
             [
-              "PGGGGGGGGGQ"
+              "TGGGGGGGGGQ"
             ],
             [
               "P         P"
@@ -38,9 +38,10 @@
             ]
           ],
           "mapping": {
-            "P": "firmafulcra:wrought_iron_post[east=true]",
-            "Q": "firmafulcra:wrought_iron_post[west=true]",
-            "G": "firmafulcra:wrought_iron_girder[east=true,west=true]",
+            "P": "firmafulcra:wrought_iron_post",
+            "T": "firmafulcra:wrought_iron_post[south=true]",
+            "Q": "firmafulcra:wrought_iron_post[north=true]",
+            "G": "firmafulcra:wrought_iron_girder[north=true,south=true]",
             "R": "tfc:rock/raw/andesite",
             "0": "tfc:rock/raw/andesite"
           }

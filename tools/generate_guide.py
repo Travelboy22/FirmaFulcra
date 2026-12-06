@@ -44,6 +44,7 @@ def diagram(t, *multiblocks):
 
 
 def mb(layers, mapping):
+    # TFC's multiblock pages run each pattern row north to south, so spans in a row use north/south states
     return {'pattern': [[row] for row in layers], 'mapping': mapping}
 
 
@@ -63,12 +64,12 @@ def main():
     ])
 
     oak_post = '%s:wood/frame_post/oak' % NS
-    oak_beam = '%s:wood/frame_beam/oak[east=true,west=true]' % NS
+    oak_beam = '%s:wood/frame_beam/oak[north=true,south=true]' % NS
     entry('timber_frame', 'Timber Frame', '%s:wood/timber_frame/oak' % NS, 1, [
         crafting('%s:crafting/wood/timber_frame/oak' % NS, 'Lumber held together with $(thing)Copper Rods$(). Posts stand up to $(bold)4$() high and a beam spans up to $(bold)5$() blocks.', 'Timber Frame'),
         diagram('A frame with a knee brace under its beam.',
-                mb(['PBBBBBQ', 'PK    P', 'P     P', 'P     P', 'GGG0GGG'],
-                   {'P': oak_post, 'Q': oak_post + '[west=true]', 'B': oak_beam, 'K': '%s:wood/frame_brace/oak[facing=east]' % NS,
+                mb(['TBBBBBQ', 'PK    P', 'P     P', 'P     P', 'GGG0GGG'],
+                   {'P': oak_post, 'T': oak_post + '[south=true]', 'Q': oak_post + '[north=true]', 'B': oak_beam, 'K': '%s:wood/frame_brace/oak[facing=south]' % NS,
                     'G': ROCK, '0': ROCK})),
         crafting('%s:crafting/wood/frame_brace/oak' % NS, 'A $(thing)Frame Brace$() goes on the side of a frame post. It needs no footing of its own and holds the rock around it too, 1 up, 2 down and 4 around.', 'Frame Brace'),
     ])
@@ -77,7 +78,7 @@ def main():
     arch = '%s:rock/arch/granite' % NS
 
     def stone(d):
-        return '%s[axis=x,depth=%d]' % (arch, d)
+        return '%s[axis=z,depth=%d]' % (arch, d)
 
     entry('masonry', 'Masonry Arches and Columns', '%s:rock/capital/granite' % NS, 2, [
         crafting('%s:crafting/rock/column/granite' % NS, 'Column drums are made from bricks and $(thing)Mortar$(). Stack them one at a time, up to $(bold)8$() high.', 'Column Drums'),
@@ -88,7 +89,7 @@ def main():
         diagram('An arch between two piers. It holds 3 up, 2 down and 5 around.',
                 mb(['D3218123D', 'D       D', 'D       D', 'GGGG0GGGG'],
                    {'D': col, '3': stone(3), '2': stone(2), '1': stone(1), '8': stone(0), 'G': ROCK, '0': ROCK})),
-        text('An arch must stay closed. If a stone or a pier is taken out, the whole arch falls as loose bricks, and so does the rock it was holding if a collapse starts. Never mine out a pier under a working arch.', 'Keep It Closed'),
+        text('An arch must stay closed. If a stone or a pier is taken out, the whole arch falls as loose bricks and the rock above it is no longer held. Never mine out a pier under a working arch.', 'Keep It Closed'),
     ])
 
     iron_post = '%s:wrought_iron_post' % NS
@@ -97,9 +98,9 @@ def main():
          'text': 'Two girders are worked from a $(thing)Double Wrought Iron Sheet$() on an anvil.'},
         text('Iron posts stand up to $(bold)4$() high, and a girder spans up to $(bold)9$() blocks between them. It holds 2 up, 2 down and $(bold)6$() around, enough for a wide gallery.', 'Girders'),
         diagram('A girder spanning 9 blocks.',
-                mb(['PGGGGGGGGGQ', 'P         P', 'P         P', 'P         P', 'RRRRR0RRRRR'],
-                   {'P': iron_post + '[east=true]', 'Q': iron_post + '[west=true]',
-                    'G': '%s:wrought_iron_girder[east=true,west=true]' % NS, 'R': ROCK, '0': ROCK})),
+                mb(['TGGGGGGGGGQ', 'P         P', 'P         P', 'P         P', 'RRRRR0RRRRR'],
+                   {'P': iron_post, 'T': iron_post + '[south=true]', 'Q': iron_post + '[north=true]',
+                    'G': '%s:wrought_iron_girder[north=true,south=true]' % NS, 'R': ROCK, '0': ROCK})),
     ])
 
     steel_post = '%s:steel_post' % NS
@@ -112,7 +113,7 @@ def main():
         text('Steel posts stand up to $(bold)6$() high. A truss spans $(bold)9$() blocks from post to post, or $(bold)13$() when it rests on a truss shoe at both ends.$(br2)It holds 3 up, 3 down and $(bold)8$() around: a single truss keeps a hall 29 blocks wide standing.', 'Trusses'),
         diagram('A long truss on two shoes.',
                 mb(['STTTTTTTTTTTTTS', 'P             P', 'P             P', 'P             P', 'RRRRRRR0RRRRRRR'],
-                   {'S': shoe, 'P': steel_post, 'T': '%s:steel_truss[east=true,west=true]' % NS, 'R': ROCK, '0': ROCK})),
+                   {'S': shoe, 'P': steel_post, 'T': '%s:steel_truss[north=true,south=true]' % NS, 'R': ROCK, '0': ROCK})),
     ])
 
     entry('roman_concrete', 'Roman Concrete', '%s:roman_concrete_vault' % NS, 5, [

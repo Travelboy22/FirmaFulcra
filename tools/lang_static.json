@@ -47,5 +47,8 @@
   "firmafulcra.emi.wrought_iron_girder": "Use on top of a block to raise iron posts up to %1$s high. Use on the side of a post to fill a girder to the next post, at most %2$s blocks away.",
   "firmafulcra.emi.steel_truss": "Raise steel posts up to %1$s high. A truss spans %2$s blocks between posts, or %3$s when both posts carry a truss shoe.",
   "firmafulcra.emi.roman_concrete": "Mix concrete in a barrel of water and pour a bucket of it into formwork. It cures into a vault that needs no posts, in about %4$s thousand ticks.",
-  "config.jade.plugin_firmafulcra.support": "Firma Fulcra supports"
+  "config.jade.plugin_firmafulcra.support": "Firma Fulcra supports",
+  "tag.item.firmafulcra.pozzolana": "Pozzolana",
+  "tag.fluid.firmafulcra.roman_concrete": "Roman Concrete",
+  "tag.block.firmafulcra.supports": "Firma Fulcra Supports"
 }
