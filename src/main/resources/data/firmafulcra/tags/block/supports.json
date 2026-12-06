@@ -20,26 +20,6 @@
     "firmafulcra:wood/frame_beam/sycamore",
     "firmafulcra:wood/frame_beam/white_cedar",
     "firmafulcra:wood/frame_beam/willow",
-    "firmafulcra:wood/frame_brace/acacia",
-    "firmafulcra:wood/frame_brace/ash",
-    "firmafulcra:wood/frame_brace/aspen",
-    "firmafulcra:wood/frame_brace/birch",
-    "firmafulcra:wood/frame_brace/blackwood",
-    "firmafulcra:wood/frame_brace/chestnut",
-    "firmafulcra:wood/frame_brace/douglas_fir",
-    "firmafulcra:wood/frame_brace/hickory",
-    "firmafulcra:wood/frame_brace/kapok",
-    "firmafulcra:wood/frame_brace/mangrove",
-    "firmafulcra:wood/frame_brace/maple",
-    "firmafulcra:wood/frame_brace/oak",
-    "firmafulcra:wood/frame_brace/palm",
-    "firmafulcra:wood/frame_brace/pine",
-    "firmafulcra:wood/frame_brace/rosewood",
-    "firmafulcra:wood/frame_brace/sequoia",
-    "firmafulcra:wood/frame_brace/spruce",
-    "firmafulcra:wood/frame_brace/sycamore",
-    "firmafulcra:wood/frame_brace/white_cedar",
-    "firmafulcra:wood/frame_brace/willow",
     "firmafulcra:rock/arch/granite",
     "firmafulcra:rock/arch/diorite",
     "firmafulcra:rock/arch/gabbro",
@@ -142,75 +122,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/araucaria",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/baobab",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/beech",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/cypress",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/eucalyptus",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/fig",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/ginkgo",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/hevea",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/ipe",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/ironwood",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/mahoe",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/mahogany",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/teak",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/tualang",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_beam/crimson",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/warped",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/crimson",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/warped",
       "required": false
     }
   ]

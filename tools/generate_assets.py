@@ -67,20 +67,6 @@ def parent_models():
                                              'elements': [box([a, 0, a], [b, 16, b], '#post'),
                                                           box([b, y, a], [16, 16, b], '#beam'),
                                                           box([0, y, a], [a, 16, b], '#beam')]})
-    # knee brace: a plank at 45 degrees, rising from the post to the underside of the beam above (beams start at
-    # y=8 of their block, so the plank runs from y=6 at the post to y=22, into the block above; post to the south)
-    write(m + 'frame_brace.json', {'parent': 'block/block', 'render_type': 'minecraft:cutout',
-                                   'textures': {'particle': '#texture'},
-                                   'elements': [{'from': [6, 12.5, -3.3], 'to': [10, 15.5, 19.3],
-                                                 'rotation': {'angle': 45, 'axis': 'x', 'origin': [8, 14, 8], 'rescale': True},
-                                                 # explicit UVs: the plank reaches past the block edges, and
-                                                 # default UVs there would sample other textures in the atlas
-                                                 'faces': {'up': {'texture': '#texture', 'uv': [6, 0, 10, 16]},
-                                                           'down': {'texture': '#texture', 'uv': [6, 0, 10, 16]},
-                                                           'east': {'texture': '#texture', 'uv': [0, 6, 16, 9]},
-                                                           'west': {'texture': '#texture', 'uv': [0, 6, 16, 9]},
-                                                           'north': {'texture': '#texture', 'uv': [6, 0, 10, 3]},
-                                                           'south': {'texture': '#texture', 'uv': [6, 13, 10, 16]}}}]})
     write(m + 'column.json', {'parent': 'block/block', 'textures': {'particle': '#side'},
                               'elements': [{'from': [2, 0, 2], 'to': [14, 16, 14], 'faces': {
                                   'north': {'texture': '#side'}, 'east': {'texture': '#side'}, 'south': {'texture': '#side'},
@@ -147,36 +133,25 @@ def anvil(ingredient_tag, result, count, rules, tier):
 def main():
     parent_models()
     t = 'assets/%s/' % NS
-    support = {k: [] for k in ['timber_frame_beam', 'timber_frame_brace', 'masonry_arch', 'masonry_capital',
+    support = {k: [] for k in ['timber_frame_beam', 'masonry_arch', 'masonry_capital',
                                'wrought_iron_girder', 'steel_truss', 'roman_concrete_vault']}
     axe, pick, all_supports = [], [], []
 
     for tex_ns, w, mod in [('tfc', w, None) for w in WOODS] + [(m, w, m) for m, w in COMPAT]:
-        # the planed-wood "sheet" texture TFC and its addons use for their own supports, on posts, beams and braces
+        # the planed-wood "sheet" texture TFC and its addons use for their own supports, on posts and beams
         sheet = '%s:block/wood/sheet/%s' % (tex_ns, w)
         post_beam('wood/frame_post/' + w, 'wood/frame_beam/' + w, 'wood/timber_frame/' + w, 'frame', sheet, sheet, mod)
-        brace = 'wood/frame_brace/' + w
-        write(t + 'models/block/%s.json' % brace, model('%s:block/template/frame_brace' % NS, texture=sheet))
-        write(t + 'blockstates/%s.json' % brace, {'variants': {
-            'facing=%s' % f: ({'model': '%s:block/%s' % (NS, brace), 'y': r} if r else {'model': '%s:block/%s' % (NS, brace)})
-            for f, r in [('north', 0), ('east', 90), ('south', 180), ('west', 270)]}})
-        write(t + 'models/item/%s.json' % brace, {'parent': '%s:block/%s' % (NS, brace)})
-        loot(brace, '%s:%s' % (NS, brace), mod)
         key = 'timber_frame_beam' if mod is None else 'timber_frame_beam_' + mod
-        bkey = 'timber_frame_brace' if mod is None else 'timber_frame_brace_' + mod
         support.setdefault(key, []).append('%s:wood/frame_beam/%s' % (NS, w))
-        support.setdefault(bkey, []).append('%s:%s' % (NS, brace))
-        for p in ['wood/frame_post/', 'wood/frame_beam/', 'wood/frame_brace/']:
+        for p in ['wood/frame_post/', 'wood/frame_beam/']:
             bid = '%s:%s%s' % (NS, p, w)
             axe.append(bid if mod is None else {'id': bid, 'required': False})
         name = title(w)
         lang['block.%s.wood.frame_post.%s' % (NS, w)] = '%s Timber Frame Post' % name
         lang['block.%s.wood.frame_beam.%s' % (NS, w)] = '%s Timber Frame Beam' % name
-        lang['block.%s.wood.frame_brace.%s' % (NS, w)] = '%s Frame Brace' % name
         lang['item.%s.wood.timber_frame.%s' % (NS, w)] = '%s Timber Frame' % name
         L, R = {'item': '%s:wood/lumber/%s' % (tex_ns, w)}, {'tag': 'c:rods/copper'}
         recipe('crafting/wood/timber_frame/' + w, {**cond(mod), **shaped(['LRL', 'L L'], {'L': L, 'R': R}, '%s:wood/timber_frame/%s' % (NS, w), 4)})
-        recipe('crafting/wood/frame_brace/' + w, {**cond(mod), **shaped([' L', 'RL'], {'L': L, 'R': R}, '%s:wood/frame_brace/%s' % (NS, w), 2)})
 
     for r in ROCKS:
         smooth = 'tfc:block/rock/smooth/%s' % r
@@ -258,7 +233,7 @@ def main():
                                      'output_fluid': {'id': '%s:roman_concrete' % NS, 'amount': 250}})
 
     # TFC support data: reach of each supporting block (TFC's own format and loader)
-    reach = {'timber_frame_beam': (2, 2, 5), 'timber_frame_brace': (1, 2, 4), 'masonry_arch': (3, 2, 5),
+    reach = {'timber_frame_beam': (2, 2, 5), 'masonry_arch': (3, 2, 5),
              'masonry_capital': (4, 2, 3), 'wrought_iron_girder': (2, 2, 6), 'steel_truss': (3, 3, 8),
              'roman_concrete_vault': (4, 2, 6)}
     for name, blocks in support.items():

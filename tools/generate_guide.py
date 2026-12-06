@@ -67,11 +67,10 @@ def main():
     oak_beam = '%s:wood/frame_beam/oak[north=true,south=true]' % NS
     entry('timber_frame', 'Timber Frame', '%s:wood/timber_frame/oak' % NS, 1, [
         crafting('%s:crafting/wood/timber_frame/oak' % NS, 'Lumber held together with $(thing)Copper Rods$(). Posts stand up to $(bold)4$() high and a beam spans up to $(bold)5$() blocks.', 'Timber Frame'),
-        diagram('A frame with a knee brace under its beam.',
-                mb(['TBBBBBQ', 'PK    P', 'P     P', 'P     P', 'GGG0GGG'],
-                   {'P': oak_post, 'T': oak_post + '[south=true]', 'Q': oak_post + '[north=true]', 'B': oak_beam, 'K': '%s:wood/frame_brace/oak[facing=south]' % NS,
+        diagram('A frame: two posts and a beam.',
+                mb(['TBBBBBQ', 'P     P', 'P     P', 'P     P', 'GGG0GGG'],
+                   {'P': oak_post, 'T': oak_post + '[south=true]', 'Q': oak_post + '[north=true]', 'B': oak_beam,
                     'G': ROCK, '0': ROCK})),
-        crafting('%s:crafting/wood/frame_brace/oak' % NS, 'A $(thing)Frame Brace$() goes on the side of a frame post. It needs no footing of its own and holds the rock around it too, 1 up, 2 down and 4 around.', 'Frame Brace'),
     ])
 
     col = '%s:rock/column/granite' % NS

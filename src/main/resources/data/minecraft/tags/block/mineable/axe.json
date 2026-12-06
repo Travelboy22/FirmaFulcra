@@ -2,74 +2,50 @@
   "values": [
     "firmafulcra:wood/frame_post/acacia",
     "firmafulcra:wood/frame_beam/acacia",
-    "firmafulcra:wood/frame_brace/acacia",
     "firmafulcra:wood/frame_post/ash",
     "firmafulcra:wood/frame_beam/ash",
-    "firmafulcra:wood/frame_brace/ash",
     "firmafulcra:wood/frame_post/aspen",
     "firmafulcra:wood/frame_beam/aspen",
-    "firmafulcra:wood/frame_brace/aspen",
     "firmafulcra:wood/frame_post/birch",
     "firmafulcra:wood/frame_beam/birch",
-    "firmafulcra:wood/frame_brace/birch",
     "firmafulcra:wood/frame_post/blackwood",
     "firmafulcra:wood/frame_beam/blackwood",
-    "firmafulcra:wood/frame_brace/blackwood",
     "firmafulcra:wood/frame_post/chestnut",
     "firmafulcra:wood/frame_beam/chestnut",
-    "firmafulcra:wood/frame_brace/chestnut",
     "firmafulcra:wood/frame_post/douglas_fir",
     "firmafulcra:wood/frame_beam/douglas_fir",
-    "firmafulcra:wood/frame_brace/douglas_fir",
     "firmafulcra:wood/frame_post/hickory",
     "firmafulcra:wood/frame_beam/hickory",
-    "firmafulcra:wood/frame_brace/hickory",
     "firmafulcra:wood/frame_post/kapok",
     "firmafulcra:wood/frame_beam/kapok",
-    "firmafulcra:wood/frame_brace/kapok",
     "firmafulcra:wood/frame_post/mangrove",
     "firmafulcra:wood/frame_beam/mangrove",
-    "firmafulcra:wood/frame_brace/mangrove",
     "firmafulcra:wood/frame_post/maple",
     "firmafulcra:wood/frame_beam/maple",
-    "firmafulcra:wood/frame_brace/maple",
     "firmafulcra:wood/frame_post/oak",
     "firmafulcra:wood/frame_beam/oak",
-    "firmafulcra:wood/frame_brace/oak",
     "firmafulcra:wood/frame_post/palm",
     "firmafulcra:wood/frame_beam/palm",
-    "firmafulcra:wood/frame_brace/palm",
     "firmafulcra:wood/frame_post/pine",
     "firmafulcra:wood/frame_beam/pine",
-    "firmafulcra:wood/frame_brace/pine",
     "firmafulcra:wood/frame_post/rosewood",
     "firmafulcra:wood/frame_beam/rosewood",
-    "firmafulcra:wood/frame_brace/rosewood",
     "firmafulcra:wood/frame_post/sequoia",
     "firmafulcra:wood/frame_beam/sequoia",
-    "firmafulcra:wood/frame_brace/sequoia",
     "firmafulcra:wood/frame_post/spruce",
     "firmafulcra:wood/frame_beam/spruce",
-    "firmafulcra:wood/frame_brace/spruce",
     "firmafulcra:wood/frame_post/sycamore",
     "firmafulcra:wood/frame_beam/sycamore",
-    "firmafulcra:wood/frame_brace/sycamore",
     "firmafulcra:wood/frame_post/white_cedar",
     "firmafulcra:wood/frame_beam/white_cedar",
-    "firmafulcra:wood/frame_brace/white_cedar",
     "firmafulcra:wood/frame_post/willow",
     "firmafulcra:wood/frame_beam/willow",
-    "firmafulcra:wood/frame_brace/willow",
     {
       "id": "firmafulcra:wood/frame_post/araucaria",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/araucaria",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/araucaria",
       "required": false
     },
     {
@@ -81,19 +57,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/baobab",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/beech",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/beech",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/beech",
       "required": false
     },
     {
@@ -105,19 +73,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/cypress",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/eucalyptus",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/eucalyptus",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/eucalyptus",
       "required": false
     },
     {
@@ -129,19 +89,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/fig",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/ginkgo",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/ginkgo",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/ginkgo",
       "required": false
     },
     {
@@ -153,19 +105,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/hevea",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/ipe",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/ipe",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/ipe",
       "required": false
     },
     {
@@ -177,19 +121,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/ironwood",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/mahoe",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/mahoe",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/mahoe",
       "required": false
     },
     {
@@ -201,19 +137,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/mahogany",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/teak",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/teak",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/teak",
       "required": false
     },
     {
@@ -225,10 +153,6 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/tualang",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/crimson",
       "required": false
     },
@@ -237,19 +161,11 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_brace/crimson",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/warped",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/warped",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_brace/warped",
       "required": false
     },
     "firmafulcra:formwork"

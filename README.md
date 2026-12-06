@@ -1,6 +1,6 @@
 # Firma Fulcra
 
-Mine supports for TerraFirmaCraft beyond the timber beam. Braced timber frames, masonry arches and columns, wrought iron girders, steel trusses and poured Roman concrete vaults each hold up a different area of rock, stand at a different height, span a different gap and are built in their own way.
+Mine supports for TerraFirmaCraft beyond the timber beam. Timber frames, masonry arches and columns, wrought iron girders, steel trusses and poured Roman concrete vaults each hold up a different area of rock, stand at a different height, span a different gap and are built in their own way.
 
 Every support is registered through TFC's own support data, so TFC's collapses, the TFC Support Indicator and other TFC addons all see exactly the area each one holds. There is no second collapse system.
 
@@ -14,7 +14,6 @@ Every support is registered through TFC's own support data, so TFC's collapses, 
 |---|---|---|---|---|
 | TFC support beam (unchanged) | 3 | 5 | 2 / 2 / 4 | logs and a saw |
 | Timber Frame | 4 | 5 | 2 / 2 / 5 | lumber and copper rods |
-| Frame Brace | on a frame post | none | 1 / 2 / 4 | lumber and copper rods |
 | Masonry Arch | piers up to 5 | 7 | 3 / 2 / 5 | rock bricks and mortar |
 | Masonry Column (capital) | 8 drums | none | 4 / 2 / 3 | rock bricks and mortar |
 | Wrought Iron Girder | 4 | 9 | 2 / 2 / 6 | double wrought iron sheet (anvil) |
@@ -28,7 +27,7 @@ All of these numbers are data and can be changed by a datapack (see "For modpack
 ### Timber Frame
 `firmafulcra:wood/timber_frame/<wood>` for every TFC wood, and for the woods of ArborFirmaCraft (14) and Beneath (crimson, warped) when those mods are installed. Use it on top of a block to raise a post up to 4 high in one go (sneak to place one). Use it on the side of a frame post to fill a beam to the next frame post in line, up to 5 blocks away. A span costs one item per block filled.
 
-Frame Braces (`firmafulcra:wood/frame_brace/<wood>`) go on the side of a frame post as a knee brace under the beam. They need no footing of their own and are themselves supports. Timber burns, like TFC's own supports, except Beneath's crimson and warped frames: Nether wood does not burn, which makes them the timber of choice near lava.
+Timber burns, like TFC's own supports, except Beneath's crimson and warped frames: Nether wood does not burn, which makes them the timber of choice near lava.
 
 ### Masonry Column and Arch
 Column Drums (`firmafulcra:rock/column/<rock>`) stack one at a time to 8 high. A Capital (`firmafulcra:rock/capital/<rock>`) crowns the column; only the capital supports, and it reaches 4 blocks up, which suits tall chambers and stopes.
@@ -53,7 +52,7 @@ A vault needs no posts. Breaking a vault gives nothing back.
 
 ## Behaviour
 - A span is refused, with a message giving the limit, when the posts are too far apart, the path is blocked, or you carry too few items. Nothing is placed then.
-- Posts need a solid block beneath them, like TFC's. Breaking a post drops it and everything it carried: the posts above, the beams of its spans and its braces.
+- Posts need a solid block beneath them, like TFC's. Breaking a post drops it and everything it carried: the posts above and the beams of its spans.
 - Spans only join parts of their own kind: a truss never hangs from a timber post, and TFC's beams never join ours.
 
 ## TFC fix included
@@ -66,7 +65,7 @@ Firma Fulcra adds a "Mine Supports" category to TFC's own Field Guide rather tha
 - **Jade** (optional): looking at a support shows its kind, the area it holds, its span and post height, and the curing time left on formwork.
 - **EMI** (optional): an information page per support kind. Recipes show as usual.
 - **TFC Support Indicator**: works with every support here, because they are TFC support data.
-- **ArborFirmaCraft** and **Beneath** (optional): timber frames and braces in their woods. Their blocks are only registered when the mod is installed; their support data is a built-in datapack that is switched on with them (TFC's support loader does not read load conditions).
+- **ArborFirmaCraft** and **Beneath** (optional): timber frames in their woods. Their blocks are only registered when the mod is installed; their support data is a built-in datapack that is switched on with them (TFC's support loader does not read load conditions).
 - **Create** (optional, no code needed): formwork exposes a fluid tank, so pipes and spouts can fill it.
 - **KubeJS** (optional): see below.
 
@@ -92,7 +91,7 @@ Changes apply on `/reload`. If you raise a reach, TFC's search range follows aut
 
 ### Recipes
 All recipes are plain JSON under `data/firmafulcra/recipe/`:
-- `crafting/wood/timber_frame/<wood>`, `crafting/wood/frame_brace/<wood>`
+- `crafting/wood/timber_frame/<wood>`
 - `crafting/rock/column/<rock>`, `crafting/rock/capital/<rock>`, `crafting/rock/arch_stones/<rock>`
 - `anvil/wrought_iron_girder` (tier 3), `anvil/steel_truss` (tier 4), `anvil/steel_truss_shoe` (tier 4)
 - `crafting/formwork`, `crafting/concrete_mix`, `barrel/roman_concrete` (TFC instant barrel recipe)

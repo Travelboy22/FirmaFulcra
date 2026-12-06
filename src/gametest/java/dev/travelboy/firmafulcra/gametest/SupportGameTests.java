@@ -119,13 +119,10 @@ public class SupportGameTests {
         check(h, unsupportedForCollapse(h, 9 + 6, 7, 10), "TFC's collapse search sees it as loose");
         check(h, !unsupportedForCollapse(h, 9 + 5, 7, 10), "TFC's collapse search sees the inside as held");
 
-        // brace on the post's side, and breaking a post brings the span down
-        check(h, use(h, FFItems.FRAME_BRACES.get(Wood.OAK).get(), 1, new BlockPos(4, 3, 10), Direction.SOUTH).consumesAction(), "brace");
-        check(h, block(h, 4, 3, 11) == FFBlocks.FRAME_BRACES.get(Wood.OAK).get(), "brace placed south of the post");
+        // breaking a post brings the span down
         h.getLevel().destroyBlock(h.absolutePos(new BlockPos(4, 2, 10)), true);
         h.succeedWhen(() -> {
             h.assertBlockNotPresent(FFBlocks.FRAME_BEAMS.get(Wood.OAK).get(), new BlockPos(7, 5, 10));
-            h.assertBlockNotPresent(FFBlocks.FRAME_BRACES.get(Wood.OAK).get(), new BlockPos(4, 3, 11));
             h.assertBlockNotPresent(FFBlocks.FRAME_POSTS.get(Wood.OAK).get(), new BlockPos(4, 5, 10));
         });
     }

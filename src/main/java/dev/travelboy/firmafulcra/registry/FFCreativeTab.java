@@ -20,8 +20,6 @@ public final class FFCreativeTab {
         .displayItems((params, out) -> {
             for (Wood w : Wood.VALUES) out.accept(FFItems.TIMBER_FRAMES.get(w).get());
             FFItems.COMPAT_TIMBER_FRAMES.values().forEach(i -> out.accept(i.get()));
-            for (Wood w : Wood.VALUES) out.accept(FFItems.FRAME_BRACES.get(w).get());
-            FFItems.COMPAT_FRAME_BRACES.values().forEach(i -> out.accept(i.get()));
             for (Rock r : Rock.VALUES) {
                 out.accept(FFItems.COLUMNS.get(r).get());
                 out.accept(FFItems.CAPITALS.get(r).get());

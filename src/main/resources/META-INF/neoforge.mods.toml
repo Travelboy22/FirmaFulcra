@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="Firma Fulcra"
 authors="Travelboy22"
 logoFile="firmafulcra_logo.png"
-description='''Mine supports for TerraFirmaCraft beyond the timber beam: braced timber frames, masonry arches and columns, wrought iron girders, steel trusses and poured Roman concrete vaults. Each has its own post height, span and supported area, all in TFC's own support data.'''
+description='''Mine supports for TerraFirmaCraft beyond the timber beam: timber frames, masonry arches and columns, wrought iron girders, steel trusses and poured Roman concrete vaults. Each has its own post height, span and supported area, all in TFC's own support data.'''
 
 [[mixins]]
 config="firmafulcra.mixins.json"

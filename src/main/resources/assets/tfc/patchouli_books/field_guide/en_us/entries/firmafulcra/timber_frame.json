@@ -13,7 +13,7 @@
     },
     {
       "type": "tfc:multimultiblock",
-      "text": "A frame with a knee brace under its beam.",
+      "text": "A frame: two posts and a beam.",
       "multiblocks": [
         {
           "pattern": [
@@ -21,7 +21,7 @@
               "TBBBBBQ"
             ],
             [
-              "PK    P"
+              "P     P"
             ],
             [
               "P     P"
@@ -38,18 +38,11 @@
             "T": "firmafulcra:wood/frame_post/oak[south=true]",
             "Q": "firmafulcra:wood/frame_post/oak[north=true]",
             "B": "firmafulcra:wood/frame_beam/oak[north=true,south=true]",
-            "K": "firmafulcra:wood/frame_brace/oak[facing=south]",
             "G": "tfc:rock/raw/andesite",
             "0": "tfc:rock/raw/andesite"
           }
         }
       ]
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "firmafulcra:crafting/wood/frame_brace/oak",
-      "text": "A $(thing)Frame Brace$() goes on the side of a frame post. It needs no footing of its own and holds the rock around it too, 1 up, 2 down and 4 around.",
-      "title": "Frame Brace"
     }
   ]
 }

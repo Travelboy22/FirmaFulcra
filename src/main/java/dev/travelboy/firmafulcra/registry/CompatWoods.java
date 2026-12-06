@@ -5,7 +5,7 @@ import java.util.List;
 import net.neoforged.fml.ModList;
 
 /**
- * Woods from TFC addons that get timber frames and braces, registered only when that addon is installed
+ * Woods from TFC addons that get timber frames, registered only when that addon is installed
  * (ModList is filled before any mod is constructed, so this is known when our blocks are registered).
  * Their lumber and textures are referenced by the addon's own ids, which follow TFC's naming:
  * {@code <mod>:wood/lumber/<wood>}, {@code <mod>:block/wood/planks/<wood>}, {@code <mod>:block/wood/log/<wood>}.
