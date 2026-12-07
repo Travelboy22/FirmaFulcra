@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "firmafulcra:block/rock/column/rhyolite"
+  "multipart": [
+    {
+      "apply": {
+        "model": "firmafulcra:block/rock/column/rhyolite"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/rhyolite"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/rhyolite",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/rhyolite",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/rhyolite",
+        "y": 270
+      }
     }
-  }
+  ]
 }

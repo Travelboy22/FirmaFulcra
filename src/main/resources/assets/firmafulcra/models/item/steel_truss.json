@@ -2,6 +2,7 @@
   "parent": "firmafulcra:block/template/truss_inventory",
   "textures": {
     "post": "firmafulcra:block/steel_post",
-    "beam": "firmafulcra:block/steel_truss"
+    "beam": "firmafulcra:block/steel_truss",
+    "chord": "firmafulcra:block/steel_truss_chord"
   }
 }

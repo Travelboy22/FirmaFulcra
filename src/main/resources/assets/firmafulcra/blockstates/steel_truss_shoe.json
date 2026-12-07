@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "firmafulcra:block/steel_truss_shoe"
+  "multipart": [
+    {
+      "apply": {
+        "model": "firmafulcra:block/steel_truss_shoe"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/steel_truss_shoe_bracket"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/steel_truss_shoe_bracket",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/steel_truss_shoe_bracket",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/steel_truss_shoe_bracket",
+        "y": 270
+      }
     }
-  }
+  ]
 }

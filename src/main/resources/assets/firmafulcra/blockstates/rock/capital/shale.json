@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "firmafulcra:block/rock/capital/shale"
+  "multipart": [
+    {
+      "apply": {
+        "model": "firmafulcra:block/rock/capital/shale"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/shale_capital"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/shale_capital",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/shale_capital",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/shale_capital",
+        "y": 270
+      }
     }
-  }
+  ]
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/arch_joint_capital",
+  "textures": {
+    "texture": "tfc:block/rock/bricks/schist"
+  }
+}

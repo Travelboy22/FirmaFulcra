@@ -1,7 +1,44 @@
 {
-  "variants": {
-    "": {
-      "model": "firmafulcra:block/rock/column/dacite"
+  "multipart": [
+    {
+      "apply": {
+        "model": "firmafulcra:block/rock/column/dacite"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/dacite"
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/dacite",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/dacite",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "firmafulcra:block/rock/arch_joint/dacite",
+        "y": 270
+      }
     }
-  }
+  ]
 }

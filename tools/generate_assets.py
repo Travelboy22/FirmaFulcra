@@ -37,8 +37,17 @@ def write(path, data):
         f.write('\n')
 
 
-def box(f, t, tex='#texture'):
-    return {'from': f, 'to': t, 'faces': {d: {'texture': tex} for d in FACES}}
+def box(f, t, tex='#texture', updown=None, full_v=False):
+    faces = {d: {'texture': (updown if updown and d in ('up', 'down') else tex)} for d in FACES}
+    if full_v:
+        # side faces show the whole texture height even when the element is shorter than a block (girders,
+        # trusses), so their bottom flange or chord is not cut off; u still follows the position, so the pieces
+        # of one block (centre and arms) line up into one picture
+        faces['south']['uv'] = [f[0], 0, t[0], 16]
+        faces['north']['uv'] = [16 - t[0], 0, 16 - f[0], 16]
+        faces['east']['uv'] = [16 - t[2], 0, 16 - f[2], 16]
+        faces['west']['uv'] = [f[2], 0, t[2], 16]
+    return {'from': f, 'to': t, 'faces': faces}
 
 
 def model(parent, **textures):
@@ -56,17 +65,28 @@ def parent_models():
     }
     for name, (a, b, y) in shapes.items():
         base = {'parent': 'block/block', 'render_type': 'minecraft:cutout'}
+        # a steel truss is open lattice on its sides; seen from above or below it shows its solid chords
+        ud = '#chord' if name == 'truss' else None
+        fv = name in ('truss', 'girder')
         write(m + name + '_post.json', {**base, 'textures': {'particle': '#post'},
                                         'elements': [box([a, 0, a], [b, 16, b], '#post')]})
         write(m + name + '_beam.json', {**base, 'textures': {'particle': '#beam'},
-                                        'elements': [box([a, y, a], [b, 16, b], '#beam')]})
+                                        'elements': [box([a, y, a], [b, 16, b], '#beam', ud, fv)]})
         write(m + name + '_connection.json', {**base, 'textures': {'particle': '#beam'},
-                                              'elements': [box([b, y, a], [16, 16, b], '#beam')]})
+                                              'elements': [box([b, y, a], [16, 16, b], '#beam', ud, fv)]})
         # inventory: a post with beam stubs, like TFC's support item
         write(m + name + '_inventory.json', {**base, 'textures': {'particle': '#post'},
                                              'elements': [box([a, 0, a], [b, 16, b], '#post'),
-                                                          box([b, y, a], [16, 16, b], '#beam'),
-                                                          box([0, y, a], [a, 16, b], '#beam')]})
+                                                          box([b, y, a], [16, 16, b], '#beam', ud, fv),
+                                                          box([0, y, a], [a, 16, b], '#beam', ud, fv)]})
+    # stone joint between a round column drum and an arch stone springing from it (east side; rotated per side)
+    write(m + 'arch_joint.json', {'parent': 'block/block', 'textures': {'particle': '#texture'},
+                                  'elements': [box([14, 0, 1], [16, 16, 15])]})
+    write(m + 'arch_joint_capital.json', {'parent': 'block/block', 'textures': {'particle': '#texture'},
+                                          'elements': [box([14, 0, 1], [16, 11, 15])]})
+    # steel bracket joining a truss shoe to a truss on its east side: under the top plate, and the strip past it
+    write(m + 'truss_shoe_bracket.json', {'parent': 'block/block', 'textures': {'particle': '#texture'},
+                                          'elements': [box([12, 4, 3], [15, 10, 13]), box([15, 4, 3], [16, 16, 13])]})
     write(m + 'column.json', {'parent': 'block/block', 'textures': {'particle': '#side'},
                               'elements': [{'from': [2, 0, 2], 'to': [14, 16, 14], 'faces': {
                                   'north': {'texture': '#side'}, 'east': {'texture': '#side'}, 'south': {'texture': '#side'},
@@ -98,20 +118,28 @@ def cond(mod):
     return {'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': mod}]} if mod else {}
 
 
+def joint_multipart(base, joint):
+    # the joint model is drawn on the east side; rotate it for the others (as the post connections are)
+    return {'multipart': [{'apply': {'model': base}}] + [
+        {'when': {side: 'true'}, 'apply': ({'model': joint, 'y': rot} if rot else {'model': joint})}
+        for side, rot in [('east', 0), ('south', 90), ('west', 180), ('north', 270)]]}
+
+
 def loot(block_path, item, mod=None):
     write('data/%s/loot_table/blocks/%s.json' % (NS, block_path), {**cond(mod),
         'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item}],
                                               'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 
 
-def post_beam(post_path, beam_path, item_path, shape, post_tex, beam_tex, mod=None):
+def post_beam(post_path, beam_path, item_path, shape, post_tex, beam_tex, mod=None, chord_tex=None):
     t = 'assets/%s/' % NS
+    extra = {'chord': chord_tex} if chord_tex else {}
     write(t + 'models/block/%s.json' % post_path, model('%s:block/template/%s_post' % (NS, shape), post=post_tex))
-    write(t + 'models/block/%s.json' % beam_path, model('%s:block/template/%s_beam' % (NS, shape), beam=beam_tex))
-    write(t + 'models/block/%s_connection.json' % beam_path, model('%s:block/template/%s_connection' % (NS, shape), beam=beam_tex))
+    write(t + 'models/block/%s.json' % beam_path, model('%s:block/template/%s_beam' % (NS, shape), beam=beam_tex, **extra))
+    write(t + 'models/block/%s_connection.json' % beam_path, model('%s:block/template/%s_connection' % (NS, shape), beam=beam_tex, **extra))
     write(t + 'blockstates/%s.json' % post_path, multipart('%s:block/%s' % (NS, post_path), '%s:block/%s_connection' % (NS, beam_path)))
     write(t + 'blockstates/%s.json' % beam_path, multipart('%s:block/%s' % (NS, beam_path), '%s:block/%s_connection' % (NS, beam_path)))
-    write(t + 'models/item/%s.json' % item_path, model('%s:block/template/%s_inventory' % (NS, shape), post=post_tex, beam=beam_tex))
+    write(t + 'models/item/%s.json' % item_path, model('%s:block/template/%s_inventory' % (NS, shape), post=post_tex, beam=beam_tex, **extra))
     loot(post_path, '%s:%s' % (NS, item_path), mod)
     loot(beam_path, '%s:%s' % (NS, item_path), mod)
 
@@ -175,8 +203,10 @@ def main():
         col, cap, arch = 'rock/column/' + r, 'rock/capital/' + r, 'rock/arch/' + r
         write(t + 'models/block/%s.json' % col, model('%s:block/template/column' % NS, side=smooth, end=bricks))
         write(t + 'models/block/%s.json' % cap, model('%s:block/template/capital' % NS, side=smooth, end=smooth, top=bricks))
-        write(t + 'blockstates/%s.json' % col, {'variants': {'': {'model': '%s:block/%s' % (NS, col)}}})
-        write(t + 'blockstates/%s.json' % cap, {'variants': {'': {'model': '%s:block/%s' % (NS, cap)}}})
+        write(t + 'models/block/rock/arch_joint/%s.json' % r, model('%s:block/template/arch_joint' % NS, texture=bricks))
+        write(t + 'models/block/rock/arch_joint/%s_capital.json' % r, model('%s:block/template/arch_joint_capital' % NS, texture=bricks))
+        write(t + 'blockstates/%s.json' % col, joint_multipart('%s:block/%s' % (NS, col), '%s:block/rock/arch_joint/%s' % (NS, r)))
+        write(t + 'blockstates/%s.json' % cap, joint_multipart('%s:block/%s' % (NS, cap), '%s:block/rock/arch_joint/%s_capital' % (NS, r)))
         for d in range(4):
             write(t + 'models/block/%s_%d.json' % (arch, d), model('%s:block/template/arch_%d' % (NS, d), texture=bricks))
         write(t + 'blockstates/%s.json' % arch, {'variants': {
@@ -205,9 +235,11 @@ def main():
     # metal kinds
     post_beam('wrought_iron_post', 'wrought_iron_girder', 'wrought_iron_girder', 'girder',
               '%s:block/wrought_iron_post' % NS, '%s:block/wrought_iron_girder' % NS)
-    post_beam('steel_post', 'steel_truss', 'steel_truss', 'truss', '%s:block/steel_post' % NS, '%s:block/steel_truss' % NS)
+    post_beam('steel_post', 'steel_truss', 'steel_truss', 'truss', '%s:block/steel_post' % NS, '%s:block/steel_truss' % NS,
+              chord_tex='%s:block/steel_truss_chord' % NS)
     write(t + 'models/block/steel_truss_shoe.json', model('%s:block/template/truss_shoe' % NS, texture='%s:block/steel_truss_shoe' % NS))
-    write(t + 'blockstates/steel_truss_shoe.json', {'variants': {'': {'model': '%s:block/steel_truss_shoe' % NS}}})
+    write(t + 'models/block/steel_truss_shoe_bracket.json', model('%s:block/template/truss_shoe_bracket' % NS, texture='%s:block/steel_truss_shoe' % NS))
+    write(t + 'blockstates/steel_truss_shoe.json', joint_multipart('%s:block/steel_truss_shoe' % NS, '%s:block/steel_truss_shoe_bracket' % NS))
     write(t + 'models/item/steel_truss_shoe.json', {'parent': '%s:block/steel_truss_shoe' % NS})
     loot('steel_truss_shoe', '%s:steel_truss_shoe' % NS)
     support['wrought_iron_girder'].append('%s:wrought_iron_girder' % NS)

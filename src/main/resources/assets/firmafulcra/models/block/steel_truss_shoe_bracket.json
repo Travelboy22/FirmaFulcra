@@ -1,0 +1,6 @@
+{
+  "parent": "firmafulcra:block/template/truss_shoe_bracket",
+  "textures": {
+    "texture": "firmafulcra:block/steel_truss_shoe"
+  }
+}

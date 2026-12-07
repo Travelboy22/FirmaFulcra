@@ -8,7 +8,9 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -25,6 +27,17 @@ public class CapitalBlock extends Block implements KindPart {
 
     public CapitalBlock(Properties properties) {
         super(properties);
+        registerDefaultState(ArchJoints.defaults(stateDefinition.any()));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        ArchJoints.addTo(builder);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return ArchJoints.update(defaultBlockState(), context.getLevel(), context.getClickedPos());
     }
 
     @Override
@@ -44,6 +57,9 @@ public class CapitalBlock extends Block implements KindPart {
 
     @Override
     protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
+        if (facing.getAxis().isHorizontal()) {
+            return state.setValue(ArchJoints.property(facing), ArchJoints.joins(facingState, facing));
+        }
         if (facing == Direction.DOWN && !canSurvive(state, level, pos)) {
             level.scheduleTick(pos, this, 1);
         }

@@ -78,28 +78,40 @@ def steel():
         rivet(img, 3, y, STEEL)
         rivet(img, 11, y, STEEL)
     save(img, 'block/steel_post')
-    # truss: open lattice, chords top and bottom, posts at the edges, a diagonal X; the rest is see-through
+    # truss side: a closed frame (2 px chords top and bottom, 2 px posts left and right, so every edge and corner is
+    # solid steel) with a 2 px X running corner to corner; only the four triangles between are see-through
     img = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     base = noise(STEEL, 5, 4)
 
     def put(x, y, d=0):
         img.putpixel((x, y), shade(base.getpixel((x, y)), d))
 
-    for x in range(16):
-        for y in (0, 1):
-            put(x, y, 16 if y == 0 else 0)
-        for y in (14, 15):
-            put(x, y, -4 if y == 14 else -24)
-    for y in range(16):
-        put(0, y, -10)
-        put(15, y, -10)
-    for i in range(2, 14):
-        put(i, i, 6)
-        put(i + 1 if i < 14 else i, i, -14)
-        put(15 - i, i, 6)
-        put(14 - i if i < 14 else 1, i, -14)
-    rivet(img, 7, 7, STEEL)
+    for i in range(16):
+        put(i, i, 8)
+        put(15 - i, i, 8)
+        if i < 15:
+            put(i + 1, i, -10)
+            put(14 - i, i, -10)
+    for i in range(16):
+        for t in (0, 1):
+            put(i, t, 18 if t == 0 else 4)        # top chord
+            put(i, 15 - t, -26 if t == 0 else -8)  # bottom chord
+            put(t, i, -6 if t == 0 else 6)         # left post
+            put(15 - t, i, -18 if t == 0 else -4)  # right post
+    for x, y in ((2, 2), (12, 2), (2, 12), (12, 12)):
+        rivet(img, x, y, STEEL)
     save(img, 'block/steel_truss')
+    # truss top and bottom: the solid chords seen from above or below, with a seam down the middle
+    img = noise(STEEL, 4, 15)
+    for i in range(16):
+        img.putpixel((7, i), shade(STEEL, -22))
+        img.putpixel((8, i), shade(STEEL, 10))
+        img.putpixel((0, i), shade(STEEL, -26))
+        img.putpixel((15, i), shade(STEEL, -26))
+    for y in (2, 7, 12):
+        rivet(img, 3, y, STEEL)
+        rivet(img, 11, y, STEEL)
+    save(img, 'block/steel_truss_chord')
     img = noise(STEEL, 4, 5)
     for x in range(16):
         img.putpixel((x, 0), shade(STEEL, 25))

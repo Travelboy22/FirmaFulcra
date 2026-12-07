@@ -1,3 +1,11 @@
+# Firma Fulcra 1.0.4 for Minecraft 1.21.1 (NeoForge)
+
+## Fixed
+- Arches no longer look like they float: a column drum or capital that an arch stone springs from shows a stone joint on that side (new `north/east/south/west` block states on columns and capitals, visual only).
+- A steel truss now joins its truss shoe: the shoe shows a steel bracket on each side a truss meets it (new side states on the shoe, visual only).
+- Steel truss texture redrawn: solid steel along every edge and corner, and the X runs corner to corner. Seen from above or below the truss shows its solid chords (`steel_truss_chord` texture).
+- Trusses and girders showed only the top part of their texture, cutting off the bottom chord and the lower flange. Their side faces now show the whole texture.
+
 # Firma Fulcra 1.0.3 for Minecraft 1.21.1 (NeoForge)
 
 ## New
