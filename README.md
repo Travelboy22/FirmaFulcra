@@ -36,7 +36,7 @@ Timber burns, like TFC's own supports, except Beneath's crimson and warped frame
 ### Masonry Column and Arch
 Column Drums (`firmafulcra:rock/column/<rock>`) stack one at a time to 8 high. A Capital (`firmafulcra:rock/capital/<rock>`) crowns the column; only the capital supports, and it reaches 4 blocks up, which suits tall chambers and stopes.
 
-Arch Stones (`firmafulcra:rock/arch_stones/<rock>`) are used on the side of a column drum or capital. They build the whole arch to the next pier in line, up to 7 blocks away, with full springer stones at the piers and a thin crown. Piers may be at most 5 high. An arch must stay closed: if a stone or a pier is removed, the arch falls as loose bricks of its rock.
+Arch Stones (`firmafulcra:rock/arch_stones/<rock>`) are used on the side of a column drum or capital. They build the whole arch to the next pier in line, up to 7 blocks away, with full springer stones at the piers and a thin crown. A drum or capital shows a stone joint where an arch springs from it. Piers may be at most 5 high. An arch must stay closed: if a stone or a pier is removed, the arch falls as loose bricks of its rock.
 
 Every TFC rock has its own drums, capitals and arch stones, using TFC's own brick and smooth stone textures.
 
@@ -50,7 +50,7 @@ Every TFC rock has its own drums, capitals and arch stones, using TFC's own bric
 1. Craft Concrete Mix: mortar, lime, a pozzolana (wood ash by default, tag `#firmafulcra:pozzolana`) and sand.
 2. In a TFC barrel, each mix stirred into 250 mB of water gives 250 mB of Roman Concrete.
 3. Carry it in a bucket (vanilla, TFC wooden, red or blue steel) and pour it into Formwork. A Create pipe or spout can fill formwork too.
-4. Full formwork shows wet concrete. After one Minecraft day of game time it cures into a Roman Concrete Vault and the formwork drops back out.
+4. Formwork is an open mould: the concrete inside rises in eight steps (125 mB each) as it fills. Once full, it cures for one Minecraft day of game time into a Roman Concrete Vault, and the formwork drops back out.
 
 A vault needs no posts. Breaking a vault gives nothing back.
 
