@@ -130,7 +130,7 @@ def main():
          'text': 'Stir the mix into a barrel of water: each mix makes 250 mB of $(thing)Roman Concrete$(). Carry it in a bucket.'},
         crafting('%s:crafting/formwork' % NS, 'Pour a full bucket into $(thing)Formwork$(). The wet concrete then needs a day to cure, even while you are away.', 'Formwork'),
         diagram('Formwork filled with concrete, and the cured vault.',
-                mb(['FFF', 'F0F', 'FFF'], {'F': '%s:formwork[filled=true]' % NS, '0': '%s:formwork[filled=true]' % NS}),
+                mb(['FFF', 'F0F', 'FFF'], {'F': '%s:formwork[level=8]' % NS, '0': '%s:formwork[level=8]' % NS}),
                 mb(['VVV', 'V0V', 'VVV'], {'V': '%s:roman_concrete_vault' % NS, '0': '%s:roman_concrete_vault' % NS})),
         text('Cured, the formwork comes loose and the block becomes a $(thing)Roman Concrete Vault$(). A vault needs no posts at all and holds 4 up, 2 down and 6 around.$(br2)A vault cannot be taken down and used again: breaking it leaves nothing.', 'The Vault'),
     ])

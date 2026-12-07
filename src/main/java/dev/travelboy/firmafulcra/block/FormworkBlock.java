@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import org.jetbrains.annotations.Nullable;
@@ -29,20 +29,21 @@ import dev.travelboy.firmafulcra.registry.FFBlockEntities;
 /**
  * Wooden centring for a Roman concrete vault. Pour a bucket of Roman concrete in (any bucket TFC allows for
  * it, or a Create pipe or spout through the fluid capability); once full it shows wet concrete
- * ({@link #FILLED}) and {@link FormworkBlockEntity} turns it into a vault after the kind's cure time.
+ * ({@link #LEVEL} 8; it rises in eight steps as concrete goes in) and {@link FormworkBlockEntity} turns it into a vault after the kind's cure time.
  */
 public class FormworkBlock extends BaseEntityBlock implements IForgeBlockExtension {
     public static final MapCodec<FormworkBlock> CODEC = simpleCodec(p -> {
         throw new UnsupportedOperationException("FormworkBlock is not data-driven");
     });
-    public static final BooleanProperty FILLED = BooleanProperty.create("filled");
+    /** How full the mould is, in eighths of 1000 mB: 0 empty, 8 full and curing. Drives the model only. */
+    public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 8);
 
     private final ExtendedProperties extended;
 
     public FormworkBlock(ExtendedProperties properties) {
         super(properties.properties());
         this.extended = properties;
-        registerDefaultState(stateDefinition.any().setValue(FILLED, false));
+        registerDefaultState(stateDefinition.any().setValue(LEVEL, 0));
     }
 
     @Override
@@ -57,7 +58,7 @@ public class FormworkBlock extends BaseEntityBlock implements IForgeBlockExtensi
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FILLED);
+        builder.add(LEVEL);
     }
 
     @Override

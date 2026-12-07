@@ -1,3 +1,12 @@
+# Firma Fulcra 1.0.5 for Minecraft 1.21.1 (NeoForge)
+
+## Changed
+- Formwork is now an open board mould. The concrete inside rises in eight steps as it fills (125 mB each) and is level with the top when full and curing. The block state `filled` is replaced by `level` (0 to 8); formwork already placed shows as empty until something is poured into it.
+- A formwork placed full by a command or structure starts curing on its own.
+
+## Fixed
+- Steel trusses look solid at the top and bottom from inside the lattice, not see-through: 2 px steel chord plates inside the top and bottom of every truss piece.
+
 # Firma Fulcra 1.0.4 for Minecraft 1.21.1 (NeoForge)
 
 ## Fixed

@@ -39,8 +39,8 @@
             ]
           ],
           "mapping": {
-            "F": "firmafulcra:formwork[filled=true]",
-            "0": "firmafulcra:formwork[filled=true]"
+            "F": "firmafulcra:formwork[level=8]",
+            "0": "firmafulcra:formwork[level=8]"
           }
         },
         {

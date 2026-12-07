@@ -59,17 +59,31 @@ public class FormworkBlockEntity extends BlockEntity {
         return Math.max(0, pouredAt + Kind.ROMAN_CONCRETE.stats().cureTicks() - level.getGameTime());
     }
 
+    /** Fill level shown by the model: 0 when empty, otherwise the eighth the concrete has reached (1 to 8). */
+    public static int levelFor(int amount) {
+        return amount <= 0 ? 0 : Math.min(8, (amount * 8 + CAPACITY - 1) / CAPACITY);
+    }
+
     private void onFilled() {
         setChanged();
         if (level == null || level.isClientSide) return;
+        int shown = levelFor(tank.getFluidAmount());
+        if (getBlockState().getValue(FormworkBlock.LEVEL) != shown) {
+            level.setBlock(worldPosition, getBlockState().setValue(FormworkBlock.LEVEL, shown), Block.UPDATE_ALL);
+        }
         if (tank.getFluidAmount() >= CAPACITY && pouredAt < 0) {
             pouredAt = level.getGameTime();
-            level.setBlock(worldPosition, getBlockState().setValue(FormworkBlock.FILLED, true), Block.UPDATE_ALL);
         }
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FormworkBlockEntity be) {
-        if (be.pouredAt < 0 || level.getGameTime() % 20 != 0) return;
+        if (level.getGameTime() % 20 != 0) return;
+        // a full mould whose pour time was never recorded (placed full by a command or a structure) starts now
+        if (be.pouredAt < 0 && be.tank.getFluidAmount() >= CAPACITY) {
+            be.pouredAt = level.getGameTime();
+            be.setChanged();
+        }
+        if (be.pouredAt < 0) return;
         if (level.getGameTime() - be.pouredAt < Kind.ROMAN_CONCRETE.stats().cureTicks()) return;
 
         VaultCuredEvent event = NeoForge.EVENT_BUS.post(new VaultCuredEvent(level, pos, FFConfig.SERVER.returnFormwork.get()));

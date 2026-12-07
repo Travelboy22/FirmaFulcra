@@ -68,12 +68,21 @@ def parent_models():
         # a steel truss is open lattice on its sides; seen from above or below it shows its solid chords
         ud = '#chord' if name == 'truss' else None
         fv = name in ('truss', 'girder')
+
+        def chords(lo, hi, bottom, name=name):
+            # 2 px steel plates just inside the top and bottom of the truss, so its chords are solid when you look
+            # up or down from inside the lattice (the outer box's own top and bottom only face outwards)
+            if name != 'truss':
+                return []
+            e = 0.02
+            return [box([lo[0], 14, lo[1] + e], [hi[0], 16 - e, hi[1] - e], '#chord'),
+                    box([lo[0], bottom + e, lo[1] + e], [hi[0], bottom + 2, hi[1] - e], '#chord')]
         write(m + name + '_post.json', {**base, 'textures': {'particle': '#post'},
                                         'elements': [box([a, 0, a], [b, 16, b], '#post')]})
         write(m + name + '_beam.json', {**base, 'textures': {'particle': '#beam'},
-                                        'elements': [box([a, y, a], [b, 16, b], '#beam', ud, fv)]})
+                                        'elements': [box([a, y, a], [b, 16, b], '#beam', ud, fv)] + chords([a, a], [b, b], y)})
         write(m + name + '_connection.json', {**base, 'textures': {'particle': '#beam'},
-                                              'elements': [box([b, y, a], [16, 16, b], '#beam', ud, fv)]})
+                                              'elements': [box([b, y, a], [16, 16, b], '#beam', ud, fv)] + chords([b, a], [16, b], y)})
         # inventory: a post with beam stubs, like TFC's support item
         write(m + name + '_inventory.json', {**base, 'textures': {'particle': '#post'},
                                              'elements': [box([a, 0, a], [b, 16, b], '#post'),
@@ -253,13 +262,23 @@ def main():
                                            ['hit_last', 'upset_not_last', 'punch_not_last'], 4))
 
     # Roman concrete
-    write(t + 'models/block/formwork.json', model('block/cube_bottom_top', side='%s:block/formwork_side' % NS,
-                                                  top='%s:block/formwork_top' % NS, bottom='%s:block/formwork_side' % NS))
-    write(t + 'models/block/formwork_filled.json', model('block/cube_bottom_top', side='%s:block/formwork_side' % NS,
-                                                         top='%s:block/wet_concrete' % NS, bottom='%s:block/formwork_side' % NS))
-    write(t + 'blockstates/formwork.json', {'variants': {'filled=false': {'model': '%s:block/formwork' % NS},
-                                                         'filled=true': {'model': '%s:block/formwork_filled' % NS}}})
-    write(t + 'models/item/formwork.json', {'parent': '%s:block/formwork' % NS})
+    # formwork: an open board mould (floor and four 2 px walls); the concrete inside rises in eighths
+    walls = [box([0, 0, 0], [16, 1, 16], '#boards'),
+             box([0, 1, 0], [16, 16, 2], '#boards'), box([0, 1, 14], [16, 16, 16], '#boards'),
+             box([0, 1, 2], [2, 16, 14], '#boards'), box([14, 1, 2], [16, 16, 14], '#boards')]
+    for lvl in range(9):
+        elements = list(walls)
+        if lvl:
+            top = 1 + 15 * lvl / 8
+            elements.append(box([2, 1, 2], [14, top, 14], '#concrete'))
+        write(t + 'models/block/formwork/level_%d.json' % lvl, {
+            'parent': 'block/block', 'textures': {'particle': '%s:block/formwork_side' % NS,
+                                                   'boards': '%s:block/formwork_side' % NS,
+                                                   'concrete': '%s:block/wet_concrete' % NS},
+            'elements': elements})
+    write(t + 'blockstates/formwork.json', {'variants': {
+        'level=%d' % lvl: {'model': '%s:block/formwork/level_%d' % (NS, lvl)} for lvl in range(9)}})
+    write(t + 'models/item/formwork.json', {'parent': '%s:block/formwork/level_0' % NS})
     loot('formwork', '%s:formwork' % NS)
     axe.append('%s:formwork' % NS)
     write(t + 'models/block/roman_concrete_vault.json', model('block/cube_all', all='%s:block/roman_concrete_vault' % NS))

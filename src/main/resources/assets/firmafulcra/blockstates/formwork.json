@@ -1,10 +1,31 @@
 {
   "variants": {
-    "filled=false": {
-      "model": "firmafulcra:block/formwork"
+    "level=0": {
+      "model": "firmafulcra:block/formwork/level_0"
     },
-    "filled=true": {
-      "model": "firmafulcra:block/formwork_filled"
+    "level=1": {
+      "model": "firmafulcra:block/formwork/level_1"
+    },
+    "level=2": {
+      "model": "firmafulcra:block/formwork/level_2"
+    },
+    "level=3": {
+      "model": "firmafulcra:block/formwork/level_3"
+    },
+    "level=4": {
+      "model": "firmafulcra:block/formwork/level_4"
+    },
+    "level=5": {
+      "model": "firmafulcra:block/formwork/level_5"
+    },
+    "level=6": {
+      "model": "firmafulcra:block/formwork/level_6"
+    },
+    "level=7": {
+      "model": "firmafulcra:block/formwork/level_7"
+    },
+    "level=8": {
+      "model": "firmafulcra:block/formwork/level_8"
     }
   }
 }

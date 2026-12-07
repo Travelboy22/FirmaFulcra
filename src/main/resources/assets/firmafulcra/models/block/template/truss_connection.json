@@ -60,6 +60,70 @@
           "texture": "#chord"
         }
       }
+    },
+    {
+      "from": [
+        13,
+        14,
+        3.02
+      ],
+      "to": [
+        16,
+        15.98,
+        12.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chord"
+        },
+        "east": {
+          "texture": "#chord"
+        },
+        "south": {
+          "texture": "#chord"
+        },
+        "west": {
+          "texture": "#chord"
+        },
+        "up": {
+          "texture": "#chord"
+        },
+        "down": {
+          "texture": "#chord"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        4.02,
+        3.02
+      ],
+      "to": [
+        16,
+        6,
+        12.98
+      ],
+      "faces": {
+        "north": {
+          "texture": "#chord"
+        },
+        "east": {
+          "texture": "#chord"
+        },
+        "south": {
+          "texture": "#chord"
+        },
+        "west": {
+          "texture": "#chord"
+        },
+        "up": {
+          "texture": "#chord"
+        },
+        "down": {
+          "texture": "#chord"
+        }
+      }
     }
   ]
 }

@@ -139,27 +139,11 @@ def formwork():
         img.putpixel((0, y), shade(WOOD, -25))
         img.putpixel((15, y), shade(WOOD, -25))
     save(img, 'block/formwork_side')
-    # top: a board rim around the empty mould
-    img = noise((52, 40, 30), 4, 7)
-    rim = noise(WOOD, 7, 8)
-    for y in range(16):
-        for x in range(16):
-            if x < 2 or x > 13 or y < 2 or y > 13:
-                img.putpixel((x, y), rim.getpixel((x, y)))
-    for i in range(16):
-        img.putpixel((i, 2), shade(WOOD, -45))
-        img.putpixel((2, i), shade(WOOD, -45)) if 2 <= i <= 13 else None
-    save(img, 'block/formwork_top')
     # wet concrete poured in the mould
     img = noise((118, 114, 108), 8, 9)
     rnd = random.Random(10)
     for _ in range(14):
         img.putpixel((rnd.randint(0, 15), rnd.randint(0, 15)), (150, 146, 140, 255))
-    rim = noise(WOOD, 7, 8)
-    for y in range(16):
-        for x in range(16):
-            if x < 1 or x > 14 or y < 1 or y > 14:
-                img.putpixel((x, y), rim.getpixel((x, y)))
     save(img, 'block/wet_concrete')
 
 

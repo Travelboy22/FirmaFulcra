@@ -209,8 +209,10 @@ public class SupportGameTests {
         BlockPos rel = new BlockPos(16, 6, 16);
         h.setBlock(rel, FFBlocks.FORMWORK.get());
         FormworkBlockEntity be = (FormworkBlockEntity) h.getBlockEntity(rel);
-        int filled = be.tank().fill(new FluidStack(FFFluids.ROMAN_CONCRETE.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
-        check(h, filled == 1000 && h.getBlockState(rel).getValue(FormworkBlock.FILLED), "formwork takes a bucket and shows wet concrete");
+        int part = be.tank().fill(new FluidStack(FFFluids.ROMAN_CONCRETE.get(), 375), IFluidHandler.FluidAction.EXECUTE);
+        check(h, part == 375 && h.getBlockState(rel).getValue(FormworkBlock.LEVEL) == 3, "375 mB shows the mould 3/8 full");
+        int filled = part + be.tank().fill(new FluidStack(FFFluids.ROMAN_CONCRETE.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+        check(h, filled == 1000 && h.getBlockState(rel).getValue(FormworkBlock.LEVEL) == 8, "a full mould shows level 8");
         check(h, be.tank().fill(new FluidStack(net.minecraft.world.level.material.Fluids.WATER, 100), IFluidHandler.FluidAction.SIMULATE) == 0,
             "formwork refuses other fluids");
         h.succeedWhen(() -> {
