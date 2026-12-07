@@ -1,0 +1,7 @@
+{
+  "parent": "firmafulcra:block/template/frame_inventory",
+  "textures": {
+    "post": "tfc:block/rock/cobble/diorite",
+    "beam": "tfc:block/rock/cobble/diorite"
+  }
+}

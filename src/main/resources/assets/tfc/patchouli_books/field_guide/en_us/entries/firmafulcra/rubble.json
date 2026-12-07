@@ -1,0 +1,45 @@
+{
+  "name": "Rubble Supports",
+  "category": "tfc:firmafulcra",
+  "icon": "firmafulcra:rock/rubble_support/granite",
+  "sortnum": 1,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "firmafulcra:crafting/rock/rubble_support/granite",
+      "text": "Loose rocks of one kind, a $(thing)Chisel$() and $(thing)Mortar$() make eight. Posts stand up to $(bold)3$() high and a beam spans up to $(bold)5$() blocks.",
+      "title": "Rubble Supports"
+    },
+    {
+      "type": "tfc:multimultiblock",
+      "text": "Rubble posts and a beam. They hold 2 up, 2 down and 4 around, like a timber beam, and they do not burn.",
+      "multiblocks": [
+        {
+          "pattern": [
+            [
+              "TBBBBBQ"
+            ],
+            [
+              "P     P"
+            ],
+            [
+              "P     P"
+            ],
+            [
+              "GGG0GGG"
+            ]
+          ],
+          "mapping": {
+            "P": "firmafulcra:rock/rubble_post/granite",
+            "T": "firmafulcra:rock/rubble_post/granite[south=true]",
+            "Q": "firmafulcra:rock/rubble_post/granite[north=true]",
+            "B": "firmafulcra:rock/rubble_beam/granite[north=true,south=true]",
+            "G": "tfc:rock/raw/andesite",
+            "0": "tfc:rock/raw/andesite"
+          }
+        }
+      ]
+    }
+  ]
+}

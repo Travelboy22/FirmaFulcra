@@ -2,7 +2,7 @@
   "name": "Wrought Iron Girder",
   "category": "tfc:firmafulcra",
   "icon": "firmafulcra:wrought_iron_girder",
-  "sortnum": 3,
+  "sortnum": 4,
   "read_by_default": true,
   "pages": [
     {

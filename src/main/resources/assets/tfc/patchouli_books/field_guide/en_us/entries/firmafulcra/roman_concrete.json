@@ -2,7 +2,7 @@
   "name": "Roman Concrete",
   "category": "tfc:firmafulcra",
   "icon": "firmafulcra:roman_concrete_vault",
-  "sortnum": 5,
+  "sortnum": 6,
   "read_by_default": true,
   "pages": [
     {

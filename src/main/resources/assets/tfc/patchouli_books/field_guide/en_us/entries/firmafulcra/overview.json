@@ -12,7 +12,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(li)$(thing)Timber Frame$(): posts 4, span 5, holds 2 up, 2 down, 5 around.$(li)$(thing)Masonry Arch$(): piers 5, span 7, holds 3 up, 2 down, 5 around.$(li)$(thing)Masonry Column$(): 8 high, the capital holds 4 up, 2 down, 3 around.$(li)$(thing)Wrought Iron Girder$(): posts 4, span 9, holds 2/2/6.$(li)$(thing)Steel Truss$(): posts 6, span 9 or 13, holds 3/3/8.$(li)$(thing)Roman Concrete$(): no posts, holds 4/2/6.",
+      "text": "$(li)$(thing)Rubble Support$(): posts 3, span 5, holds 2 up, 2 down, 4 around.$(li)$(thing)Timber Frame$(): posts 4, span 5, holds 2 up, 2 down, 5 around.$(li)$(thing)Masonry Arch$(): piers 5, span 7, holds 3 up, 2 down, 5 around.$(li)$(thing)Masonry Column$(): 8 high, the capital holds 4 up, 2 down, 3 around.$(li)$(thing)Wrought Iron Girder$(): posts 4, span 9, holds 2/2/6.$(li)$(thing)Steel Truss$(): posts 6, span 9 or 13, holds 3/3/8.$(li)$(thing)Roman Concrete$(): no posts, holds 4/2/6.",
       "title": "At a Glance"
     },
     {

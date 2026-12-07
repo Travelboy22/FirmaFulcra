@@ -27,6 +27,7 @@ public final class FFItems {
 
     public static final Map<Wood, DeferredItem<SpanSupportItem>> TIMBER_FRAMES = new EnumMap<>(Wood.class);
     public static final Map<String, DeferredItem<SpanSupportItem>> COMPAT_TIMBER_FRAMES = new java.util.LinkedHashMap<>();
+    public static final Map<Rock, DeferredItem<SpanSupportItem>> RUBBLE_SUPPORTS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredItem<ColumnItem>> COLUMNS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredItem<ColumnItem>> CAPITALS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredItem<ArchItem>> ARCH_STONES = new EnumMap<>(Rock.class);
@@ -44,6 +45,8 @@ public final class FFItems {
         }
         for (Rock rock : Rock.VALUES) {
             String r = rock.getSerializedName();
+            RUBBLE_SUPPORTS.put(rock, ITEMS.register("rock/rubble_support/" + r, () -> new SpanSupportItem(
+                FFBlocks.RUBBLE_POSTS.get(rock).get(), Kind.RUBBLE, FFBlocks.RUBBLE_BEAMS.get(rock), new Item.Properties())));
             COLUMNS.put(rock, ITEMS.register("rock/column/" + r, () -> new ColumnItem(
                 FFBlocks.COLUMNS.get(rock).get(), FFBlocks.CAPITALS.get(rock).get(), new Item.Properties())));
             CAPITALS.put(rock, ITEMS.register("rock/capital/" + r, () -> new ColumnItem(

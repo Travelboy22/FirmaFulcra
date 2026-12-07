@@ -246,4 +246,24 @@ public class SupportGameTests {
         }
         h.succeed();
     }
+
+    @GameTest(template = T)
+    public static void rubbleSupport(GameTestHelper h) {
+        floor(h);
+        Item rubble = FFItems.RUBBLE_SUPPORTS.get(Rock.GRANITE).get();
+        check(h, use(h, rubble, 16, new BlockPos(4, 1, 10), Direction.UP).consumesAction(), "rubble post");
+        check(h, block(h, 4, 4, 10) == FFBlocks.RUBBLE_POSTS.get(Rock.GRANITE).get() && block(h, 4, 5, 10) == Blocks.AIR,
+            "rubble posts stop at 3, like TFC's");
+        use(h, rubble, 16, new BlockPos(10, 1, 10), Direction.UP);   // gap 5
+        use(h, rubble, 16, new BlockPos(17, 1, 10), Direction.UP);   // gap 6
+        check(h, use(h, rubble, 16, new BlockPos(10, 4, 10), Direction.EAST) == InteractionResult.FAIL, "a 6 gap must be refused");
+        check(h, use(h, rubble, 16, new BlockPos(4, 4, 10), Direction.EAST).consumesAction(), "a 5 gap works");
+        // beam x 5..9, y 4: reach 2 up, 2 down, 4 around
+        check(h, supported(h, 9 + 4, 6, 10 + 4) && !supported(h, 9 + 5, 6, 10) && !supported(h, 7, 7, 10), "rubble reach 2/2/4");
+        BlockPos beam = h.absolutePos(new BlockPos(7, 4, 10));
+        check(h, !h.getLevel().getBlockState(beam).isFlammable(h.getLevel(), beam, Direction.UP), "stone does not burn");
+        check(h, h.getLevel().getRecipeManager().byKey(FirmaFulcra.id("crafting/rock/rubble_support/granite")).isPresent(),
+            "rubble support recipe loaded");
+        h.succeed();
+    }
 }

@@ -2,7 +2,7 @@
   "name": "Steel Truss",
   "category": "tfc:firmafulcra",
   "icon": "firmafulcra:steel_truss",
-  "sortnum": 4,
+  "sortnum": 5,
   "read_by_default": true,
   "pages": [
     {

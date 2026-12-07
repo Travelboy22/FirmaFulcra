@@ -10,7 +10,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 import dev.travelboy.firmafulcra.FirmaFulcra;
 
-/** The mod's creative tab, ordered by age: timber, masonry, iron, steel, concrete. */
+/** The mod's creative tab, ordered by age: rubble, timber, masonry, iron, steel, concrete. */
 public final class FFCreativeTab {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, FirmaFulcra.MOD_ID);
 
@@ -18,6 +18,7 @@ public final class FFCreativeTab {
         .title(Component.translatable("itemGroup.firmafulcra"))
         .icon(() -> FFItems.STEEL_TRUSS.get().getDefaultInstance())
         .displayItems((params, out) -> {
+            for (Rock r : Rock.VALUES) out.accept(FFItems.RUBBLE_SUPPORTS.get(r).get());
             for (Wood w : Wood.VALUES) out.accept(FFItems.TIMBER_FRAMES.get(w).get());
             FFItems.COMPAT_TIMBER_FRAMES.values().forEach(i -> out.accept(i.get()));
             for (Rock r : Rock.VALUES) {

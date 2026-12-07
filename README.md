@@ -1,6 +1,6 @@
 # Firma Fulcra
 
-Mine supports for TerraFirmaCraft beyond the timber beam. Timber frames, masonry arches and columns, wrought iron girders, steel trusses and poured Roman concrete vaults each hold up a different area of rock, stand at a different height, span a different gap and are built in their own way.
+Mine supports for TerraFirmaCraft beyond the timber beam. Rubble supports, timber frames, masonry arches and columns, wrought iron girders, steel trusses and poured Roman concrete vaults each hold up a different area of rock, stand at a different height, span a different gap and are built in their own way.
 
 Every support is registered through TFC's own support data, so TFC's collapses, the TFC Support Indicator and other TFC addons all see exactly the area each one holds. There is no second collapse system.
 
@@ -13,6 +13,7 @@ Every support is registered through TFC's own support data, so TFC's collapses, 
 | Support | Posts | Span | Holds (up / down / around) | Built from |
 |---|---|---|---|---|
 | TFC support beam (unchanged) | 3 | 5 | 2 / 2 / 4 | logs and a saw |
+| Rubble Support | 3 | 5 | 2 / 2 / 4 | loose rocks, a chisel and mortar |
 | Timber Frame | 4 | 5 | 2 / 2 / 5 | lumber and copper rods |
 | Masonry Arch | piers up to 5 | 7 | 3 / 2 / 5 | rock bricks and mortar |
 | Masonry Column (capital) | 8 drums | none | 4 / 2 / 3 | rock bricks and mortar |
@@ -23,6 +24,9 @@ Every support is registered through TFC's own support data, so TFC's collapses, 
 "Holds" means a box around the supporting block: that many blocks above it, below it, and to every side. A steel truss therefore keeps a hall 29 blocks wide standing.
 
 All of these numbers are data and can be changed by a datapack (see "For modpack makers").
+
+### Rubble Support
+`firmafulcra:rock/rubble_support/<rock>` for every TFC rock: 3 loose rocks of one kind (mossy ones too), a chisel and 2 mortar make 8. It builds exactly like TFC's support beam (posts 3 high, span 5) and holds the same area, but it is stone: it does not burn, and it is made from what you dig out anyway. The posts and beams show the rock's cobble texture, so they stand out against raw rock.
 
 ### Timber Frame
 `firmafulcra:wood/timber_frame/<wood>` for every TFC wood, and for the woods of ArborFirmaCraft (14) and Beneath (crimson, warped) when those mods are installed. Use it on top of a block to raise a post up to 4 high in one go (sneak to place one). Use it on the side of a frame post to fill a beam to the next frame post in line, up to 5 blocks away. A span costs one item per block filled.
@@ -75,7 +79,7 @@ Firma Fulcra adds a "Mine Supports" category to TFC's own Field Guide rather tha
 | File | What it sets |
 |---|---|
 | `data/firmafulcra/tfc/support/*.json` | The area each block holds. TFC's own format: `{"ingredient": [blocks], "support_up": 2, "support_down": 2, "support_horizontal": 5}`. Override a file of the same path to change it. |
-| `data/<any>/firmafulcra/support_kind/<kind>.json` | Building numbers per kind. Fields: `post_height`, `span`, `span_with_shoes`, `cure_ticks`. Kinds: `timber_frame`, `masonry_arch`, `masonry_column`, `wrought_iron_girder`, `steel_truss`, `roman_concrete`. The file name picks the kind, so a pack can put its version in its own namespace. |
+| `data/<any>/firmafulcra/support_kind/<kind>.json` | Building numbers per kind. Fields: `post_height`, `span`, `span_with_shoes`, `cure_ticks`. Kinds: `rubble`, `timber_frame`, `masonry_arch`, `masonry_column`, `wrought_iron_girder`, `steel_truss`, `roman_concrete`. The file name picks the kind, so a pack can put its version in its own namespace. |
 
 Example, a datapack that lets trusses span 15 on shoes and cures concrete in half a day:
 
@@ -91,6 +95,7 @@ Changes apply on `/reload`. If you raise a reach, TFC's search range follows aut
 
 ### Recipes
 All recipes are plain JSON under `data/firmafulcra/recipe/`:
+- `crafting/rock/rubble_support/<rock>` (TFC advanced shaped crafting, damages the chisel)
 - `crafting/wood/timber_frame/<wood>`
 - `crafting/rock/column/<rock>`, `crafting/rock/capital/<rock>`, `crafting/rock/arch_stones/<rock>`
 - `anvil/wrought_iron_girder` (tier 3), `anvil/steel_truss` (tier 4), `anvil/steel_truss_shoe` (tier 4)

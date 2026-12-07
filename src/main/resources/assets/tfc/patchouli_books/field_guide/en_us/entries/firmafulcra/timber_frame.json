@@ -2,7 +2,7 @@
   "name": "Timber Frame",
   "category": "tfc:firmafulcra",
   "icon": "firmafulcra:wood/timber_frame/oak",
-  "sortnum": 1,
+  "sortnum": 2,
   "read_by_default": true,
   "pages": [
     {

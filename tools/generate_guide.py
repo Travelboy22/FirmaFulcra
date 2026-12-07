@@ -59,13 +59,22 @@ def main():
 
     entry('overview', 'Beyond the Timber Beam', '%s:wood/timber_frame/oak' % NS, 0, [
         text('A $(l:core_mechanics/support_beams)Support Beam$() holds the rock in a $(bold)9 x 5 x 9$() area, its posts stand $(bold)3$() high and its beams span $(bold)5$() blocks. Deeper mines and bigger halls need more.$(br2)Each support on the next pages is listed in the same support data as the timber beam, so collapses respect it in exactly the same way.', 'Mine Supports'),
-        text('$(li)$(thing)Timber Frame$(): posts 4, span 5, holds 2 up, 2 down, 5 around.$(li)$(thing)Masonry Arch$(): piers 5, span 7, holds 3 up, 2 down, 5 around.$(li)$(thing)Masonry Column$(): 8 high, the capital holds 4 up, 2 down, 3 around.$(li)$(thing)Wrought Iron Girder$(): posts 4, span 9, holds 2/2/6.$(li)$(thing)Steel Truss$(): posts 6, span 9 or 13, holds 3/3/8.$(li)$(thing)Roman Concrete$(): no posts, holds 4/2/6.', 'At a Glance'),
+        text('$(li)$(thing)Rubble Support$(): posts 3, span 5, holds 2 up, 2 down, 4 around.$(li)$(thing)Timber Frame$(): posts 4, span 5, holds 2 up, 2 down, 5 around.$(li)$(thing)Masonry Arch$(): piers 5, span 7, holds 3 up, 2 down, 5 around.$(li)$(thing)Masonry Column$(): 8 high, the capital holds 4 up, 2 down, 3 around.$(li)$(thing)Wrought Iron Girder$(): posts 4, span 9, holds 2/2/6.$(li)$(thing)Steel Truss$(): posts 6, span 9 or 13, holds 3/3/8.$(li)$(thing)Roman Concrete$(): no posts, holds 4/2/6.', 'At a Glance'),
         text('Every spanning support is placed like a timber beam. Use it on top of a block to raise its posts. Use it on the $(thing)side$() of a post to fill the gap to the next post in line, if that post is close enough. A span costs one item per block it fills.$(br2)Timber burns. Stone, iron and concrete do not, and neither do timber frames of $(thing)Crimson$() or $(thing)Warped$() wood from Beneath.', 'Building'),
+    ])
+
+    rub = '%s:rock/rubble_post/granite' % NS
+    entry('rubble', 'Rubble Supports', '%s:rock/rubble_support/granite' % NS, 1, [
+        crafting('%s:crafting/rock/rubble_support/granite' % NS, 'Loose rocks of one kind, a $(thing)Chisel$() and $(thing)Mortar$() make eight. Posts stand up to $(bold)3$() high and a beam spans up to $(bold)5$() blocks.', 'Rubble Supports'),
+        diagram('Rubble posts and a beam. They hold 2 up, 2 down and 4 around, like a timber beam, and they do not burn.',
+                mb(['TBBBBBQ', 'P     P', 'P     P', 'GGG0GGG'],
+                   {'P': rub, 'T': rub + '[south=true]', 'Q': rub + '[north=true]',
+                    'B': '%s:rock/rubble_beam/granite[north=true,south=true]' % NS, 'G': ROCK, '0': ROCK})),
     ])
 
     oak_post = '%s:wood/frame_post/oak' % NS
     oak_beam = '%s:wood/frame_beam/oak[north=true,south=true]' % NS
-    entry('timber_frame', 'Timber Frame', '%s:wood/timber_frame/oak' % NS, 1, [
+    entry('timber_frame', 'Timber Frame', '%s:wood/timber_frame/oak' % NS, 2, [
         crafting('%s:crafting/wood/timber_frame/oak' % NS, 'Lumber held together with $(thing)Copper Rods$(). Posts stand up to $(bold)4$() high and a beam spans up to $(bold)5$() blocks.', 'Timber Frame'),
         diagram('A frame: two posts and a beam.',
                 mb(['TBBBBBQ', 'P     P', 'P     P', 'P     P', 'GGG0GGG'],
@@ -79,7 +88,7 @@ def main():
     def stone(d):
         return '%s[axis=z,depth=%d]' % (arch, d)
 
-    entry('masonry', 'Masonry Arches and Columns', '%s:rock/capital/granite' % NS, 2, [
+    entry('masonry', 'Masonry Arches and Columns', '%s:rock/capital/granite' % NS, 3, [
         crafting('%s:crafting/rock/column/granite' % NS, 'Column drums are made from bricks and $(thing)Mortar$(). Stack them one at a time, up to $(bold)8$() high.', 'Column Drums'),
         crafting('%s:crafting/rock/capital/granite' % NS, 'A $(thing)Capital$() crowns a column. Only the capital supports, but it reaches $(bold)4$() blocks up, good for tall chambers and stopes.', 'Capital'),
         diagram('A column with its capital.',
@@ -92,7 +101,7 @@ def main():
     ])
 
     iron_post = '%s:wrought_iron_post' % NS
-    entry('wrought_iron_girder', 'Wrought Iron Girder', '%s:wrought_iron_girder' % NS, 3, [
+    entry('wrought_iron_girder', 'Wrought Iron Girder', '%s:wrought_iron_girder' % NS, 4, [
         {'type': 'tfc:anvil_recipe', 'recipe': '%s:anvil/wrought_iron_girder' % NS,
          'text': 'Two girders are worked from a $(thing)Double Wrought Iron Sheet$() on an anvil.'},
         text('Iron posts stand up to $(bold)4$() high, and a girder spans up to $(bold)9$() blocks between them. It holds 2 up, 2 down and $(bold)6$() around, enough for a wide gallery.', 'Girders'),
@@ -104,7 +113,7 @@ def main():
 
     steel_post = '%s:steel_post' % NS
     shoe = '%s:steel_truss_shoe' % NS
-    entry('steel_truss', 'Steel Truss', '%s:steel_truss' % NS, 4, [
+    entry('steel_truss', 'Steel Truss', '%s:steel_truss' % NS, 5, [
         {'type': 'tfc:anvil_recipe', 'recipe': '%s:anvil/steel_truss' % NS,
          'text': 'Two truss pieces are worked from a $(thing)Double Steel Sheet$().'},
         {'type': 'tfc:anvil_recipe', 'recipe': '%s:anvil/steel_truss_shoe' % NS,
@@ -115,7 +124,7 @@ def main():
                    {'S': shoe, 'P': steel_post, 'T': '%s:steel_truss[north=true,south=true]' % NS, 'R': ROCK, '0': ROCK})),
     ])
 
-    entry('roman_concrete', 'Roman Concrete', '%s:roman_concrete_vault' % NS, 5, [
+    entry('roman_concrete', 'Roman Concrete', '%s:roman_concrete_vault' % NS, 6, [
         crafting('%s:crafting/concrete_mix' % NS, '$(thing)Opus caementicium$(). Mortar, lime, sand and a pozzolana such as $(thing)Wood Ash$() make the dry mix.', 'Concrete Mix'),
         {'type': 'tfc:instant_barrel_recipe', 'recipe': '%s:barrel/roman_concrete' % NS,
          'text': 'Stir the mix into a barrel of water: each mix makes 250 mB of $(thing)Roman Concrete$(). Carry it in a bucket.'},

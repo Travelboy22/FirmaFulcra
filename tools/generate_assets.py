@@ -133,7 +133,7 @@ def anvil(ingredient_tag, result, count, rules, tier):
 def main():
     parent_models()
     t = 'assets/%s/' % NS
-    support = {k: [] for k in ['timber_frame_beam', 'masonry_arch', 'masonry_capital',
+    support = {k: [] for k in ['rubble_beam', 'timber_frame_beam', 'masonry_arch', 'masonry_capital',
                                'wrought_iron_girder', 'steel_truss', 'roman_concrete_vault']}
     axe, pick, all_supports = [], [], []
 
@@ -154,6 +154,22 @@ def main():
         recipe('crafting/wood/timber_frame/' + w, {**cond(mod), **shaped(['LRL', 'L L'], {'L': L, 'R': R}, '%s:wood/timber_frame/%s' % (NS, w), 4)})
 
     for r in ROCKS:
+        # rubble supports: mortared loose rock
+        raw = 'tfc:block/rock/cobble/%s' % r  # cobble, so a post stands out against the raw rock around it
+        post_beam('rock/rubble_post/' + r, 'rock/rubble_beam/' + r, 'rock/rubble_support/' + r, 'frame', raw, raw)
+        support['rubble_beam'].append('%s:rock/rubble_beam/%s' % (NS, r))
+        pick += ['%s:rock/rubble_post/%s' % (NS, r), '%s:rock/rubble_beam/%s' % (NS, r)]
+        lang['block.%s.rock.rubble_post.%s' % (NS, r)] = '%s Rubble Post' % title(r)
+        lang['block.%s.rock.rubble_beam.%s' % (NS, r)] = '%s Rubble Beam' % title(r)
+        lang['item.%s.rock.rubble_support.%s' % (NS, r)] = '%s Rubble Support' % title(r)
+        recipe('crafting/rock/rubble_support/' + r, {
+            'type': 'tfc:advanced_shaped_crafting', 'category': 'building', 'input_column': 0,
+            'pattern': ['AB', 'AC', 'AC'],
+            'key': {'A': [{'item': 'tfc:rock/loose/' + r}, {'item': 'tfc:rock/mossy_loose/' + r}],
+                    'B': {'tag': 'c:tools/chisel'}, 'C': {'item': 'tfc:mortar'}},
+            'remainder': {'modifiers': [{'type': 'tfc:damage_crafting_remainder'}]},
+            'result': {'id': '%s:rock/rubble_support/%s' % (NS, r), 'count': 8}})
+
         smooth = 'tfc:block/rock/smooth/%s' % r
         bricks = 'tfc:block/rock/bricks/%s' % r
         col, cap, arch = 'rock/column/' + r, 'rock/capital/' + r, 'rock/arch/' + r
@@ -233,7 +249,7 @@ def main():
                                      'output_fluid': {'id': '%s:roman_concrete' % NS, 'amount': 250}})
 
     # TFC support data: reach of each supporting block (TFC's own format and loader)
-    reach = {'timber_frame_beam': (2, 2, 5), 'masonry_arch': (3, 2, 5),
+    reach = {'rubble_beam': (2, 2, 4), 'timber_frame_beam': (2, 2, 5), 'masonry_arch': (3, 2, 5),
              'masonry_capital': (4, 2, 3), 'wrought_iron_girder': (2, 2, 6), 'steel_truss': (3, 3, 8),
              'roman_concrete_vault': (4, 2, 6)}
     for name, blocks in support.items():
@@ -251,7 +267,7 @@ def main():
         all_supports += blocks if mod is None else [{'id': b, 'required': False} for b in blocks]
 
     # support kind data: building numbers
-    kinds = {'timber_frame': {'post_height': 4, 'span': 5}, 'masonry_arch': {'post_height': 5, 'span': 7},
+    kinds = {'rubble': {'post_height': 3, 'span': 5}, 'timber_frame': {'post_height': 4, 'span': 5}, 'masonry_arch': {'post_height': 5, 'span': 7},
              'masonry_column': {'post_height': 8}, 'wrought_iron_girder': {'post_height': 4, 'span': 9},
              'steel_truss': {'post_height': 6, 'span': 9, 'span_with_shoes': 13},
              'roman_concrete': {'cure_ticks': 24000}}

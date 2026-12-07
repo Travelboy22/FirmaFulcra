@@ -57,7 +57,7 @@ public class KindStatsManager extends SimpleJsonResourceReloadListener {
         files.forEach((id, json) -> {
             Kind kind = Kind.byId(id.getPath());
             if (kind == null) {
-                FirmaFulcra.LOGGER.warn("Unknown support kind file {} (known kinds: timber_frame, masonry_arch, "
+                FirmaFulcra.LOGGER.warn("Unknown support kind file {} (known kinds: rubble, timber_frame, masonry_arch, "
                     + "masonry_column, wrought_iron_girder, steel_truss, roman_concrete)", id);
                 return;
             }

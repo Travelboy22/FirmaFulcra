@@ -40,6 +40,9 @@ public final class FFBlocks {
     /** Timber frames for addon woods (see {@link CompatWoods}), keyed by wood name; empty when no addon is installed. */
     public static final Map<String, DeferredBlock<KindPostBlock>> COMPAT_FRAME_POSTS = new java.util.LinkedHashMap<>();
     public static final Map<String, DeferredBlock<KindBeamBlock>> COMPAT_FRAME_BEAMS = new java.util.LinkedHashMap<>();
+    /** Rubble supports: posts and beams of mortared loose rock, one pair per TFC rock. */
+    public static final Map<Rock, DeferredBlock<KindPostBlock>> RUBBLE_POSTS = new EnumMap<>(Rock.class);
+    public static final Map<Rock, DeferredBlock<KindBeamBlock>> RUBBLE_BEAMS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredBlock<ColumnBlock>> COLUMNS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredBlock<CapitalBlock>> CAPITALS = new EnumMap<>(Rock.class);
     public static final Map<Rock, DeferredBlock<ArchBlock>> ARCHES = new EnumMap<>(Rock.class);
@@ -61,6 +64,10 @@ public final class FFBlocks {
         }
         for (Rock rock : Rock.VALUES) {
             String r = rock.getSerializedName();
+            RUBBLE_POSTS.put(rock, BLOCKS.register("rock/rubble_post/" + r,
+                () -> new KindPostBlock(Kind.RUBBLE, rubbleProps(rock))));
+            RUBBLE_BEAMS.put(rock, BLOCKS.register("rock/rubble_beam/" + r,
+                () -> new KindBeamBlock(Kind.RUBBLE, FFItems.RUBBLE_SUPPORTS.get(rock), rubbleProps(rock))));
             COLUMNS.put(rock, BLOCKS.register("rock/column/" + r, () -> new ColumnBlock(stoneProps(rock))));
             CAPITALS.put(rock, BLOCKS.register("rock/capital/" + r, () -> new CapitalBlock(stoneProps(rock))));
             ARCHES.put(rock, BLOCKS.register("rock/arch/" + r, () -> new ArchBlock(
@@ -88,6 +95,11 @@ public final class FFBlocks {
 
     private static ExtendedProperties woodProps(Wood wood) {
         return ExtendedProperties.of(wood.woodColor()).strength(1.5F).sound(SoundType.WOOD).noOcclusion().flammableLikeLogs();
+    }
+
+    /** Like TFG Modern's rock supports: pickaxe, needs the right tool, hardness 5, resistance 8; stone does not burn. */
+    private static ExtendedProperties rubbleProps(Rock rock) {
+        return ExtendedProperties.of(rock.color()).strength(5.0F, 8.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops();
     }
 
     private static ExtendedProperties compatWoodProps(CompatWoods.Entry e) {

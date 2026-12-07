@@ -8,12 +8,13 @@ import net.minecraft.resources.ResourceLocation;
 import dev.travelboy.firmafulcra.FirmaFulcra;
 
 /**
- * The six support kinds this mod adds. Each kind has its own way of building; the numbers that tune it
+ * The seven support kinds this mod adds. Each kind has its own way of building; the numbers that tune it
  * (post height, span, cure time) live in {@link KindStats}, loaded from data. How far a kind supports rock
  * is never stored here: that is TFC's own {@code tfc/support} data, so TFC's collapse code, the TFC Support
  * Indicator and every other TFC addon read the same reach.
  */
 public enum Kind {
+    RUBBLE(new KindStats(3, 5, 0, 0)),
     TIMBER_FRAME(new KindStats(4, 5, 0, 0)),
     MASONRY_ARCH(new KindStats(5, 7, 0, 0)),
     MASONRY_COLUMN(new KindStats(8, 0, 0, 0)),

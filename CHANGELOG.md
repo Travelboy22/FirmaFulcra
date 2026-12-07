@@ -1,3 +1,11 @@
+# Firma Fulcra 1.0.3 for Minecraft 1.21.1 (NeoForge)
+
+## New
+- Rubble Supports (`firmafulcra:rock/rubble_support/<rock>`, every TFC rock), the cheap early stone support: posts 3 high, span 5, holds 2 up, 2 down, 4 around, like TFC's timber beam. Stone does not burn.
+- Recipe `crafting/rock/rubble_support/<rock>` (`tfc:advanced_shaped_crafting`): 3 loose or mossy loose rocks of one kind, a chisel (damaged) and 2 mortar give 8.
+- Blocks `rock/rubble_post/<rock>` and `rock/rubble_beam/<rock>` with the rock's cobble texture. Pickaxe, needs the right tool, hardness 5, resistance 8.
+- Support data `data/firmafulcra/tfc/support/rubble_beam.json`, kind data `data/firmafulcra/firmafulcra/support_kind/rubble.json`, a field guide page, an EMI page and Jade lines.
+
 # Firma Fulcra 1.0.2 for Minecraft 1.21.1 (NeoForge)
 
 ## Removed
