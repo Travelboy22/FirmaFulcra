@@ -1,3 +1,8 @@
+# Firma Fulcra 1.0.8 for Minecraft 1.20.1 (Forge)
+
+## Fixed
+- With ArborFirmaCraft installed, the 1.20.1 version added araucaria, beech, ginkgo and mahoe timber frames, which ArborFirmaCraft for 1.20.1 does not have: they had no textures and no recipe. They are gone; the 10 ArborFirmaCraft woods of 1.20.1 (baobab, cypress, eucalyptus, fig, hevea, ipe, ironwood, mahogany, teak, tualang) are unchanged. The 1.21.1 version is not affected and stays at 1.0.7.
+
 # Firma Fulcra 1.0.7 for Minecraft 1.21.1 (NeoForge) and 1.20.1 (Forge)
 
 ## Fixed

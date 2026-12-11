@@ -20,8 +20,9 @@ ROCKS = ['granite', 'diorite', 'gabbro', 'shale', 'claystone', 'limestone', 'con
 # so their recipes, loot tables and support data go in built-in datapacks (resourcepacks/compat_<mod>) that
 # FirmaFulcra.addPacks enables only when that addon is installed.
 # This is the Forge 1.20.1 / TFC 3.2 branch: plural data folders, older recipe formats, forge: tags.
-COMPAT = [('afc', w) for w in ['araucaria', 'baobab', 'beech', 'cypress', 'eucalyptus', 'fig', 'ginkgo', 'hevea', 'ipe',
-                               'ironwood', 'mahoe', 'mahogany', 'teak', 'tualang']] + [('beneath', 'crimson'), ('beneath', 'warped')]
+# ArborFirmaCraft for 1.20.1 has 10 woods (araucaria, beech, ginkgo and mahoe exist only in its 1.21.1 version)
+COMPAT = [('afc', w) for w in ['baobab', 'cypress', 'eucalyptus', 'fig', 'hevea', 'ipe',
+                               'ironwood', 'mahogany', 'teak', 'tualang']] + [('beneath', 'crimson'), ('beneath', 'warped')]
 FACES = ['north', 'east', 'south', 'west', 'up', 'down']
 
 lang = {}

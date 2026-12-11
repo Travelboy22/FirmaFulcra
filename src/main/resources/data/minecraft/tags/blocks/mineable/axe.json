@@ -41,27 +41,11 @@
     "firmafulcra:wood/frame_post/willow",
     "firmafulcra:wood/frame_beam/willow",
     {
-      "id": "firmafulcra:wood/frame_post/araucaria",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_beam/araucaria",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/baobab",
       "required": false
     },
     {
       "id": "firmafulcra:wood/frame_beam/baobab",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_post/beech",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_beam/beech",
       "required": false
     },
     {
@@ -89,14 +73,6 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_post/ginkgo",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_beam/ginkgo",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_post/hevea",
       "required": false
     },
@@ -118,14 +94,6 @@
     },
     {
       "id": "firmafulcra:wood/frame_beam/ironwood",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_post/mahoe",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_beam/mahoe",
       "required": false
     },
     {

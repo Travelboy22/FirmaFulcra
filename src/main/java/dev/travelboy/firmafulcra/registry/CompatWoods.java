@@ -20,8 +20,9 @@ public final class CompatWoods {
         }
     }
 
-    private static final String[] AFC = {"araucaria", "baobab", "beech", "cypress", "eucalyptus", "fig", "ginkgo", "hevea",
-        "ipe", "ironwood", "mahoe", "mahogany", "teak", "tualang"};
+    /** ArborFirmaCraft's woods on 1.20.1 (araucaria, beech, ginkgo and mahoe exist only in its 1.21.1 version). */
+    private static final String[] AFC = {"baobab", "cypress", "eucalyptus", "fig", "hevea", "ipe", "ironwood", "mahogany",
+        "teak", "tualang"};
 
     public static final List<Entry> ALL;
 

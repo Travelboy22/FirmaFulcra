@@ -84,15 +84,7 @@
     "firmafulcra:steel_truss",
     "firmafulcra:roman_concrete_vault",
     {
-      "id": "firmafulcra:wood/frame_beam/araucaria",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_beam/baobab",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_beam/beech",
       "required": false
     },
     {
@@ -108,10 +100,6 @@
       "required": false
     },
     {
-      "id": "firmafulcra:wood/frame_beam/ginkgo",
-      "required": false
-    },
-    {
       "id": "firmafulcra:wood/frame_beam/hevea",
       "required": false
     },
@@ -121,10 +109,6 @@
     },
     {
       "id": "firmafulcra:wood/frame_beam/ironwood",
-      "required": false
-    },
-    {
-      "id": "firmafulcra:wood/frame_beam/mahoe",
       "required": false
     },
     {

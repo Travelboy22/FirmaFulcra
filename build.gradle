@@ -84,6 +84,12 @@ dependencies {
         modRuntimeOnly "maven.modrinth:rhino:${rhino_version}"
         modRuntimeOnly "maven.modrinth:architectury-api:${architectury_version}"
     }
+    // Add-on woods for the GameTests: gradlew runGameTestServer -PwithAddons (dev only, never in the jar)
+    if (project.hasProperty('withAddons')) {
+        modRuntimeOnly "maven.modrinth:arborfirmacraft-afc:9owFdGMw"
+        modRuntimeOnly "maven.modrinth:beneath:vJG1yevl"
+    }
+
 }
 
 jar {
