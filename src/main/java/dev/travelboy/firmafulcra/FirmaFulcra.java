@@ -15,6 +15,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import org.slf4j.Logger;
 
+import dev.travelboy.firmafulcra.custom.CustomSupportPack;
+import dev.travelboy.firmafulcra.custom.CustomSupports;
 import dev.travelboy.firmafulcra.kind.KindStatsManager;
 import dev.travelboy.firmafulcra.network.KindStatsPayload;
 import dev.travelboy.firmafulcra.registry.FFBlockEntities;
@@ -44,6 +46,8 @@ public class FirmaFulcra {
         FFFluids.FLUIDS.register(modBus);
         FFBlockEntities.TYPES.register(modBus);
         FFCreativeTab.TABS.register(modBus);
+        // modpack supports: config/firmafulcra/supports/*.json and the KubeJS registerSupports startup event
+        CustomSupports.load(modBus);
         // FFFluids registers its liquid block into FFBlocks.BLOCKS from its static initializer
         LOGGER.debug("Fluid block {}", FFFluids.ROMAN_CONCRETE_BLOCK.getId());
 
@@ -72,6 +76,9 @@ public class FirmaFulcra {
      * file naming blocks that are not registered fails to load.
      */
     private void addCompatPacks(net.neoforged.neoforge.event.AddPackFindersEvent event) {
+        // models, names, loot, tags and TFC data of the modpack's custom supports, generated in memory
+        net.minecraft.server.packs.repository.Pack custom = CustomSupportPack.create(event.getPackType());
+        if (custom != null) event.addRepositorySource(consumer -> consumer.accept(custom));
         if (event.getPackType() != net.minecraft.server.packs.PackType.SERVER_DATA) return;
         for (String mod : new String[] {"afc", "beneath"}) {
             if (!net.neoforged.fml.ModList.get().isLoaded(mod)) continue;

@@ -33,6 +33,10 @@ public final class FFCreativeTab {
             out.accept(FFItems.CONCRETE_MIX.get());
             out.accept(FFItems.ROMAN_CONCRETE_BUCKET.get());
             out.accept(FFItems.ROMAN_CONCRETE_VAULT.get());
+            for (var r : dev.travelboy.firmafulcra.custom.CustomSupports.registered()) {
+                out.accept(r.item().get());
+                if (r.secondItem() != null) out.accept(r.secondItem().get());
+            }
         })
         .build());
 

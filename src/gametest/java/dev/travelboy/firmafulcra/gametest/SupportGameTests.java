@@ -1,6 +1,5 @@
 package dev.travelboy.firmafulcra.gametest;
 
-import java.util.EnumMap;
 import java.util.Map;
 import java.util.Set;
 
@@ -201,8 +200,8 @@ public class SupportGameTests {
     @GameTest(template = T, timeoutTicks = 200)
     public static void romanConcreteVault(GameTestHelper h) {
         floor(h);
-        Map<Kind, KindStats> original = new EnumMap<>(KindStatsManager.all());
-        Map<Kind, KindStats> fast = new EnumMap<>(original);
+        Map<Kind, KindStats> original = new java.util.HashMap<>(KindStatsManager.all());
+        Map<Kind, KindStats> fast = new java.util.HashMap<>(original);
         fast.put(Kind.ROMAN_CONCRETE, new KindStats(0, 0, 0, 40));
         KindStatsManager.set(fast);
 
@@ -266,6 +265,36 @@ public class SupportGameTests {
         check(h, !h.getLevel().getBlockState(beam).isFlammable(h.getLevel(), beam, Direction.UP), "stone does not burn");
         check(h, h.getLevel().getRecipeManager().byKey(FirmaFulcra.id("crafting/rock/rubble_support/granite")).isPresent(),
             "rubble support recipe loaded");
+        h.succeed();
+    }
+
+    /**
+     * A custom support from {@code config/firmafulcra/supports/}: run-gametest's config holds {@code fftest:iron_brace}
+     * (span type, posts 5, span 7, reach 3 up, 1 down, 6 around, metal). Passes trivially if that file is absent.
+     */
+    @GameTest(template = T)
+    public static void customSupportFromConfig(GameTestHelper h) {
+        var reg = dev.travelboy.firmafulcra.custom.CustomSupports.registered().stream()
+            .filter(r -> r.def().id.toString().equals("fftest:iron_brace")).findFirst();
+        if (reg.isEmpty()) {
+            h.succeed();
+            return;
+        }
+        floor(h);
+        Item item = reg.get().item().get();
+        check(h, use(h, item, 32, new BlockPos(2, 1, 10), Direction.UP).consumesAction(), "custom post");
+        check(h, h.getBlockState(new BlockPos(2, 6, 10)).getBlock() == reg.get().main().get()
+            && h.getBlockState(new BlockPos(2, 7, 10)).isAir(), "custom posts stop at 5");
+        use(h, item, 32, new BlockPos(10, 1, 10), Direction.UP);   // gap 7
+        use(h, item, 32, new BlockPos(19, 1, 10), Direction.UP);   // gap 8
+        check(h, use(h, item, 32, new BlockPos(10, 6, 10), Direction.EAST) == InteractionResult.FAIL, "a gap of 8 must be refused");
+        check(h, use(h, item, 32, new BlockPos(2, 6, 10), Direction.EAST).consumesAction(), "a gap of 7 works");
+        check(h, h.getBlockState(new BlockPos(6, 6, 10)).getBlock() == reg.get().second().get(), "custom beam placed");
+        // beam x 3..9, y 6: reach 3 up, 1 down, 6 around
+        check(h, supported(h, 9 + 6, 9, 16), "custom reach: 3 up, 6 around");
+        check(h, !supported(h, 9 + 7, 9, 10), "custom reach stops at 6 around");
+        check(h, !supported(h, 6, 10, 10), "custom reach stops at 3 up");
+        check(h, supported(h, 6, 5, 10) && !supported(h, 6, 4, 13), "custom reach: 1 down");
         h.succeed();
     }
 }

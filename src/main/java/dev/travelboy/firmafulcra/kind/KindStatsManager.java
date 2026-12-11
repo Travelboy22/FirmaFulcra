@@ -1,6 +1,5 @@
 package dev.travelboy.firmafulcra.kind;
 
-import java.util.EnumMap;
 import java.util.Map;
 
 import com.google.gson.Gson;
@@ -46,7 +45,7 @@ public class KindStatsManager extends SimpleJsonResourceReloadListener {
     }
 
     private static Map<Kind, KindStats> defaults() {
-        Map<Kind, KindStats> map = new EnumMap<>(Kind.class);
+        Map<Kind, KindStats> map = new java.util.HashMap<>();
         for (Kind k : Kind.values()) map.put(k, k.defaults);
         return map;
     }
@@ -55,10 +54,13 @@ public class KindStatsManager extends SimpleJsonResourceReloadListener {
     protected void apply(Map<ResourceLocation, JsonElement> files, ResourceManager manager, ProfilerFiller profiler) {
         Map<Kind, KindStats> map = defaults();
         files.forEach((id, json) -> {
-            Kind kind = Kind.byId(id.getPath());
+            // the mod's own kinds are matched by file name in any namespace; custom kinds by namespace and name
+            Kind found = Kind.byId(id.toString());
+            if (found == null) found = Kind.byId(id.getPath());
+            if (found != null && found.isCustom() && !found.id().equals(id.toString())) found = null;
+            final Kind kind = found;
             if (kind == null) {
-                FirmaFulcra.LOGGER.warn("Unknown support kind file {} (known kinds: rubble, timber_frame, masonry_arch, "
-                    + "masonry_column, wrought_iron_girder, steel_truss, roman_concrete)", id);
+                FirmaFulcra.LOGGER.warn("Unknown support kind file {} (known kinds: {})", id, Kind.values());
                 return;
             }
             KindStats.CODEC.parse(JsonOps.INSTANCE, json)

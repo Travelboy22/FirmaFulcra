@@ -14,7 +14,8 @@ import dev.travelboy.firmafulcra.block.ColumnBlock;
 import dev.travelboy.firmafulcra.kind.Kind;
 
 /**
- * Column drums and capitals. Drums refuse to stack past the masonry column's {@code post_height}; the tooltip
+ * Column drums and capitals (masonry, or a modpack's custom column). Drums refuse to stack past their kind's
+ * {@code post_height}; the tooltip
  * shows the reach of the capital (the part TFC's support data lists).
  */
 public class ColumnItem extends BlockItem {
@@ -27,10 +28,11 @@ public class ColumnItem extends BlockItem {
 
     @Override
     public InteractionResult place(BlockPlaceContext ctx) {
-        if (getBlock() instanceof ColumnBlock) {
-            int max = Math.max(1, Kind.MASONRY_COLUMN.stats().postHeight());
+        if (getBlock() instanceof ColumnBlock column) {
+            Kind kind = column.kind();
+            int max = Math.max(1, kind.stats().postHeight());
             if (ColumnBlock.stackHeight(ctx.getLevel(), ctx.getClickedPos().below()) >= max) {
-                return SpanBuilder.refuse(ctx.getPlayer(), Component.translatable("firmafulcra.msg.too_tall", Kind.MASONRY_COLUMN.displayName(), max));
+                return SpanBuilder.refuse(ctx.getPlayer(), Component.translatable("firmafulcra.msg.too_tall", kind.displayName(), max));
             }
         }
         return super.place(ctx);
@@ -38,6 +40,6 @@ public class ColumnItem extends BlockItem {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        SupportTooltips.add(lines, Kind.MASONRY_COLUMN.stats(), capital, getBlock() instanceof ColumnBlock, false);
+        SupportTooltips.add(lines, ((dev.travelboy.firmafulcra.kind.KindPart) getBlock()).kind().stats(), capital, getBlock() instanceof ColumnBlock, false);
     }
 }

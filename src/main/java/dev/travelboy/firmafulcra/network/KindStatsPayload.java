@@ -31,7 +31,7 @@ public record KindStatsPayload(Map<String, KindStats> stats) implements CustomPa
 
     public void handle(IPayloadContext context) {
         context.enqueueWork(() -> {
-            Map<Kind, KindStats> map = new java.util.EnumMap<>(Kind.class);
+            Map<Kind, KindStats> map = new java.util.HashMap<>();
             stats.forEach((id, s) -> {
                 Kind k = Kind.byId(id);
                 if (k != null) map.put(k, s);

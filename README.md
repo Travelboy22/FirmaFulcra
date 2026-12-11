@@ -122,24 +122,127 @@ All recipes are plain JSON under `data/firmafulcra/recipe/`:
 |---|---|---|
 | `showTooltips` | true | Post height, span and held area in item tooltips. |
 
-### KubeJS
-No KubeJS plugin is needed. Two NeoForge events can be used from server scripts with `NativeEvents`:
+### Your own supports
+A modpack can add as many supports as it likes, each with its own textures, post height, span, reach and
+thickness. Firma Fulcra registers the blocks and item and generates their models, names, loot, mining tag and TFC
+support data itself, so they collapse, show in the Support Indicator, Jade and EMI, and build exactly like the
+mod's own supports. You only add textures (or reuse existing ones) and a recipe.
 
+There are two types:
+- **span** (default): an item that raises posts and fills a beam between them, like a timber frame. Registers the
+  item `<id>` and the blocks `<id>_post` and `<id>_beam`. The beam holds the rock.
+- **column**: stackable drums crowned by a capital, like a masonry column. Registers block and item `<id>` (the
+  drum) and `<id>_capital`. The capital holds the rock. Custom columns also work as arch piers.
+
+Define them in a KubeJS startup script, or without KubeJS in JSON files in `config/firmafulcra/supports/`. Both
+are read at startup and must be the same on the server and every client. A restart is needed after a change.
+
+| Option (script / JSON) | Default | Meaning |
+|---|---|---|
+| `displayName` / `name` | from the id | Name of the item; posts and beams get " Post" and " Beam" added, the capital " Capital". |
+| `texture` / `texture` | | Sets the post and beam (or drum and capital) texture at once. |
+| `postTexture` / `post_texture` | stripped oak log | Post or drum texture, e.g. `mypack:block/bamboo_post` (in a KubeJS pack: `kubejs/assets/mypack/textures/block/bamboo_post.png`). |
+| `beamTexture` / `beam_texture` | the post texture | Span type: beam texture. |
+| `capitalTexture` / `capital_texture` | the drum texture | Column type: capital sides. |
+| `capitalTopTexture` / `capital_top_texture` | the capital texture | Column type: the capital's top slab. |
+| `postHeight` / `post_height` | 3 | Posts (or drums) in one stack, 1 to 64. |
+| `span` / `span` | 5 | Span type: longest beam between two posts, 1 to 64. |
+| `reach(up, down, horizontal)` / `reach: {up, down, horizontal}` | 2, 2, 4 | Rock held around the beam or capital, 0 to 32 each. |
+| `postWidth` / `post_width` | 8 | Post (and beam) thickness in pixels, 2 to 16. |
+| `beamDepth` / `beam_depth` | 8 | Span type: how far the beam hangs from the top of its block, 2 to 16 pixels. |
+| `hardness` / `hardness` | 2 | Mining time. |
+| `resistance` / `resistance` | hardness x 1.5 | Blast resistance. |
+| `sound` / `sound` | wood | wood, stone, metal, deepslate, bamboo, nether_wood, copper, mud_bricks, chain, gravel or wool. |
+| `tool` / `tool` | axe | axe, pickaxe, shovel, hoe or none (adds the block to that mineable tag). |
+| `requiresTool` / `requires_tool` | false | Drops only when mined with the right tool. |
+| `flammable` / `flammable` | true | Burns like TFC logs. |
+| `wood()`, `stone()`, `metal()` | | Script shortcuts that set sound, tool, requiresTool and flammable together. |
+
+KubeJS startup script (`kubejs/startup_scripts/supports.js`):
 ```js
-// Gate long trusses behind a stage, and keep formwork when a vault cures
-NativeEvents.onEvent('dev.travelboy.firmafulcra.api.SupportSpanEvent', e => {
-  // e.getKind().id(), e.getGap(), e.getMaxSpan(), e.getFrom(), e.getTo(), e.getPlayer(), e.getLevel()
-  if (e.getKind().id() == 'steel_truss' && e.getGap() > 11) {
-    e.setCanceled(true)
-    e.setMessage('Long trusses are locked by the pack')
-  }
-})
-NativeEvents.onEvent('dev.travelboy.firmafulcra.api.VaultCuredEvent', e => {
-  // e.getLevel(), e.getPos()
-  e.setReturnsFormwork(false)
+FirmaFulcraEvents.registerSupports(event => {
+  event.span('mypack:bamboo_support')
+    .displayName('Bamboo Support')
+    .postTexture('minecraft:block/bamboo_block')
+    .beamTexture('minecraft:block/bamboo_planks')
+    .postHeight(4).span(6).reach(2, 2, 5)
+    .postWidth(6).beamDepth(6)
+    .sound('bamboo').wood()
+
+  event.column('mypack:sandstone_column')
+    .displayName('Sandstone Column')
+    .postTexture('minecraft:block/sandstone')
+    .capitalTexture('minecraft:block/cut_sandstone')
+    .capitalTopTexture('minecraft:block/chiseled_sandstone')
+    .postHeight(10).reach(5, 2, 3).postWidth(10)
+    .stone()
 })
 ```
-`SupportSpanEvent` fires just before any span (frame beam, arch, girder, truss) is filled and can be cancelled. `VaultCuredEvent` fires when formwork turns into a vault.
+
+The same without KubeJS, `config/firmafulcra/supports/bamboo.json` (one object, or a list of them; an example is
+written to `_example.json.txt` in that folder on first start):
+```json
+{
+  "id": "mypack:bamboo_support",
+  "type": "span",
+  "name": "Bamboo Support",
+  "post_texture": "minecraft:block/bamboo_block",
+  "beam_texture": "minecraft:block/bamboo_planks",
+  "post_height": 4,
+  "span": 6,
+  "reach": { "up": 2, "down": 2, "horizontal": 5 },
+  "post_width": 6,
+  "beam_depth": 6,
+  "sound": "bamboo",
+  "tool": "axe",
+  "flammable": true
+}
+```
+
+Then give it a recipe as usual, for example in a KubeJS server script:
+```js
+ServerEvents.recipes(event => {
+  event.shaped('8x mypack:bamboo_support', ['BB', 'B '], { B: 'minecraft:bamboo' })
+})
+```
+
+The generated files sit in a built-in pack at the bottom of the pack list, so anything can still be overridden:
+a hand-made model or other names in a resource pack or `kubejs/assets`, a different reach in
+`data/<ns>/tfc/support/<path>.json`, other numbers in `data/<ns>/firmafulcra/support_kind/<path>.json`.
+
+### KubeJS
+Besides `registerSupports` above, the `FirmaFulcraEvents` group has two server events, and scripts get a
+`FirmaFulcra` binding:
+
+```js
+// Refuse long steel trusses until later, with a message (server script)
+FirmaFulcraEvents.span(e => {
+  // e.kind ('steel_truss', or 'mypack:bamboo_support' for your own), e.gap, e.maxSpan,
+  // e.from, e.to, e.player, e.level
+  if (e.kind == 'steel_truss' && e.gap > 11) {
+    e.setMessage('Long trusses are locked by the pack')
+    e.cancel()
+  }
+})
+
+// Keep the formwork when concrete cures
+FirmaFulcraEvents.vaultCured(e => {
+  // e.level, e.pos
+  e.setReturnsFormwork(false)
+})
+
+// Reading values
+FirmaFulcra.kinds()                       // every support kind id, yours included
+FirmaFulcra.customSupports()              // just the pack's own
+FirmaFulcra.postHeight('steel_truss')     // current value from data
+FirmaFulcra.span('mypack:bamboo_support')
+FirmaFulcra.spanWithShoes('steel_truss')
+FirmaFulcra.cureTicks('roman_concrete')
+FirmaFulcra.isSupported(level, pos)       // TFC's support check (with the up/down fix)
+FirmaFulcra.reach(blockState)             // [up, down, horizontal], or null
+```
+The underlying NeoForge events (`dev.travelboy.firmafulcra.api.SupportSpanEvent` and `VaultCuredEvent`) can still
+be used from Java or with `NativeEvents`.
 
 ## Building from source
 ```
@@ -150,7 +253,8 @@ The jar is `build/libs/firmafulcra-<version>+1.21.1.jar`. `gradlew runGameTestSe
 The textures, models and data files are generated: `python tools/generate_assets.py`, `python tools/generate_textures.py` (needs Pillow) and `python tools/generate_guide.py`.
 
 ## Branches
-- `1.21.1`: NeoForge 1.21.1 (this branch). There is no 1.20.1 version.
+- `1.21.1`: NeoForge 1.21.1 (this branch).
+- `1.20.1`: Forge 1.20.1 with TerraFirmaCraft 3.2 (checked out next to this folder as `firmafulcra/1.20.1`).
 
 ## License and credit
 MIT, see `LICENSE`. Made by Travelboy22.

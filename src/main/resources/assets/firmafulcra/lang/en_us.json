@@ -185,6 +185,8 @@
   "block.firmafulcra.wrought_iron_girder": "Wrought Iron Girder",
   "block.firmafulcra.wrought_iron_post": "Wrought Iron Post",
   "config.jade.plugin_firmafulcra.support": "Firma Fulcra supports",
+  "firmafulcra.emi.custom_column": "Stack the drums up to %1$s high and finish with a capital. The capital supports the rock around it.",
+  "firmafulcra.emi.custom_span": "Use on top of a block to raise posts up to %1$s high, then on the side of a post to fill a beam to the next post, at most %2$s blocks away.",
   "firmafulcra.emi.masonry_arch": "Use arch stones on the side of a column drum or capital to build an arch to the next pier, at most %2$s blocks away. Piers may be %1$s high. An arch with a missing stone falls.",
   "firmafulcra.emi.masonry_column": "Stack column drums up to %1$s high and finish with a capital. The capital supports the rock above it and reaches far upwards.",
   "firmafulcra.emi.roman_concrete": "Mix concrete in a barrel of water and pour a bucket of it into formwork. It cures into a vault that needs no posts, in about %4$s thousand ticks.",

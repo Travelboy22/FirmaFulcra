@@ -24,10 +24,14 @@ import dev.travelboy.firmafulcra.kind.KindPart;
  * drum or solid ground below breaks on the next tick.
  */
 public class ColumnBlock extends Block implements KindPart {
-    private static final VoxelShape SHAPE = box(2, 0, 2, 14, 16, 14);
 
-    public ColumnBlock(Properties properties) {
+    private final Kind kind;
+    private final VoxelShape shape;
+
+    public ColumnBlock(Kind kind, Properties properties) {
         super(properties);
+        this.kind = kind;
+        this.shape = box(kind.postMin, 0, kind.postMin, kind.postMax, 16, kind.postMax);
         registerDefaultState(ArchJoints.defaults(stateDefinition.any()));
     }
 
@@ -43,7 +47,7 @@ public class ColumnBlock extends Block implements KindPart {
 
     @Override
     public Kind kind() {
-        return Kind.MASONRY_COLUMN;
+        return kind;
     }
 
     @Override
@@ -78,7 +82,7 @@ public class ColumnBlock extends Block implements KindPart {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return shape;
     }
 
     /** Counts the drums in the stack that ends at {@code top} (inclusive), walking down. */

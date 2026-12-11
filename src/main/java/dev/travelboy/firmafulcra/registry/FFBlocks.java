@@ -68,8 +68,8 @@ public final class FFBlocks {
                 () -> new KindPostBlock(Kind.RUBBLE, rubbleProps(rock))));
             RUBBLE_BEAMS.put(rock, BLOCKS.register("rock/rubble_beam/" + r,
                 () -> new KindBeamBlock(Kind.RUBBLE, FFItems.RUBBLE_SUPPORTS.get(rock), rubbleProps(rock))));
-            COLUMNS.put(rock, BLOCKS.register("rock/column/" + r, () -> new ColumnBlock(stoneProps(rock))));
-            CAPITALS.put(rock, BLOCKS.register("rock/capital/" + r, () -> new CapitalBlock(stoneProps(rock))));
+            COLUMNS.put(rock, BLOCKS.register("rock/column/" + r, () -> new ColumnBlock(Kind.MASONRY_COLUMN, stoneProps(rock))));
+            CAPITALS.put(rock, BLOCKS.register("rock/capital/" + r, () -> new CapitalBlock(Kind.MASONRY_COLUMN, stoneProps(rock))));
             ARCHES.put(rock, BLOCKS.register("rock/arch/" + r, () -> new ArchBlock(
                 rock.getBlock(Rock.BlockType.BRICKS), FFItems.ARCH_STONES.get(rock), stoneProps(rock).noOcclusion())));
         }

@@ -23,10 +23,14 @@ import dev.travelboy.firmafulcra.kind.KindPart;
  * data (tall reach upwards, little sideways), which suits stopes and tall chambers.
  */
 public class CapitalBlock extends Block implements KindPart {
-    private static final VoxelShape SHAPE = Shapes.or(box(2, 0, 2, 14, 8, 14), box(0, 8, 0, 16, 16, 16));
 
-    public CapitalBlock(Properties properties) {
+    private final Kind kind;
+    private final VoxelShape shape;
+
+    public CapitalBlock(Kind kind, Properties properties) {
         super(properties);
+        this.kind = kind;
+        this.shape = Shapes.or(box(kind.postMin, 0, kind.postMin, kind.postMax, 8, kind.postMax), box(0, 8, 0, 16, 16, 16));
         registerDefaultState(ArchJoints.defaults(stateDefinition.any()));
     }
 
@@ -42,7 +46,7 @@ public class CapitalBlock extends Block implements KindPart {
 
     @Override
     public Kind kind() {
-        return Kind.MASONRY_COLUMN;
+        return kind;
     }
 
     @Override
@@ -75,6 +79,6 @@ public class CapitalBlock extends Block implements KindPart {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return shape;
     }
 }

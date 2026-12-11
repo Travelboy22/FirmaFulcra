@@ -33,6 +33,15 @@ public class FFEmiPlugin implements EmiPlugin {
         info(registry, Kind.MASONRY_COLUMN, all(FFItems.COLUMNS.values(), FFItems.CAPITALS.values()));
         info(registry, Kind.WROUGHT_IRON_GIRDER, List.of(EmiStack.of(FFItems.WROUGHT_IRON_GIRDER.get())));
         info(registry, Kind.STEEL_TRUSS, List.of(EmiStack.of(FFItems.STEEL_TRUSS.get()), EmiStack.of(FFItems.STEEL_TRUSS_SHOE.get())));
+        for (var r : dev.travelboy.firmafulcra.custom.CustomSupports.registered()) {
+            List<EmiIngredient> stacks = new ArrayList<>();
+            stacks.add(EmiStack.of(r.item().get()));
+            if (r.secondItem() != null) stacks.add(EmiStack.of(r.secondItem().get()));
+            var s = r.kind().stats();
+            String key = r.secondItem() == null ? "firmafulcra.emi.custom_span" : "firmafulcra.emi.custom_column";
+            registry.addRecipe(new EmiInfoRecipe(stacks, List.of(r.kind().displayName(),
+                Component.translatable(key, s.postHeight(), s.span())), FirmaFulcra.id("/info/custom/" + r.def().id.getNamespace() + "/" + r.def().id.getPath())));
+        }
         info(registry, Kind.ROMAN_CONCRETE, List.of(EmiStack.of(FFItems.FORMWORK.get()), EmiStack.of(FFItems.CONCRETE_MIX.get()),
             EmiStack.of(FFItems.ROMAN_CONCRETE_BUCKET.get()), EmiStack.of(FFItems.ROMAN_CONCRETE_VAULT.get())));
     }

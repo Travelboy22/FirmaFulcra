@@ -51,5 +51,7 @@
   "tag.fluid.firmafulcra.roman_concrete": "Roman Concrete",
   "tag.block.firmafulcra.supports": "Firma Fulcra Supports",
   "firmafulcra.kind.rubble": "Rubble Support",
-  "firmafulcra.emi.rubble": "Loose rocks, a chisel and mortar make 8 rubble supports. Use on top of a block to raise posts up to %1$s high, then on the side of a post to fill a beam to the next post, at most %2$s blocks away. Stone does not burn."
+  "firmafulcra.emi.rubble": "Loose rocks, a chisel and mortar make 8 rubble supports. Use on top of a block to raise posts up to %1$s high, then on the side of a post to fill a beam to the next post, at most %2$s blocks away. Stone does not burn.",
+  "firmafulcra.emi.custom_span": "Use on top of a block to raise posts up to %1$s high, then on the side of a post to fill a beam to the next post, at most %2$s blocks away.",
+  "firmafulcra.emi.custom_column": "Stack the drums up to %1$s high and finish with a capital. The capital supports the rock around it."
 }

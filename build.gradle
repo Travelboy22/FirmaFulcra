@@ -39,6 +39,9 @@ dependencies {
     runtimeOnly "maven.modrinth:jade:${jade_version}"
     runtimeOnly "maven.modrinth:tfc-support-indicator:${support_indicator_version}"
 
+    // KubeJS: optional. Its plugin (compat/kubejs) is only loaded by KubeJS itself.
+    compileOnly "maven.modrinth:kubejs:${kubejs_version}"
+    compileOnly "maven.modrinth:rhino:${rhino_version}"
     // Testing the KubeJS events in the dev client: gradlew runClient -PwithKubeJS
     if (project.hasProperty('withKubeJS')) {
         runtimeOnly "maven.modrinth:kubejs:${kubejs_version}"
