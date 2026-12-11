@@ -47,6 +47,12 @@ dependencies {
         runtimeOnly "maven.modrinth:kubejs:${kubejs_version}"
         runtimeOnly "maven.modrinth:rhino:${rhino_version}"
     }
+    // Add-on woods for the GameTests: gradlew runGameTestServer -PwithAddons (dev only, never in the jar)
+    if (project.hasProperty('withAddons')) {
+        runtimeOnly "maven.modrinth:arborfirmacraft-afc:Q6lBVXm5"
+        runtimeOnly "maven.modrinth:beneath:oZpTimLy"
+    }
+
 }
 
 neoForge {
