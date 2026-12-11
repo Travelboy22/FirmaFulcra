@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 
 import dev.travelboy.firmafulcra.api.SupportSpanEvent;
 import dev.travelboy.firmafulcra.kind.Kind;
@@ -99,7 +99,8 @@ public final class SpanBuilder {
         }
         if (level.isClientSide) return InteractionResult.SUCCESS;
 
-        SupportSpanEvent event = NeoForge.EVENT_BUS.post(new SupportSpanEvent(level, player, kind, from, dir, gap, max));
+        SupportSpanEvent event = new SupportSpanEvent(level, player, kind, from, dir, gap, max);
+        MinecraftForge.EVENT_BUS.post(event);
         if (event.isCanceled()) {
             String m = event.getMessage();
             return refuse(player, m != null ? Component.literal(m) : Component.translatable("firmafulcra.msg.cancelled"));

@@ -1,13 +1,13 @@
 package dev.travelboy.firmafulcra.compat.kubejs;
 
-import dev.latvian.mods.kubejs.event.KubeEvent;
+import dev.latvian.mods.kubejs.event.EventJS;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 import dev.travelboy.firmafulcra.api.VaultCuredEvent;
 
 /** {@code FirmaFulcraEvents.vaultCured(e => ...)}: formwork has cured into a vault. {@code e.setReturnsFormwork(false)} keeps the formwork. */
-public class VaultCuredKubeEvent implements KubeEvent {
+public class VaultCuredKubeEvent extends EventJS {
     private final VaultCuredEvent event;
 
     public VaultCuredKubeEvent(VaultCuredEvent event) {

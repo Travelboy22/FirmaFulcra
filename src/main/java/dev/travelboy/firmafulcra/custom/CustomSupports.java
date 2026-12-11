@@ -18,12 +18,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredItem;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
 import dev.travelboy.firmafulcra.FirmaFulcra;
 import dev.travelboy.firmafulcra.block.CapitalBlock;
@@ -71,13 +71,13 @@ public final class CustomSupports {
         """;
 
     /** A registered custom support: its kind, blocks and items. */
-    public record Registered(CustomSupportDef def, Kind kind, DeferredBlock<?> main, DeferredBlock<?> second,
-                             DeferredItem<? extends Item> item, DeferredItem<? extends Item> secondItem) {}
+    public record Registered(CustomSupportDef def, Kind kind, RegistryObject<?> main, RegistryObject<?> second,
+                             RegistryObject<? extends Item> item, RegistryObject<? extends Item> secondItem) {}
 
     private static final List<CustomSupportDef> DEFS = new ArrayList<>();
     private static final List<Registered> REGISTERED = new ArrayList<>();
-    private static final Map<String, DeferredRegister.Blocks> BLOCKS = new HashMap<>();
-    private static final Map<String, DeferredRegister.Items> ITEMS = new HashMap<>();
+    private static final Map<String, DeferredRegister<net.minecraft.world.level.block.Block>> BLOCKS = new HashMap<>();
+    private static final Map<String, DeferredRegister<net.minecraft.world.item.Item>> ITEMS = new HashMap<>();
 
     private CustomSupports() {}
 
@@ -140,7 +140,7 @@ public final class CustomSupports {
     }
 
     static CustomSupportDef fromJson(JsonObject o, String source) {
-        CustomSupportDef d = new CustomSupportDef(ResourceLocation.parse(o.get("id").getAsString()));
+        CustomSupportDef d = new CustomSupportDef(new ResourceLocation(o.get("id").getAsString()));
         d.source = source;
         if (o.has("type")) d.type(o.get("type").getAsString());
         if (o.has("name")) d.displayName(o.get("name").getAsString());
@@ -167,12 +167,12 @@ public final class CustomSupports {
         return d;
     }
 
-    private static DeferredRegister.Blocks blocks(String ns) {
-        return BLOCKS.computeIfAbsent(ns, DeferredRegister::createBlocks);
+    private static DeferredRegister<net.minecraft.world.level.block.Block> blocks(String ns) {
+        return BLOCKS.computeIfAbsent(ns, n -> DeferredRegister.create(ForgeRegistries.BLOCKS, n));
     }
 
-    private static DeferredRegister.Items items(String ns) {
-        return ITEMS.computeIfAbsent(ns, DeferredRegister::createItems);
+    private static DeferredRegister<net.minecraft.world.item.Item> items(String ns) {
+        return ITEMS.computeIfAbsent(ns, n -> DeferredRegister.create(ForgeRegistries.ITEMS, n));
     }
 
     private static void register(CustomSupportDef def) {
@@ -181,17 +181,19 @@ public final class CustomSupports {
         KindStats stats = new KindStats(def.postHeight, def.type == CustomSupportDef.Type.SPAN ? def.span : 0, 0, 0);
         Kind kind = Kind.custom(def.id.toString(), stats, def.postMin(), def.postMax(), def.beamBottom(), def.displayNameOrDefault());
         if (def.type == CustomSupportDef.Type.SPAN) {
-            DeferredItem<?>[] item = new DeferredItem<?>[1];
-            DeferredBlock<KindBeamBlock>[] beam = new DeferredBlock[1];
-            DeferredBlock<KindPostBlock> post = blocks(ns).register(path + "_post", () -> new KindPostBlock(kind, props(def)));
+            @SuppressWarnings("unchecked")
+            RegistryObject<? extends Item>[] item = new RegistryObject[1];
+            @SuppressWarnings("unchecked")
+            RegistryObject<KindBeamBlock>[] beam = new RegistryObject[1];
+            RegistryObject<KindPostBlock> post = blocks(ns).register(path + "_post", () -> new KindPostBlock(kind, props(def)));
             beam[0] = blocks(ns).register(path + "_beam", () -> new KindBeamBlock(kind, () -> (Item) item[0].get(), props(def)));
             item[0] = items(ns).register(path, () -> new SpanSupportItem(post.get(), kind, beam[0], new Item.Properties()));
             REGISTERED.add(new Registered(def, kind, post, beam[0], item[0], null));
         } else {
-            DeferredBlock<CapitalBlock> capital = blocks(ns).register(path + "_capital", () -> new CapitalBlock(kind, props(def).properties()));
-            DeferredBlock<ColumnBlock> drum = blocks(ns).register(path, () -> new ColumnBlock(kind, props(def).properties()));
-            DeferredItem<ColumnItem> drumItem = items(ns).register(path, () -> new ColumnItem(drum.get(), capital.get(), new Item.Properties()));
-            DeferredItem<ColumnItem> capitalItem = items(ns).register(path + "_capital", () -> new ColumnItem(capital.get(), capital.get(), new Item.Properties()));
+            RegistryObject<CapitalBlock> capital = blocks(ns).register(path + "_capital", () -> new CapitalBlock(kind, props(def).properties()));
+            RegistryObject<ColumnBlock> drum = blocks(ns).register(path, () -> new ColumnBlock(kind, props(def).properties()));
+            RegistryObject<ColumnItem> drumItem = items(ns).register(path, () -> new ColumnItem(drum.get(), capital.get(), new Item.Properties()));
+            RegistryObject<ColumnItem> capitalItem = items(ns).register(path + "_capital", () -> new ColumnItem(capital.get(), capital.get(), new Item.Properties()));
             REGISTERED.add(new Registered(def, kind, drum, capital, drumItem, capitalItem));
         }
     }

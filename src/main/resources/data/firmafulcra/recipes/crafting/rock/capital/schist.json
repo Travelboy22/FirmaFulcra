@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "MCM"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/schist"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    },
+    "C": {
+      "item": "firmafulcra:rock/column/schist"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:rock/capital/schist",
+    "count": 1
+  }
+}

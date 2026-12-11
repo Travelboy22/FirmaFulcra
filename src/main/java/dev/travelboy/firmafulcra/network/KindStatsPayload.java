@@ -1,47 +1,51 @@
 package dev.travelboy.firmafulcra.network;
 
+import java.util.HashMap;
 import java.util.Map;
+import java.util.function.Supplier;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraftforge.network.NetworkEvent;
 
-import dev.travelboy.firmafulcra.FirmaFulcra;
 import dev.travelboy.firmafulcra.kind.Kind;
 import dev.travelboy.firmafulcra.kind.KindStats;
 import dev.travelboy.firmafulcra.kind.KindStatsManager;
 
 /**
  * Server to client: the loaded {@link KindStats} of every kind, sent on login and after {@code /reload}, so
- * tooltips, Jade and EMI show the server's numbers. Optional: a client without the mod is not refused by it.
+ * tooltips, Jade and EMI show the server's numbers.
  */
-public record KindStatsPayload(Map<String, KindStats> stats) implements CustomPacketPayload {
-    public static final Type<KindStatsPayload> TYPE = new Type<>(FirmaFulcra.id("kind_stats"));
-    public static final StreamCodec<RegistryFriendlyByteBuf, KindStatsPayload> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.map(java.util.HashMap::new, ByteBufCodecs.STRING_UTF8, KindStats.STREAM_CODEC.cast()), KindStatsPayload::stats,
-        KindStatsPayload::new);
-
+public record KindStatsPayload(Map<String, KindStats> stats) {
     public static KindStatsPayload current() {
-        Map<String, KindStats> map = new java.util.HashMap<>();
+        Map<String, KindStats> map = new HashMap<>();
         KindStatsManager.all().forEach((k, v) -> map.put(k.id(), v));
         return new KindStatsPayload(map);
     }
 
-    public void handle(IPayloadContext context) {
-        context.enqueueWork(() -> {
-            Map<Kind, KindStats> map = new java.util.HashMap<>();
+    public void encode(FriendlyByteBuf buf) {
+        buf.writeVarInt(stats.size());
+        stats.forEach((id, s) -> {
+            buf.writeUtf(id);
+            s.write(buf);
+        });
+    }
+
+    public static KindStatsPayload decode(FriendlyByteBuf buf) {
+        int n = buf.readVarInt();
+        Map<String, KindStats> map = new HashMap<>();
+        for (int i = 0; i < n; i++) map.put(buf.readUtf(), KindStats.read(buf));
+        return new KindStatsPayload(map);
+    }
+
+    public void handle(Supplier<NetworkEvent.Context> context) {
+        context.get().enqueueWork(() -> {
+            Map<Kind, KindStats> map = new HashMap<>();
             stats.forEach((id, s) -> {
                 Kind k = Kind.byId(id);
                 if (k != null) map.put(k, s);
             });
             KindStatsManager.set(map);
         });
-    }
-
-    @Override
-    public Type<? extends CustomPacketPayload> type() {
-        return TYPE;
+        context.get().setPacketHandled(true);
     }
 }

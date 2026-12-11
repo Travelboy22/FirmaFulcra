@@ -4,8 +4,8 @@ Mine supports for TerraFirmaCraft beyond the timber beam. Rubble supports, timbe
 
 Every support is registered through TFC's own support data, so TFC's collapses, the TFC Support Indicator and other TFC addons all see exactly the area each one holds. There is no second collapse system.
 
-- Minecraft 1.21.1, NeoForge 21.1
-- TerraFirmaCraft 4.2.16 or newer (required)
+- Minecraft 1.20.1, Forge 47 (this branch; the `1.21.1` branch is for NeoForge 1.21.1 and TFC 4.2)
+- TerraFirmaCraft 3.2.0 or newer (required)
 - Optional: Jade, EMI, KubeJS
 
 ## The supports
@@ -60,7 +60,7 @@ A vault needs no posts. Breaking a vault gives nothing back.
 - Spans only join parts of their own kind: a truss never hangs from a timber post, and TFC's beams never join ours.
 
 ## TFC fix included
-TFC 4.2.16 has two ways of asking whether a support holds a block. The check made when you mine reads `support_up` as the reach above a support, as the name says. The other check, used for random rock collapses, landslides and by the TFC Support Indicator, reads it the other way round, and also looks for supports in a box that is flipped the same way. TFC's own timber beam reaches 2 up and 2 down, so this never showed. Supports that reach further up than down (capitals, arches, vaults) would be wrong there, so Firma Fulcra corrects it with a small mixin (`SupportCheckMixin`). Symmetric supports such as TFC's beam behave exactly as before. The server config option `fixSupportDirection` turns this off.
+TFC 3.2 (and 4.2) has two ways of asking whether a support holds a block. The check made when you mine reads `support_up` as the reach above a support, as the name says. The other check, used for random rock collapses, landslides and by the TFC Support Indicator, reads it the other way round, and also looks for supports in a box that is flipped the same way. TFC's own timber beam reaches 2 up and 2 down, so this never showed. Supports that reach further up than down (capitals, arches, vaults) would be wrong there, so Firma Fulcra corrects it with a small mixin (`SupportCheckMixin`). Symmetric supports such as TFC's beam behave exactly as before. The server config option `fixSupportDirection` turns this off.
 
 ## Guide
 Firma Fulcra adds a "Mine Supports" category to TFC's own Field Guide rather than a separate book. Players already read about TFC's support beams there, the guide is always at hand in a TFC world, and TFC's diagram and anvil and barrel recipe pages can be used as they are. It has a page per support kind with recipes and a build diagram.
@@ -78,7 +78,7 @@ Firma Fulcra adds a "Mine Supports" category to TFC's own Field Guide rather tha
 ### Data files
 | File | What it sets |
 |---|---|
-| `data/firmafulcra/tfc/support/*.json` | The area each block holds. TFC's own format: `{"ingredient": [blocks], "support_up": 2, "support_down": 2, "support_horizontal": 5}`. Override a file of the same path to change it. |
+| `data/firmafulcra/tfc/supports/*.json` | The area each block holds. TFC's own format: `{"ingredient": [blocks], "support_up": 2, "support_down": 2, "support_horizontal": 5}`. Override a file of the same path to change it. |
 | `data/<any>/firmafulcra/support_kind/<kind>.json` | Building numbers per kind. Fields: `post_height`, `span`, `span_with_shoes`, `cure_ticks`. Kinds: `rubble`, `timber_frame`, `masonry_arch`, `masonry_column`, `wrought_iron_girder`, `steel_truss`, `roman_concrete`. The file name picks the kind, so a pack can put its version in its own namespace. |
 
 Example, a datapack that lets trusses span 15 on shoes and cures concrete in half a day:
@@ -94,8 +94,8 @@ Example, a datapack that lets trusses span 15 on shoes and cures concrete in hal
 Changes apply on `/reload`. If you raise a reach, TFC's search range follows automatically.
 
 ### Recipes
-All recipes are plain JSON under `data/firmafulcra/recipe/`:
-- `crafting/rock/rubble_support/<rock>` (TFC advanced shaped crafting, damages the chisel)
+All recipes are plain JSON under `data/firmafulcra/recipes/`:
+- `crafting/rock/rubble_support/<rock>` (TFC damage-inputs shaped crafting, damages the chisel)
 - `crafting/wood/timber_frame/<wood>`
 - `crafting/rock/column/<rock>`, `crafting/rock/capital/<rock>`, `crafting/rock/arch_stones/<rock>`
 - `anvil/wrought_iron_girder` (tier 3), `anvil/steel_truss` (tier 4), `anvil/steel_truss_shoe` (tier 4)
@@ -208,7 +208,7 @@ ServerEvents.recipes(event => {
 
 The generated files sit in a built-in pack at the bottom of the pack list, so anything can still be overridden:
 a hand-made model or other names in a resource pack or `kubejs/assets`, a different reach in
-`data/<ns>/tfc/support/<path>.json`, other numbers in `data/<ns>/firmafulcra/support_kind/<path>.json`.
+`data/<ns>/tfc/supports/<path>.json`, other numbers in `data/<ns>/firmafulcra/support_kind/<path>.json`.
 
 ### KubeJS
 Besides `registerSupports` above, the `FirmaFulcraEvents` group has two server events, and scripts get a
@@ -248,13 +248,13 @@ be used from Java or with `NativeEvents`.
 ```
 gradlew build
 ```
-The jar is `build/libs/firmafulcra-<version>+1.21.1.jar`. `gradlew runGameTestServer` runs the GameTests (one per support kind, built with the real items and checked against TFC's own support code). `gradlew runClient -PwithKubeJS` adds KubeJS to the dev client.
+The jar is `build/libs/firmafulcra-<version>+1.20.1.jar`. `gradlew runGameTestServer` runs the GameTests (one per support kind, built with the real items and checked against TFC's own support code). `gradlew runClient -PwithKubeJS` adds KubeJS to the dev client.
 
 The textures, models and data files are generated: `python tools/generate_assets.py`, `python tools/generate_textures.py` (needs Pillow) and `python tools/generate_guide.py`.
 
 ## Branches
-- `1.21.1`: NeoForge 1.21.1 (this branch).
-- `1.20.1`: Forge 1.20.1 with TerraFirmaCraft 3.2 (checked out next to this folder as `firmafulcra/1.20.1`).
+- `1.21.1`: NeoForge 1.21.1 with TerraFirmaCraft 4.2.
+- `1.20.1`: Forge 1.20.1 with TerraFirmaCraft 3.2 (this branch, checked out next to the 1.21.1 folder).
 
 ## License and credit
 MIT, see `LICENSE`. Made by Travelboy22.

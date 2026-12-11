@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LRL",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "afc:wood/lumber/ipe"
+    },
+    "R": {
+      "tag": "forge:rods/copper"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:wood/timber_frame/ipe",
+    "count": 4
+  }
+}

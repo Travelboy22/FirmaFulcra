@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "input": {
+    "tag": "forge:double_sheets/steel"
+  },
+  "result": {
+    "item": "firmafulcra:steel_truss",
+    "count": 2
+  },
+  "rules": [
+    "hit_last",
+    "bend_not_last",
+    "draw_not_last"
+  ],
+  "tier": 4
+}

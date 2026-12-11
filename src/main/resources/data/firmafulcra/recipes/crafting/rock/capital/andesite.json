@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "MCM"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/andesite"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    },
+    "C": {
+      "item": "firmafulcra:rock/column/andesite"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:rock/capital/andesite",
+    "count": 1
+  }
+}

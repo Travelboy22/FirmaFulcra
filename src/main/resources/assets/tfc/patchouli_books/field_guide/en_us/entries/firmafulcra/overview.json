@@ -7,7 +7,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "A $(l:core_mechanics/support_beams)Support Beam$() holds the rock in a $(bold)9 x 5 x 9$() area, its posts stand $(bold)3$() high and its beams span $(bold)5$() blocks. Deeper mines and bigger halls need more.$(br2)Each support on the next pages is listed in the same support data as the timber beam, so collapses respect it in exactly the same way.",
+      "text": "A $(l:mechanics/support_beams)Support Beam$() holds the rock in a $(bold)9 x 5 x 9$() area, its posts stand $(bold)3$() high and its beams span $(bold)5$() blocks. Deeper mines and bigger halls need more.$(br2)Each support on the next pages is listed in the same support data as the timber beam, so collapses respect it in exactly the same way.",
       "title": "Mine Supports"
     },
     {

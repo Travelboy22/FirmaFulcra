@@ -1,23 +1,31 @@
 package dev.travelboy.firmafulcra;
 
+import java.nio.file.Path;
+
 import com.mojang.logging.LogUtils;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AddPackFindersEvent;
+import net.minecraftforge.event.AddReloadListenerEvent;
+import net.minecraftforge.event.OnDatapackSyncEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.ModLoadingContext;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.network.PacketDistributor;
 import org.slf4j.Logger;
 
 import dev.travelboy.firmafulcra.custom.CustomSupportPack;
 import dev.travelboy.firmafulcra.custom.CustomSupports;
 import dev.travelboy.firmafulcra.kind.KindStatsManager;
+import dev.travelboy.firmafulcra.network.FFNetwork;
 import dev.travelboy.firmafulcra.network.KindStatsPayload;
 import dev.travelboy.firmafulcra.registry.FFBlockEntities;
 import dev.travelboy.firmafulcra.registry.FFBlocks;
@@ -25,12 +33,14 @@ import dev.travelboy.firmafulcra.registry.FFCreativeTab;
 import dev.travelboy.firmafulcra.registry.FFFluids;
 import dev.travelboy.firmafulcra.registry.FFItems;
 
+
+
 /**
  * Firma Fulcra: TerraFirmaCraft mine supports of other materials (timber frames, masonry arches and columns,
  * wrought iron girders, steel trusses, Roman concrete vaults), each with its own post height and span.
  *
- * <p>How it fits TFC: the supported area of every block comes from TFC's own {@code tfc/support} data (see
- * {@code data/firmafulcra/tfc/support/}), so TFC's collapses and other addons agree with us. Building rules
+ * <p>How it fits TFC: the supported area of every block comes from TFC's own {@code tfc/supports} data (see
+ * {@code data/firmafulcra/tfc/supports/}), so TFC's collapses and other addons agree with us. Building rules
  * (post height, span, cure time) come from {@code firmafulcra/support_kind} data ({@link KindStatsManager}).
  * {@code mixin.SupportCheckMixin} fixes TFC's up/down mix-up in {@code Support.canSupport}.
  */
@@ -39,7 +49,8 @@ public class FirmaFulcra {
     public static final String MOD_ID = "firmafulcra";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public FirmaFulcra(IEventBus modBus, ModContainer container) {
+    public FirmaFulcra() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         FFBlocks.BLOCKS.register(modBus);
         FFItems.ITEMS.register(modBus);
         FFFluids.TYPES.register(modBus);
@@ -50,47 +61,36 @@ public class FirmaFulcra {
         CustomSupports.load(modBus);
         // FFFluids registers its liquid block into FFBlocks.BLOCKS from its static initializer
         LOGGER.debug("Fluid block {}", FFFluids.ROMAN_CONCRETE_BLOCK.getId());
+        FFNetwork.register();
 
-        container.registerConfig(ModConfig.Type.SERVER, FFConfig.SERVER_SPEC);
-        container.registerConfig(ModConfig.Type.CLIENT, FFConfig.CLIENT_SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, FFConfig.SERVER_SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, FFConfig.CLIENT_SPEC);
 
-        modBus.addListener(this::registerCapabilities);
-        modBus.addListener(this::registerPayloads);
-        modBus.addListener(this::addCompatPacks);
-        NeoForge.EVENT_BUS.addListener(this::addReloadListeners);
-        NeoForge.EVENT_BUS.addListener(this::syncData);
+        modBus.addListener(this::addPacks);
+        MinecraftForge.EVENT_BUS.addListener(this::addReloadListeners);
+        MinecraftForge.EVENT_BUS.addListener(this::syncData);
     }
 
     public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
-    }
-
-    private void registerCapabilities(RegisterCapabilitiesEvent event) {
-        // Formwork takes concrete from buckets, TFC barrels' outputs, Create pipes and spouts
-        event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FFBlockEntities.FORMWORK.get(), (be, side) -> be.tank());
+        return new ResourceLocation(MOD_ID, path);
     }
 
     /**
-     * Support data for addon woods lives in built-in datapacks ({@code resourcepacks/compat_<mod>}) that are only
-     * added when the addon is installed: TFC's support loader ignores {@code neoforge:conditions}, and a support
-     * file naming blocks that are not registered fails to load.
+     * The generated pack for the modpack's custom supports, and the support data for addon woods: that lives in
+     * built-in datapacks ({@code resourcepacks/compat_<mod>}) added only when the addon is installed, because TFC's
+     * support loader ignores load conditions and a support file naming unregistered blocks fails to load.
      */
-    private void addCompatPacks(net.neoforged.neoforge.event.AddPackFindersEvent event) {
-        // models, names, loot, tags and TFC data of the modpack's custom supports, generated in memory
-        net.minecraft.server.packs.repository.Pack custom = CustomSupportPack.create(event.getPackType());
+    private void addPacks(AddPackFindersEvent event) {
+        Pack custom = CustomSupportPack.create(event.getPackType());
         if (custom != null) event.addRepositorySource(consumer -> consumer.accept(custom));
-        if (event.getPackType() != net.minecraft.server.packs.PackType.SERVER_DATA) return;
+        if (event.getPackType() != PackType.SERVER_DATA) return;
         for (String mod : new String[] {"afc", "beneath"}) {
-            if (!net.neoforged.fml.ModList.get().isLoaded(mod)) continue;
-            event.addPackFinders(id("resourcepacks/compat_" + mod), net.minecraft.server.packs.PackType.SERVER_DATA,
-                net.minecraft.network.chat.Component.literal("Firma Fulcra: " + mod + " woods"),
-                net.minecraft.server.packs.repository.PackSource.BUILT_IN, true,
-                net.minecraft.server.packs.repository.Pack.Position.TOP);
+            if (!ModList.get().isLoaded(mod)) continue;
+            Path root = ModList.get().getModFileById(MOD_ID).getFile().findResource("resourcepacks/compat_" + mod);
+            Pack pack = Pack.readMetaAndCreate("firmafulcra_compat_" + mod, Component.literal("Firma Fulcra: " + mod + " woods"), true,
+                name -> new PathPackResources(name, root, true), PackType.SERVER_DATA, Pack.Position.TOP, PackSource.BUILT_IN);
+            if (pack != null) event.addRepositorySource(consumer -> consumer.accept(pack));
         }
-    }
-
-    private void registerPayloads(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").optional().playToClient(KindStatsPayload.TYPE, KindStatsPayload.STREAM_CODEC, KindStatsPayload::handle);
     }
 
     private void addReloadListeners(AddReloadListenerEvent event) {
@@ -100,9 +100,9 @@ public class FirmaFulcra {
     private void syncData(OnDatapackSyncEvent event) {
         KindStatsPayload payload = KindStatsPayload.current();
         if (event.getPlayer() != null) {
-            PacketDistributor.sendToPlayer(event.getPlayer(), payload);
+            FFNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(event::getPlayer), payload);
         } else {
-            PacketDistributor.sendToAllPlayers(payload);
+            FFNetwork.CHANNEL.send(PacketDistributor.ALL.noArg(), payload);
         }
     }
 }

@@ -1,0 +1,31 @@
+{
+  "type": "tfc:damage_inputs_shaped_crafting",
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+      "AB",
+      "AC",
+      "AC"
+    ],
+    "key": {
+      "A": [
+        {
+          "item": "tfc:rock/loose/phyllite"
+        },
+        {
+          "item": "tfc:rock/mossy_loose/phyllite"
+        }
+      ],
+      "B": {
+        "tag": "tfc:chisels"
+      },
+      "C": {
+        "item": "tfc:mortar"
+      }
+    },
+    "result": {
+      "item": "firmafulcra:rock/rubble_support/phyllite",
+      "count": 8
+    }
+  }
+}

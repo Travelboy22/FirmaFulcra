@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "MCM"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/gabbro"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    },
+    "C": {
+      "item": "firmafulcra:rock/column/gabbro"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:rock/capital/gabbro",
+    "count": 1
+  }
+}

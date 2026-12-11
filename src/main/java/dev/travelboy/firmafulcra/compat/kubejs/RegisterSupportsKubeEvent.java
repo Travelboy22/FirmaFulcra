@@ -3,7 +3,7 @@ package dev.travelboy.firmafulcra.compat.kubejs;
 import java.util.ArrayList;
 import java.util.List;
 
-import dev.latvian.mods.kubejs.event.KubeStartupEvent;
+import dev.latvian.mods.kubejs.event.StartupEventJS;
 import net.minecraft.resources.ResourceLocation;
 
 import dev.travelboy.firmafulcra.custom.CustomSupportDef;
@@ -29,7 +29,7 @@ import dev.travelboy.firmafulcra.custom.CustomSupportDef;
  * })
  * }</pre>
  */
-public class RegisterSupportsKubeEvent implements KubeStartupEvent {
+public class RegisterSupportsKubeEvent extends StartupEventJS {
     final List<CustomSupportDef> defs = new ArrayList<>();
 
     /** A post-and-beam support: item {@code id}, blocks {@code id_post} and {@code id_beam}. */
@@ -43,7 +43,7 @@ public class RegisterSupportsKubeEvent implements KubeStartupEvent {
     }
 
     private CustomSupportDef make(String id, CustomSupportDef.Type type) {
-        CustomSupportDef d = new CustomSupportDef(ResourceLocation.parse(id));
+        CustomSupportDef d = new CustomSupportDef(new ResourceLocation(id));
         d.type = type;
         d.source = "KubeJS startup script";
         defs.add(d);

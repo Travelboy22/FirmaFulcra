@@ -1,6 +1,0 @@
-{
-  "parent": "firmafulcra:block/template/frame_connection",
-  "textures": {
-    "beam": "tfc:block/rock/cobble/tuff"
-  }
-}

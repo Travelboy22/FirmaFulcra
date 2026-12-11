@@ -2,7 +2,7 @@ package dev.travelboy.firmafulcra.registry;
 
 import java.util.List;
 
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.ModList;
 
 /**
  * Woods from TFC addons that get timber frames, registered only when that addon is installed

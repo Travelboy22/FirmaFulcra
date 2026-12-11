@@ -2,9 +2,7 @@ package dev.travelboy.firmafulcra.kind;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.netty.buffer.ByteBuf;
-import net.minecraft.network.codec.ByteBufCodecs;
-import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.FriendlyByteBuf;
 
 /**
  * The building numbers of one support kind, read from {@code data/<ns>/firmafulcra/support_kind/<kind>.json}.
@@ -22,10 +20,14 @@ public record KindStats(int postHeight, int span, int spanWithShoes, int cureTic
         Codec.intRange(0, Integer.MAX_VALUE).optionalFieldOf("cure_ticks", 0).forGetter(KindStats::cureTicks)
     ).apply(i, KindStats::new));
 
-    public static final StreamCodec<ByteBuf, KindStats> STREAM_CODEC = StreamCodec.composite(
-        ByteBufCodecs.VAR_INT, KindStats::postHeight,
-        ByteBufCodecs.VAR_INT, KindStats::span,
-        ByteBufCodecs.VAR_INT, KindStats::spanWithShoes,
-        ByteBufCodecs.VAR_INT, KindStats::cureTicks,
-        KindStats::new);
+    public void write(FriendlyByteBuf buf) {
+        buf.writeVarInt(postHeight);
+        buf.writeVarInt(span);
+        buf.writeVarInt(spanWithShoes);
+        buf.writeVarInt(cureTicks);
+    }
+
+    public static KindStats read(FriendlyByteBuf buf) {
+        return new KindStats(buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt());
+    }
 }

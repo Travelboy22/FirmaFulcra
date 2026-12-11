@@ -5,7 +5,7 @@ import java.util.Set;
 
 import net.dries007.tfc.common.blocks.rock.Rock;
 import net.dries007.tfc.common.blocks.wood.Wood;
-import net.dries007.tfc.util.data.Support;
+import net.dries007.tfc.util.Support;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -22,10 +22,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.IFluidHandler;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.gametest.GameTestHolder;
+import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 import dev.travelboy.firmafulcra.FirmaFulcra;
 import dev.travelboy.firmafulcra.block.ArchBlock;
@@ -59,7 +59,7 @@ public class SupportGameTests {
 
     /** Uses {@code item} (count {@code count}) as a survival player clicking {@code face} of the block at {@code rel}. */
     private static InteractionResult use(GameTestHelper h, Item item, int count, BlockPos rel, Direction face) {
-        Player player = h.makeMockPlayer(GameType.SURVIVAL);
+        Player player = h.makeMockPlayer();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item, count));
         BlockPos abs = h.absolutePos(rel);
         Vec3 hit = Vec3.atCenterOf(abs).relative(face, 0.5);
@@ -228,8 +228,8 @@ public class SupportGameTests {
     @GameTest(template = T)
     public static void addonWoodFrames(GameTestHelper h) {
         floor(h);
-        boolean afc = net.neoforged.fml.ModList.get().isLoaded("afc");
-        boolean beneath = net.neoforged.fml.ModList.get().isLoaded("beneath");
+        boolean afc = net.minecraftforge.fml.ModList.get().isLoaded("afc");
+        boolean beneath = net.minecraftforge.fml.ModList.get().isLoaded("beneath");
         check(h, FFItems.COMPAT_TIMBER_FRAMES.containsKey("baobab") == afc, "baobab frame registered only with ArborFirmaCraft");
         check(h, FFItems.COMPAT_TIMBER_FRAMES.containsKey("crimson") == beneath, "crimson frame registered only with Beneath");
         int z = 4;

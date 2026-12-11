@@ -8,13 +8,14 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.common.SoundActions;
-import net.neoforged.neoforge.fluids.BaseFlowingFluid;
-import net.neoforged.neoforge.fluids.FluidType;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraftforge.common.SoundActions;
+import net.minecraftforge.fluids.ForgeFlowingFluid;
+import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
 
 import dev.travelboy.firmafulcra.FirmaFulcra;
 
@@ -23,30 +24,45 @@ import dev.travelboy.firmafulcra.FirmaFulcra;
  * and Create pipes and spouts. It is thick and slow; it only sets into a vault inside formwork.
  */
 public final class FFFluids {
-    public static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, FirmaFulcra.MOD_ID);
+    public static final DeferredRegister<FluidType> TYPES = DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, FirmaFulcra.MOD_ID);
     public static final DeferredRegister<Fluid> FLUIDS = DeferredRegister.create(Registries.FLUID, FirmaFulcra.MOD_ID);
 
     /** Fluids that formwork accepts: {@code #firmafulcra:roman_concrete}. */
     public static final TagKey<Fluid> ROMAN_CONCRETE_TAG = TagKey.create(Registries.FLUID, FirmaFulcra.id("roman_concrete"));
 
-    public static final DeferredHolder<FluidType, FluidType> ROMAN_CONCRETE_TYPE = TYPES.register("roman_concrete",
+    public static final RegistryObject<FluidType> ROMAN_CONCRETE_TYPE = TYPES.register("roman_concrete",
         () -> new FluidType(FluidType.Properties.create()
             .descriptionId("fluid.firmafulcra.roman_concrete")
             .density(2400).viscosity(6000).canSwim(false).canDrown(true).motionScale(0.002)
             .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
-            .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
+            .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)) {
+            @Override
+            public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions> consumer) {
+                consumer.accept(new net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions() {
+                    @Override
+                    public net.minecraft.resources.ResourceLocation getStillTexture() {
+                        return FirmaFulcra.id("block/roman_concrete_still");
+                    }
 
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> ROMAN_CONCRETE = FLUIDS.register("roman_concrete",
-        () -> new BaseFlowingFluid.Source(properties()));
-    public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> ROMAN_CONCRETE_FLOWING = FLUIDS.register("flowing_roman_concrete",
-        () -> new BaseFlowingFluid.Flowing(properties()));
+                    @Override
+                    public net.minecraft.resources.ResourceLocation getFlowingTexture() {
+                        return FirmaFulcra.id("block/roman_concrete_flow");
+                    }
+                });
+            }
+        });
 
-    public static final DeferredBlock<LiquidBlock> ROMAN_CONCRETE_BLOCK = FFBlocks.BLOCKS.register("fluid/roman_concrete",
-        () -> new LiquidBlock(ROMAN_CONCRETE.get(), BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE)
+    public static final RegistryObject<ForgeFlowingFluid.Source> ROMAN_CONCRETE = FLUIDS.register("roman_concrete",
+        () -> new ForgeFlowingFluid.Source(properties()));
+    public static final RegistryObject<ForgeFlowingFluid.Flowing> ROMAN_CONCRETE_FLOWING = FLUIDS.register("flowing_roman_concrete",
+        () -> new ForgeFlowingFluid.Flowing(properties()));
+
+    public static final RegistryObject<LiquidBlock> ROMAN_CONCRETE_BLOCK = FFBlocks.BLOCKS.register("fluid/roman_concrete",
+        () -> new LiquidBlock(ROMAN_CONCRETE, BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE)
             .replaceable().noCollission().strength(100.0F).pushReaction(PushReaction.DESTROY).noLootTable().liquid()));
 
-    private static BaseFlowingFluid.Properties properties() {
-        return new BaseFlowingFluid.Properties(ROMAN_CONCRETE_TYPE, ROMAN_CONCRETE, ROMAN_CONCRETE_FLOWING)
+    private static ForgeFlowingFluid.Properties properties() {
+        return new ForgeFlowingFluid.Properties(ROMAN_CONCRETE_TYPE, ROMAN_CONCRETE, ROMAN_CONCRETE_FLOWING)
             .bucket(FFItems.ROMAN_CONCRETE_BUCKET).block(ROMAN_CONCRETE_BLOCK)
             .slopeFindDistance(2).levelDecreasePerBlock(2).tickRate(30);
     }

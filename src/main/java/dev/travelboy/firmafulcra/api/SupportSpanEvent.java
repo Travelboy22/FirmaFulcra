@@ -4,14 +4,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.Event;
-import net.neoforged.bus.api.ICancellableEvent;
+import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.Cancelable;
 import org.jetbrains.annotations.Nullable;
 
 import dev.travelboy.firmafulcra.kind.Kind;
 
 /**
- * Posted on {@code NeoForge.EVENT_BUS} (server side) just before a span is filled: a timber frame beam, an
+ * Posted on {@code MinecraftForge.EVENT_BUS} (server side) just before a span is filled: a timber frame beam, an
  * arch, a wrought iron girder or a steel truss. Cancel it to refuse the span (for example to gate a kind behind
  * a quest or stage); {@link #setMessage} replaces the message shown to the player.
  *
@@ -22,7 +22,8 @@ import dev.travelboy.firmafulcra.kind.Kind;
  * })
  * }</pre>
  */
-public class SupportSpanEvent extends Event implements ICancellableEvent {
+@Cancelable
+public class SupportSpanEvent extends Event {
     private final Level level;
     @Nullable private final Player player;
     private final Kind kind;

@@ -2,7 +2,7 @@ package dev.travelboy.firmafulcra.compat.kubejs;
 
 import dev.latvian.mods.kubejs.event.EventResult;
 import dev.latvian.mods.kubejs.script.ScriptType;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
 
 import dev.travelboy.firmafulcra.api.SupportSpanEvent;
 import dev.travelboy.firmafulcra.api.VaultCuredEvent;
@@ -25,8 +25,8 @@ public final class FFKubeJS {
         for (CustomSupportDef def : event.defs) {
             CustomSupports.add(def);
         }
-        NeoForge.EVENT_BUS.addListener(FFKubeJS::onSpan);
-        NeoForge.EVENT_BUS.addListener(FFKubeJS::onVaultCured);
+        MinecraftForge.EVENT_BUS.addListener(FFKubeJS::onSpan);
+        MinecraftForge.EVENT_BUS.addListener(FFKubeJS::onVaultCured);
     }
 
     private static void onSpan(SupportSpanEvent e) {

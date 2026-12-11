@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LRL",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "afc:wood/lumber/eucalyptus"
+    },
+    "R": {
+      "tag": "forge:rods/copper"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:wood/timber_frame/eucalyptus",
+    "count": 4
+  }
+}

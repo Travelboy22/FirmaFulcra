@@ -2,10 +2,10 @@ package dev.travelboy.firmafulcra.api;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.neoforged.bus.api.Event;
+import net.minecraftforge.eventbus.api.Event;
 
 /**
- * Posted on {@code NeoForge.EVENT_BUS} (server side) when a filled formwork has cured and is about to become a
+ * Posted on {@code MinecraftForge.EVENT_BUS} (server side) when a filled formwork has cured and is about to become a
  * Roman concrete vault. Listeners may decide whether the formwork item drops back out.
  *
  * <p>KubeJS (server script): {@code NativeEvents.onEvent('dev.travelboy.firmafulcra.api.VaultCuredEvent', e => { e.setReturnsFormwork(false) })}

@@ -75,7 +75,7 @@ public class ArchBlock extends Block implements KindPart {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         Direction d = Direction.fromAxisAndDirection(state.getValue(AXIS), Direction.AxisDirection.POSITIVE);
         return holds(level.getBlockState(pos.relative(d)), state) && holds(level.getBlockState(pos.relative(d.getOpposite())), state);
     }
@@ -85,7 +85,7 @@ public class ArchBlock extends Block implements KindPart {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
         if (facing.getAxis() == state.getValue(AXIS) && !canSurvive(state, level, pos)) {
             level.scheduleTick(pos, this, 1);
         }
@@ -93,7 +93,7 @@ public class ArchBlock extends Block implements KindPart {
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (canSurvive(state, level, pos)) return;
         if (FFConfig.SERVER.archFallsWhenOpen.get()) {
             FallingBlockEntity falling = FallingBlockEntity.fall(level, pos, fallsAs.get().defaultBlockState());
@@ -104,12 +104,12 @@ public class ArchBlock extends Block implements KindPart {
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SHAPES[state.getValue(DEPTH)];
     }
 
     @Override
-    public ItemStack getCloneItemStack(BlockState state, HitResult target, LevelReader level, BlockPos pos, Player player) {
+    public ItemStack getCloneItemStack(BlockState state, HitResult target, net.minecraft.world.level.BlockGetter level, BlockPos pos, Player player) {
         return new ItemStack(item.get());
     }
 }

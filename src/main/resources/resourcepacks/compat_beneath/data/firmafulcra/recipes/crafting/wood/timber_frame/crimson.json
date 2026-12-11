@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "LRL",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "beneath:wood/lumber/crimson"
+    },
+    "R": {
+      "tag": "forge:rods/copper"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:wood/timber_frame/crimson",
+    "count": 4
+  }
+}

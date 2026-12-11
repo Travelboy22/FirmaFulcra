@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BBB",
+    "MCM"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/granite"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    },
+    "C": {
+      "item": "firmafulcra:rock/column/granite"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:rock/capital/granite",
+    "count": 1
+  }
+}

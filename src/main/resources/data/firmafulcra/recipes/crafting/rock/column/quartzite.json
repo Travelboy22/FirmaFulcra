@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "BMB",
+    "BMB"
+  ],
+  "key": {
+    "B": {
+      "item": "tfc:brick/quartzite"
+    },
+    "M": {
+      "item": "tfc:mortar"
+    }
+  },
+  "result": {
+    "item": "firmafulcra:rock/column/quartzite",
+    "count": 2
+  }
+}

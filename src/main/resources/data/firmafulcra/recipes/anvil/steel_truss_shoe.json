@@ -1,0 +1,16 @@
+{
+  "type": "tfc:anvil",
+  "input": {
+    "tag": "forge:double_ingots/steel"
+  },
+  "result": {
+    "item": "firmafulcra:steel_truss_shoe",
+    "count": 1
+  },
+  "rules": [
+    "hit_last",
+    "upset_not_last",
+    "punch_not_last"
+  ],
+  "tier": 4
+}

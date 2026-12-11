@@ -71,7 +71,7 @@ public class KindPostBlock extends VerticalSupportBlock implements KindPart {
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
+    public BlockState updateShape(BlockState state, Direction facing, BlockState facingState, LevelAccessor level, BlockPos pos, BlockPos facingPos) {
         FluidHelpers.tickFluid(level, pos, state);
         if (facing.getAxis().isHorizontal()) {
             return state.setValue(PROPERTY_BY_DIRECTION.get(facing), connects(facingState));
@@ -83,21 +83,21 @@ public class KindPostBlock extends VerticalSupportBlock implements KindPart {
     }
 
     @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos below = pos.below();
         BlockState belowState = level.getBlockState(below);
         return KindPart.isAnchorOf(belowState, kind) || belowState.isFaceSturdy(level, below, Direction.UP, SupportType.CENTER);
     }
 
     @Override
-    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, level, pos)) {
             level.destroyBlock(pos, true);
         }
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         return SupportShapes.get(state, kind, true);
     }
 }

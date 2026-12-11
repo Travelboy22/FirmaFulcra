@@ -1,6 +1,6 @@
 package dev.travelboy.firmafulcra;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 /**
  * Config. Reach, post heights, spans and cure time are data, not config (see the README): reach in
@@ -9,25 +9,25 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class FFConfig {
     public static final Server SERVER;
-    public static final ModConfigSpec SERVER_SPEC;
+    public static final ForgeConfigSpec SERVER_SPEC;
     public static final Client CLIENT;
-    public static final ModConfigSpec CLIENT_SPEC;
+    public static final ForgeConfigSpec CLIENT_SPEC;
 
     static {
-        ModConfigSpec.Builder b = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder b = new ForgeConfigSpec.Builder();
         SERVER = new Server(b);
         SERVER_SPEC = b.build();
-        ModConfigSpec.Builder c = new ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder c = new ForgeConfigSpec.Builder();
         CLIENT = new Client(c);
         CLIENT_SPEC = c.build();
     }
 
     public static final class Server {
-        public final ModConfigSpec.BooleanValue fixSupportDirection;
-        public final ModConfigSpec.BooleanValue archFallsWhenOpen;
-        public final ModConfigSpec.BooleanValue returnFormwork;
+        public final ForgeConfigSpec.BooleanValue fixSupportDirection;
+        public final ForgeConfigSpec.BooleanValue archFallsWhenOpen;
+        public final ForgeConfigSpec.BooleanValue returnFormwork;
 
-        Server(ModConfigSpec.Builder b) {
+        Server(ForgeConfigSpec.Builder b) {
             fixSupportDirection = b.comment(
                     "Make TFC's Support.isSupported read support_up as the reach above a support and support_down as",
                     "the reach below it, the same way TFC's collapse check on mining already does. TFC 4.2.16 has them",
@@ -46,9 +46,9 @@ public final class FFConfig {
     }
 
     public static final class Client {
-        public final ModConfigSpec.BooleanValue showTooltips;
+        public final ForgeConfigSpec.BooleanValue showTooltips;
 
-        Client(ModConfigSpec.Builder b) {
+        Client(ForgeConfigSpec.Builder b) {
             showTooltips = b.comment("Show post height, span and supported area in item tooltips. Default: true")
                 .define("showTooltips", true);
         }

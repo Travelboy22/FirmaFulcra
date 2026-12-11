@@ -1,0 +1,31 @@
+{
+  "type": "tfc:damage_inputs_shaped_crafting",
+  "recipe": {
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+      "AB",
+      "AC",
+      "AC"
+    ],
+    "key": {
+      "A": [
+        {
+          "item": "tfc:rock/loose/schist"
+        },
+        {
+          "item": "tfc:rock/mossy_loose/schist"
+        }
+      ],
+      "B": {
+        "tag": "tfc:chisels"
+      },
+      "C": {
+        "item": "tfc:mortar"
+      }
+    },
+    "result": {
+      "item": "firmafulcra:rock/rubble_support/schist",
+      "count": 8
+    }
+  }
+}

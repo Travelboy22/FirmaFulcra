@@ -39,7 +39,7 @@ public class ColumnItem extends BlockItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level, List<Component> lines, TooltipFlag flag) {
         SupportTooltips.add(lines, ((dev.travelboy.firmafulcra.kind.KindPart) getBlock()).kind().stats(), capital, getBlock() instanceof ColumnBlock, false);
     }
 }

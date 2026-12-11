@@ -1,16 +1,21 @@
 package dev.travelboy.firmafulcra.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.Direction;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.capability.templates.FluidTank;
 
 import dev.travelboy.firmafulcra.FFConfig;
 import dev.travelboy.firmafulcra.api.VaultCuredEvent;
@@ -27,7 +32,7 @@ import dev.travelboy.firmafulcra.registry.FFFluids;
 public class FormworkBlockEntity extends BlockEntity {
     public static final int CAPACITY = 1000;
 
-    private final FluidTank tank = new FluidTank(CAPACITY, fluid -> fluid.is(FFFluids.ROMAN_CONCRETE_TAG)) {
+    private final FluidTank tank = new FluidTank(CAPACITY, fluid -> fluid.getFluid().is(FFFluids.ROMAN_CONCRETE_TAG)) {
         @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             return FluidStack.EMPTY;
@@ -51,6 +56,26 @@ public class FormworkBlockEntity extends BlockEntity {
 
     public FluidTank tank() {
         return tank;
+    }
+
+    // Forge capability: buckets, TFC barrels' outputs, Create pipes and spouts fill the formwork through it
+    private LazyOptional<FluidTank> tankCap = LazyOptional.of(() -> tank);
+
+    @Override
+    public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
+        return cap == ForgeCapabilities.FLUID_HANDLER ? tankCap.cast() : super.getCapability(cap, side);
+    }
+
+    @Override
+    public void invalidateCaps() {
+        super.invalidateCaps();
+        tankCap.invalidate();
+    }
+
+    @Override
+    public void reviveCaps() {
+        super.reviveCaps();
+        tankCap = LazyOptional.of(() -> tank);
     }
 
     /** Game ticks left until the vault cures, or -1 while the formwork is not yet full. */
@@ -86,7 +111,8 @@ public class FormworkBlockEntity extends BlockEntity {
         if (be.pouredAt < 0) return;
         if (level.getGameTime() - be.pouredAt < Kind.ROMAN_CONCRETE.stats().cureTicks()) return;
 
-        VaultCuredEvent event = NeoForge.EVENT_BUS.post(new VaultCuredEvent(level, pos, FFConfig.SERVER.returnFormwork.get()));
+        VaultCuredEvent event = new VaultCuredEvent(level, pos, FFConfig.SERVER.returnFormwork.get());
+        MinecraftForge.EVENT_BUS.post(event);
         level.setBlock(pos, FFBlocks.ROMAN_CONCRETE_VAULT.get().defaultBlockState(), Block.UPDATE_ALL);
         if (event.returnsFormwork()) {
             Block.popResource(level, pos.below(), new ItemStack(FFBlocks.FORMWORK.get()));
@@ -94,16 +120,16 @@ public class FormworkBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.put("tank", tank.writeToNBT(registries, new CompoundTag()));
+    protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        tag.put("tank", tank.writeToNBT(new CompoundTag()));
         tag.putLong("pouredAt", pouredAt);
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        tank.readFromNBT(registries, tag.getCompound("tank"));
+    public void load(CompoundTag tag) {
+        super.load(tag);
+        tank.readFromNBT(tag.getCompound("tank"));
         pouredAt = tag.contains("pouredAt") ? tag.getLong("pouredAt") : -1;
     }
 }

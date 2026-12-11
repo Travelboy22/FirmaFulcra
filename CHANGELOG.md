@@ -1,3 +1,18 @@
+# Firma Fulcra 1.0.6 for Minecraft 1.21.1 (NeoForge) and 1.20.1 (Forge)
+
+## New
+- Modpacks can add their own supports, as many as they like, each with its own textures, post height, span, reach (up, down and around), post and beam thickness, hardness, resistance, sound, mining tool and flammability. Two types: span (post and beam, like a timber frame) and column (drums and a capital, like a masonry column; custom columns also serve as arch piers).
+  - In a KubeJS startup script: `FirmaFulcraEvents.registerSupports(event => { event.span('mypack:bamboo_support').postTexture(...).postHeight(4).span(6).reach(2, 2, 5) ... })`, or `event.column(id)`.
+  - Without KubeJS: JSON files in `config/firmafulcra/supports/*.json` (an example is written to `_example.json.txt` there on first start).
+  - Firma Fulcra registers the blocks and item under the pack's own namespace (span: item `<id>`, blocks `<id>_post`, `<id>_beam`; column: `<id>` and `<id>_capital`) and generates their blockstates, models, English names, loot tables, mineable tags, `#firmafulcra:supports` tag, TFC support data and support kind data in a built-in pack at the bottom of the pack list, so any of it can be overridden. Custom supports collapse, show in the TFC Support Indicator, Jade and EMI, and build like the mod's own.
+- KubeJS events `FirmaFulcraEvents.span` (server, cancellable, `e.kind`, `e.gap`, `e.maxSpan`, `e.from`, `e.to`, `e.player`, `e.level`, `e.setMessage`) and `FirmaFulcraEvents.vaultCured` (server, `e.setReturnsFormwork`).
+- KubeJS binding `FirmaFulcra`: `kinds()`, `customSupports()`, `postHeight(kind)`, `span(kind)`, `spanWithShoes(kind)`, `cureTicks(kind)`, `isSupported(level, pos)`, `reach(blockState)`.
+- Forge 1.20.1 version, for TerraFirmaCraft 3.2. Same content and features as the 1.21.1 version.
+
+## Changed
+- Support kinds are an open registry instead of a fixed list; kind ids of custom supports are their full `namespace:path`.
+- Column outlines follow the kind's width.
+
 # Firma Fulcra 1.0.5 for Minecraft 1.21.1 (NeoForge)
 
 ## Changed

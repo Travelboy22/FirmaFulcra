@@ -1,6 +1,6 @@
 package dev.travelboy.firmafulcra.mixin;
 
-import net.dries007.tfc.util.data.Support;
+import net.dries007.tfc.util.Support;
 import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,8 +37,8 @@ public abstract class SupportCheckMixin {
         int dx = testPos.getX() - supportPos.getX();
         int dy = testPos.getY() - supportPos.getY();
         int dz = testPos.getZ() - supportPos.getZ();
-        cir.setReturnValue(Math.abs(dx) <= self.supportHorizontal() && Math.abs(dz) <= self.supportHorizontal()
-            && -self.supportDown() <= dy && dy <= self.supportUp());
+        cir.setReturnValue(Math.abs(dx) <= self.getSupportHorizontal() && Math.abs(dz) <= self.getSupportHorizontal()
+            && -self.getSupportDown() <= dy && dy <= self.getSupportUp());
     }
 
     @Inject(method = "getMaximumSupportedAreaAround", at = @At("HEAD"), cancellable = true)

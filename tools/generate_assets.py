@@ -14,10 +14,12 @@ NS = 'firmafulcra'
 WOODS = ['acacia', 'ash', 'aspen', 'birch', 'blackwood', 'chestnut', 'douglas_fir', 'hickory', 'kapok', 'mangrove',
          'maple', 'oak', 'palm', 'pine', 'rosewood', 'sequoia', 'spruce', 'sycamore', 'white_cedar', 'willow']
 ROCKS = ['granite', 'diorite', 'gabbro', 'shale', 'claystone', 'limestone', 'conglomerate', 'dolomite', 'chert',
-         'chalk', 'tuff', 'rhyolite', 'basalt', 'andesite', 'dacite', 'quartzite', 'slate', 'phyllite', 'schist',
+         'chalk', 'rhyolite', 'basalt', 'andesite', 'dacite', 'quartzite', 'slate', 'phyllite', 'schist',
          'gneiss', 'marble']
 # Woods from TFC addons: (mod id, wood). Their blocks exist only when the addon is installed (CompatWoods.java),
-# so their recipes, loot tables and support data carry a neoforge:mod_loaded condition.
+# so their recipes, loot tables and support data go in built-in datapacks (resourcepacks/compat_<mod>) that
+# FirmaFulcra.addPacks enables only when that addon is installed.
+# This is the Forge 1.20.1 / TFC 3.2 branch: plural data folders, older recipe formats, forge: tags.
 COMPAT = [('afc', w) for w in ['araucaria', 'baobab', 'beech', 'cypress', 'eucalyptus', 'fig', 'ginkgo', 'hevea', 'ipe',
                                'ironwood', 'mahoe', 'mahogany', 'teak', 'tualang']] + [('beneath', 'crimson'), ('beneath', 'warped')]
 FACES = ['north', 'east', 'south', 'west', 'up', 'down']
@@ -124,7 +126,12 @@ def multipart(center, conn):
 
 
 def cond(mod):
-    return {'neoforge:conditions': [{'type': 'neoforge:mod_loaded', 'modid': mod}]} if mod else {}
+    # 1.20.1: addon recipes and loot live in the compat datapacks instead of carrying load conditions
+    return {}
+
+
+def prefix(mod):
+    return '' if mod is None else 'resourcepacks/compat_%s/' % mod
 
 
 def joint_multipart(base, joint):
@@ -135,7 +142,7 @@ def joint_multipart(base, joint):
 
 
 def loot(block_path, item, mod=None):
-    write('data/%s/loot_table/blocks/%s.json' % (NS, block_path), {**cond(mod),
+    write(prefix(mod) + 'data/%s/loot_tables/blocks/%s.json' % (NS, block_path), {
         'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': item}],
                                               'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 
@@ -153,17 +160,17 @@ def post_beam(post_path, beam_path, item_path, shape, post_tex, beam_tex, mod=No
     loot(beam_path, '%s:%s' % (NS, item_path), mod)
 
 
-def recipe(path, data):
-    write('data/%s/recipe/%s.json' % (NS, path), data)
+def recipe(path, data, mod=None):
+    write(prefix(mod) + 'data/%s/recipes/%s.json' % (NS, path), data)
 
 
 def shaped(pattern, key, result, count):
     return {'type': 'minecraft:crafting_shaped', 'category': 'building', 'pattern': pattern,
-            'key': key, 'result': {'id': result, 'count': count}}
+            'key': key, 'result': {'item': result, 'count': count}}
 
 
 def anvil(ingredient_tag, result, count, rules, tier):
-    return {'type': 'tfc:anvil', 'ingredient': {'tag': ingredient_tag}, 'result': {'id': result, 'count': count},
+    return {'type': 'tfc:anvil', 'input': {'tag': ingredient_tag}, 'result': {'item': result, 'count': count},
             'rules': rules, 'tier': tier}
 
 
@@ -187,8 +194,8 @@ def main():
         lang['block.%s.wood.frame_post.%s' % (NS, w)] = '%s Timber Frame Post' % name
         lang['block.%s.wood.frame_beam.%s' % (NS, w)] = '%s Timber Frame Beam' % name
         lang['item.%s.wood.timber_frame.%s' % (NS, w)] = '%s Timber Frame' % name
-        L, R = {'item': '%s:wood/lumber/%s' % (tex_ns, w)}, {'tag': 'c:rods/copper'}
-        recipe('crafting/wood/timber_frame/' + w, {**cond(mod), **shaped(['LRL', 'L L'], {'L': L, 'R': R}, '%s:wood/timber_frame/%s' % (NS, w), 4)})
+        L, R = {'item': '%s:wood/lumber/%s' % (tex_ns, w)}, {'tag': 'forge:rods/copper'}
+        recipe('crafting/wood/timber_frame/' + w, shaped(['LRL', 'L L'], {'L': L, 'R': R}, '%s:wood/timber_frame/%s' % (NS, w), 4), mod)
 
     for r in ROCKS:
         # rubble supports: mortared loose rock
@@ -200,12 +207,11 @@ def main():
         lang['block.%s.rock.rubble_beam.%s' % (NS, r)] = '%s Rubble Beam' % title(r)
         lang['item.%s.rock.rubble_support.%s' % (NS, r)] = '%s Rubble Support' % title(r)
         recipe('crafting/rock/rubble_support/' + r, {
-            'type': 'tfc:advanced_shaped_crafting', 'category': 'building', 'input_column': 0,
-            'pattern': ['AB', 'AC', 'AC'],
-            'key': {'A': [{'item': 'tfc:rock/loose/' + r}, {'item': 'tfc:rock/mossy_loose/' + r}],
-                    'B': {'tag': 'c:tools/chisel'}, 'C': {'item': 'tfc:mortar'}},
-            'remainder': {'modifiers': [{'type': 'tfc:damage_crafting_remainder'}]},
-            'result': {'id': '%s:rock/rubble_support/%s' % (NS, r), 'count': 8}})
+            'type': 'tfc:damage_inputs_shaped_crafting',
+            'recipe': {'type': 'minecraft:crafting_shaped', 'pattern': ['AB', 'AC', 'AC'],
+                       'key': {'A': [{'item': 'tfc:rock/loose/' + r}, {'item': 'tfc:rock/mossy_loose/' + r}],
+                               'B': {'tag': 'tfc:chisels'}, 'C': {'item': 'tfc:mortar'}},
+                       'result': {'item': '%s:rock/rubble_support/%s' % (NS, r), 'count': 8}}})
 
         smooth = 'tfc:block/rock/smooth/%s' % r
         bricks = 'tfc:block/rock/bricks/%s' % r
@@ -255,10 +261,10 @@ def main():
     support['steel_truss'].append('%s:steel_truss' % NS)
     pick += ['%s:%s' % (NS, x) for x in ['wrought_iron_post', 'wrought_iron_girder', 'steel_post', 'steel_truss',
                                          'steel_truss_shoe', 'roman_concrete_vault']]
-    recipe('anvil/wrought_iron_girder', anvil('c:double_sheets/wrought_iron', '%s:wrought_iron_girder' % NS, 2,
+    recipe('anvil/wrought_iron_girder', anvil('forge:double_sheets/wrought_iron', '%s:wrought_iron_girder' % NS, 2,
                                               ['hit_last', 'bend_second_last', 'punch_not_last'], 3))
-    recipe('anvil/steel_truss', anvil('c:double_sheets/steel', '%s:steel_truss' % NS, 2, ['hit_last', 'bend_not_last', 'draw_not_last'], 4))
-    recipe('anvil/steel_truss_shoe', anvil('c:double_ingots/steel', '%s:steel_truss_shoe' % NS, 1,
+    recipe('anvil/steel_truss', anvil('forge:double_sheets/steel', '%s:steel_truss' % NS, 2, ['hit_last', 'bend_not_last', 'draw_not_last'], 4))
+    recipe('anvil/steel_truss_shoe', anvil('forge:double_ingots/steel', '%s:steel_truss_shoe' % NS, 1,
                                            ['hit_last', 'upset_not_last', 'punch_not_last'], 4))
 
     # Roman concrete
@@ -284,20 +290,20 @@ def main():
     write(t + 'models/block/roman_concrete_vault.json', model('block/cube_all', all='%s:block/roman_concrete_vault' % NS))
     write(t + 'blockstates/roman_concrete_vault.json', {'variants': {'': {'model': '%s:block/roman_concrete_vault' % NS}}})
     write(t + 'models/item/roman_concrete_vault.json', {'parent': '%s:block/roman_concrete_vault' % NS})
-    write('data/%s/loot_table/blocks/roman_concrete_vault.json' % NS, {'type': 'minecraft:block', 'pools': []})
+    write('data/%s/loot_tables/blocks/roman_concrete_vault.json' % NS, {'type': 'minecraft:block', 'pools': []})
     support['roman_concrete_vault'].append('%s:roman_concrete_vault' % NS)
     write(t + 'models/block/fluid/roman_concrete.json', {'textures': {'particle': '%s:block/roman_concrete_still' % NS}})
     write(t + 'blockstates/fluid/roman_concrete.json', {'variants': {'': {'model': '%s:block/fluid/roman_concrete' % NS}}})
     write(t + 'models/item/concrete_mix.json', model('item/generated', layer0='%s:item/concrete_mix' % NS))
     write(t + 'models/item/roman_concrete_bucket.json', model('item/generated', layer0='%s:item/roman_concrete_bucket' % NS))
-    recipe('crafting/formwork', shaped(['LLL', 'S S'], {'L': {'tag': 'tfc:lumber'}, 'S': {'tag': 'c:rods/wooden'}}, '%s:formwork' % NS, 2))
+    recipe('crafting/formwork', shaped(['LLL', 'S S'], {'L': {'tag': 'tfc:lumber'}, 'S': {'tag': 'forge:rods/wooden'}}, '%s:formwork' % NS, 2))
     recipe('crafting/concrete_mix', {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [
-        {'item': 'tfc:mortar'}, {'item': 'tfc:powder/lime'}, {'tag': '%s:pozzolana' % NS}, {'tag': 'c:sands'}],
-        'result': {'id': '%s:concrete_mix' % NS, 'count': 2}})
+        {'item': 'tfc:mortar'}, {'item': 'tfc:powder/lime'}, {'tag': '%s:pozzolana' % NS}, {'tag': 'forge:sand'}],
+        'result': {'item': '%s:concrete_mix' % NS, 'count': 2}})
     recipe('barrel/roman_concrete', {'type': 'tfc:barrel_instant',
-                                     'input_item': {'item': '%s:concrete_mix' % NS, 'count': 1},
-                                     'input_fluid': {'fluid': 'minecraft:water', 'amount': 250},
-                                     'output_fluid': {'id': '%s:roman_concrete' % NS, 'amount': 250}})
+                                     'input_item': {'ingredient': {'item': '%s:concrete_mix' % NS}, 'count': 1},
+                                     'input_fluid': {'ingredient': 'minecraft:water', 'amount': 250},
+                                     'output_fluid': {'fluid': '%s:roman_concrete' % NS, 'amount': 250}})
 
     # TFC support data: reach of each supporting block (TFC's own format and loader)
     reach = {'rubble_beam': (2, 2, 4), 'timber_frame_beam': (2, 2, 5), 'masonry_arch': (3, 2, 5),
@@ -310,10 +316,10 @@ def main():
         # TFC's support loader ignores neoforge:conditions, so addon woods go in a built-in datapack that
         # FirmaFulcra enables only when that addon is installed (resourcepacks/compat_<mod>)
         prefix = '' if mod is None else 'resourcepacks/compat_%s/' % mod
-        write(prefix + 'data/%s/tfc/support/%s.json' % (NS, name), {'ingredient': blocks, 'support_up': up,
+        write(prefix + 'data/%s/tfc/supports/%s.json' % (NS, name), {'ingredient': blocks, 'support_up': up,
                                                                     'support_down': down, 'support_horizontal': hor})
         if mod:
-            write('resourcepacks/compat_%s/pack.mcmeta' % mod, {'pack': {'pack_format': 48,
+            write('resourcepacks/compat_%s/pack.mcmeta' % mod, {'pack': {'pack_format': 15,
                   'description': 'Firma Fulcra support data for %s woods' % mod}})
         all_supports += blocks if mod is None else [{'id': b, 'required': False} for b in blocks]
 
@@ -326,13 +332,13 @@ def main():
         write('data/%s/%s/support_kind/%s.json' % (NS, NS, k), v)
 
     # tags
-    write('data/minecraft/tags/block/mineable/axe.json', {'values': axe})
-    write('data/minecraft/tags/block/mineable/pickaxe.json', {'values': pick})
-    write('data/%s/tags/block/supports.json' % NS, {'values': all_supports})
-    write('data/%s/tags/item/pozzolana.json' % NS, {'values': ['tfc:powder/wood_ash']})
-    write('data/%s/tags/fluid/roman_concrete.json' % NS, {'values': ['%s:roman_concrete' % NS]})
+    write('data/minecraft/tags/blocks/mineable/axe.json', {'values': axe})
+    write('data/minecraft/tags/blocks/mineable/pickaxe.json', {'values': pick})
+    write('data/%s/tags/blocks/supports.json' % NS, {'values': all_supports})
+    write('data/%s/tags/items/pozzolana.json' % NS, {'values': ['tfc:powder/wood_ash']})
+    write('data/%s/tags/fluids/roman_concrete.json' % NS, {'values': ['%s:roman_concrete' % NS]})
     for tag in ['usable_in_barrel', 'usable_in_wooden_bucket', 'usable_in_red_steel_bucket', 'usable_in_blue_steel_bucket']:
-        write('data/tfc/tags/fluid/%s.json' % tag, {'replace': False, 'values': ['%s:roman_concrete' % NS]})
+        write('data/tfc/tags/fluids/%s.json' % tag, {'replace': False, 'values': ['%s:roman_concrete' % NS]})
 
     with open(os.path.join(os.path.dirname(__file__), 'lang_static.json'), encoding='utf-8') as f:
         lang.update(json.load(f))

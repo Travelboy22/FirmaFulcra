@@ -1,6 +1,6 @@
 package dev.travelboy.firmafulcra.compat.jade;
 
-import net.dries007.tfc.util.data.Support;
+import net.dries007.tfc.util.Support;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -55,7 +55,7 @@ public class FFJadePlugin implements IWailaPlugin {
             tooltip.add(kind.displayName().copy().withStyle(ChatFormatting.GOLD));
             Support s = Support.get(accessor.getBlockState());
             if (s != null) {
-                tooltip.add(Component.translatable("firmafulcra.tooltip.reach", s.supportUp(), s.supportDown(), s.supportHorizontal()));
+                tooltip.add(Component.translatable("firmafulcra.tooltip.reach", s.getSupportUp(), s.getSupportDown(), s.getSupportHorizontal()));
             }
             if (stats.span() > 0 && !(block instanceof dev.travelboy.firmafulcra.block.ColumnBlock) && !(block instanceof dev.travelboy.firmafulcra.block.CapitalBlock)) {
                 tooltip.add(stats.spanWithShoes() > stats.span()

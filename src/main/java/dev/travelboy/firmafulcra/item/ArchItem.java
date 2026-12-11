@@ -57,7 +57,7 @@ public class ArchItem extends Item {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level level, List<Component> lines, TooltipFlag flag) {
         SupportTooltips.add(lines, Kind.MASONRY_ARCH.stats(), arch.get(), false, true);
         lines.add(Component.translatable("firmafulcra.tooltip.pier_height", Kind.MASONRY_ARCH.stats().postHeight())
             .withStyle(net.minecraft.ChatFormatting.GRAY));

@@ -2,7 +2,7 @@ package dev.travelboy.firmafulcra.item;
 
 import java.util.List;
 
-import net.dries007.tfc.util.data.Support;
+import net.dries007.tfc.util.Support;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
@@ -36,7 +36,7 @@ public final class SupportTooltips {
         if (supportBlock == null) return;
         Support s = Support.get(supportBlock.defaultBlockState());
         if (s != null) {
-            lines.add(Component.translatable("firmafulcra.tooltip.reach", s.supportUp(), s.supportDown(), s.supportHorizontal())
+            lines.add(Component.translatable("firmafulcra.tooltip.reach", s.getSupportUp(), s.getSupportDown(), s.getSupportHorizontal())
                 .withStyle(ChatFormatting.GRAY));
         }
     }

@@ -1,0 +1,27 @@
+{
+  "ingredient": [
+    "firmafulcra:rock/rubble_beam/granite",
+    "firmafulcra:rock/rubble_beam/diorite",
+    "firmafulcra:rock/rubble_beam/gabbro",
+    "firmafulcra:rock/rubble_beam/shale",
+    "firmafulcra:rock/rubble_beam/claystone",
+    "firmafulcra:rock/rubble_beam/limestone",
+    "firmafulcra:rock/rubble_beam/conglomerate",
+    "firmafulcra:rock/rubble_beam/dolomite",
+    "firmafulcra:rock/rubble_beam/chert",
+    "firmafulcra:rock/rubble_beam/chalk",
+    "firmafulcra:rock/rubble_beam/rhyolite",
+    "firmafulcra:rock/rubble_beam/basalt",
+    "firmafulcra:rock/rubble_beam/andesite",
+    "firmafulcra:rock/rubble_beam/dacite",
+    "firmafulcra:rock/rubble_beam/quartzite",
+    "firmafulcra:rock/rubble_beam/slate",
+    "firmafulcra:rock/rubble_beam/phyllite",
+    "firmafulcra:rock/rubble_beam/schist",
+    "firmafulcra:rock/rubble_beam/gneiss",
+    "firmafulcra:rock/rubble_beam/marble"
+  ],
+  "support_up": 2,
+  "support_down": 2,
+  "support_horizontal": 4
+}

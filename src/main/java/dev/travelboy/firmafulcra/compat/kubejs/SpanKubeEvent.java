@@ -1,6 +1,6 @@
 package dev.travelboy.firmafulcra.compat.kubejs;
 
-import dev.latvian.mods.kubejs.event.KubeEvent;
+import dev.latvian.mods.kubejs.event.EventJS;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -16,7 +16,7 @@ import dev.travelboy.firmafulcra.api.SupportSpanEvent;
  * })
  * }</pre>
  */
-public class SpanKubeEvent implements KubeEvent {
+public class SpanKubeEvent extends EventJS {
     private final SupportSpanEvent event;
 
     public SpanKubeEvent(SupportSpanEvent event) {

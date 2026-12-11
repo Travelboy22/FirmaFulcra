@@ -2,7 +2,7 @@ package dev.travelboy.firmafulcra.compat.kubejs;
 
 import java.util.List;
 
-import net.dries007.tfc.util.data.Support;
+import net.dries007.tfc.util.Support;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -62,6 +62,6 @@ public final class FFKubeBindings {
 
     public static int[] reach(BlockState state) {
         Support s = Support.get(state);
-        return s == null ? null : new int[] {s.supportUp(), s.supportDown(), s.supportHorizontal()};
+        return s == null ? null : new int[] {s.getSupportUp(), s.getSupportDown(), s.getSupportHorizontal()};
     }
 }
