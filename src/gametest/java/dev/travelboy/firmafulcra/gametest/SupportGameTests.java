@@ -216,6 +216,7 @@ public class SupportGameTests {
             "formwork refuses other fluids");
         h.succeedWhen(() -> {
             h.assertBlockPresent(FFBlocks.ROMAN_CONCRETE_VAULT.get(), rel);
+            h.assertItemEntityPresent(FFBlocks.FORMWORK.get().asItem());
             // vault reach 4 up, 2 down, 6 around
             if (!supported(h, 22, 10, 22)) throw new net.minecraft.gametest.framework.GameTestAssertException("vault holds 4 up, 6 across");
             if (supported(h, 23, 10, 16)) throw new net.minecraft.gametest.framework.GameTestAssertException("vault reaches 7 across");
@@ -296,5 +297,170 @@ public class SupportGameTests {
         check(h, !supported(h, 6, 10, 10), "custom reach stops at 3 up");
         check(h, supported(h, 6, 5, 10) && !supported(h, 6, 4, 13), "custom reach: 1 down");
         h.succeed();
+    }
+
+    private static java.util.Optional<dev.travelboy.firmafulcra.custom.CustomSupports.Registered> custom(String id) {
+        return dev.travelboy.firmafulcra.custom.CustomSupports.registered().stream()
+            .filter(r -> r.def().id.toString().equals(id)).findFirst();
+    }
+
+    /**
+     * A custom column from run-gametest's config: {@code fftest:test_column}, drums stack to 6, capital reach 5 up,
+     * 1 down, 2 around. Custom drums also carry TFC arches. Passes trivially if the file is absent.
+     */
+    @GameTest(template = T)
+    public static void customColumnFromConfig(GameTestHelper h) {
+        var reg = custom("fftest:test_column");
+        if (reg.isEmpty()) {
+            h.succeed();
+            return;
+        }
+        floor(h);
+        Item drum = reg.get().item().get();
+        Item capital = reg.get().secondItem().get();
+        for (int y = 1; y <= 6; y++) check(h, use(h, drum, 1, new BlockPos(3, y, 4), Direction.UP).consumesAction(), "drum " + y);
+        check(h, use(h, drum, 1, new BlockPos(3, 7, 4), Direction.UP) == InteractionResult.FAIL, "a 7th drum must be refused");
+        check(h, use(h, capital, 1, new BlockPos(3, 7, 4), Direction.UP).consumesAction(), "custom capital");
+        check(h, h.getBlockState(new BlockPos(3, 8, 4)).getBlock() == reg.get().second().get(), "capital at y=8");
+        check(h, supported(h, 5, 13, 6), "custom capital holds 5 up, 2 around");
+        check(h, !supported(h, 6, 13, 4), "custom capital stops at 2 around");
+        check(h, !supported(h, 3, 14, 4), "custom capital stops at 5 up");
+
+        // custom drums as arch piers (gap 7, 3 high)
+        for (int x : new int[] {12, 20}) for (int y = 1; y <= 3; y++) use(h, drum, 1, new BlockPos(x, y, 20), Direction.UP);
+        check(h, use(h, FFItems.ARCH_STONES.get(Rock.GRANITE).get(), 16, new BlockPos(12, 4, 20), Direction.EAST).consumesAction(),
+            "arch on custom piers");
+        check(h, block(h, 16, 4, 20) == FFBlocks.ARCHES.get(Rock.GRANITE).get(), "arch crown on custom piers");
+        h.succeed();
+    }
+
+    /** Breaking a custom post brings its beam down, like the built-in supports. */
+    @GameTest(template = T)
+    public static void customSupportCollapses(GameTestHelper h) {
+        var reg = custom("fftest:iron_brace");
+        if (reg.isEmpty()) {
+            h.succeed();
+            return;
+        }
+        floor(h);
+        Item item = reg.get().item().get();
+        use(h, item, 32, new BlockPos(2, 1, 20), Direction.UP);
+        use(h, item, 32, new BlockPos(8, 1, 20), Direction.UP);
+        check(h, use(h, item, 32, new BlockPos(2, 6, 20), Direction.EAST).consumesAction(), "custom span");
+        Block beam = reg.get().second().get();
+        check(h, block(h, 5, 6, 20) == beam, "custom beam placed");
+        h.getLevel().destroyBlock(h.absolutePos(new BlockPos(2, 2, 20)), true);
+        h.succeedWhen(() -> h.assertBlockNotPresent(beam, new BlockPos(5, 6, 20)));
+    }
+
+    /** Every block of the mod (and of the test's custom supports) has a loot table that drops something. */
+    @GameTest(template = T)
+    public static void everyBlockDrops(GameTestHelper h) {
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        int checked = 0;
+        for (Block b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+            net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
+            if (!id.getNamespace().equals(FirmaFulcra.MOD_ID) && !id.getNamespace().equals("fftest")) continue;
+            // the vault drops nothing on purpose (it is cured stone, not an item); the fluid block is a fluid
+            if (b == FFBlocks.ROMAN_CONCRETE_VAULT.get() || b instanceof net.minecraft.world.level.block.LiquidBlock) continue;
+            checked++;
+            BlockPos abs = h.absolutePos(new BlockPos(1, 2, 1));
+            var drops = Block.getDrops(b.defaultBlockState(), h.getLevel(), abs, null);
+            if (drops.isEmpty()) missing.add(id.toString());
+        }
+        check(h, checked > 100, "only " + checked + " blocks checked");
+        check(h, missing.isEmpty(), "blocks that drop nothing: " + missing);
+        h.succeed();
+    }
+
+    /** Every item of the mod is the result of at least one loaded recipe. */
+    @GameTest(template = T)
+    public static void everyItemHasRecipe(GameTestHelper h) {
+        var access = h.getLevel().registryAccess();
+        Set<Item> made = new java.util.HashSet<>();
+        for (var holder : h.getLevel().getRecipeManager().getRecipes()) {
+            try {
+                ItemStack out = holder.value().getResultItem(access);
+                if (!out.isEmpty()) made.add(out.getItem());
+            } catch (RuntimeException ignored) {
+                // some modded recipes have no fixed result
+            }
+        }
+        java.util.List<String> missing = new java.util.ArrayList<>();
+        for (Item item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
+            net.minecraft.resources.ResourceLocation id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+            if (!id.getNamespace().equals(FirmaFulcra.MOD_ID)) continue;
+            if (item instanceof net.minecraft.world.item.BucketItem) continue;   // filled from a barrel, not crafted
+            if (item == FFBlocks.ROMAN_CONCRETE_VAULT.get().asItem()) continue;   // cured from formwork, not crafted
+            if (!made.contains(item)) missing.add(id.toString());
+        }
+        check(h, missing.isEmpty(), "items with no recipe: " + missing);
+        h.succeed();
+    }
+
+    // ---------- server config options (own batch: they change global settings) ----------
+
+    /** fixSupportDirection: on, a capital (4 up, 2 down) holds 4 up; off, TFC's swapped reading holds only 2 up. */
+    @GameTest(template = T, batch = "config")
+    public static void configFixSupportDirection(GameTestHelper h) {
+        floor(h);
+        for (int y = 1; y <= 3; y++) use(h, FFItems.COLUMNS.get(Rock.GRANITE).get(), 1, new BlockPos(5, y, 5), Direction.UP);
+        check(h, use(h, FFItems.CAPITALS.get(Rock.GRANITE).get(), 1, new BlockPos(5, 4, 5), Direction.UP).consumesAction(), "capital");
+        check(h, block(h, 5, 5, 5) == FFBlocks.CAPITALS.get(Rock.GRANITE).get(), "capital at y=5");
+        var opt = dev.travelboy.firmafulcra.FFConfig.SERVER.fixSupportDirection;
+        boolean was = opt.get();
+        try {
+            opt.set(true);
+            check(h, supported(h, 5, 9, 5), "fix on: capital holds 4 up");
+            opt.set(false);
+            check(h, !supported(h, 5, 9, 5), "fix off: TFC's reading holds only 2 up");
+            check(h, supported(h, 5, 7, 5), "fix off: 2 up still held");
+        } finally {
+            opt.set(was);
+        }
+        h.succeed();
+    }
+
+    /** archFallsWhenOpen false: an opened arch breaks into items instead of falling bricks. */
+    @GameTest(template = T, batch = "config")
+    public static void configArchBreaksWhenOpen(GameTestHelper h) {
+        floor(h);
+        var opt = dev.travelboy.firmafulcra.FFConfig.SERVER.archFallsWhenOpen;
+        boolean was = opt.get();
+        opt.set(false);
+        Item drum = FFItems.COLUMNS.get(Rock.GRANITE).get();
+        for (int x : new int[] {4, 12}) for (int y = 1; y <= 3; y++) use(h, drum, 1, new BlockPos(x, y, 10), Direction.UP);
+        check(h, use(h, FFItems.ARCH_STONES.get(Rock.GRANITE).get(), 16, new BlockPos(4, 4, 10), Direction.EAST).consumesAction(), "arch");
+        h.getLevel().removeBlock(h.absolutePos(new BlockPos(8, 4, 10)), false);
+        h.succeedWhen(() -> {
+            h.assertBlockNotPresent(FFBlocks.ARCHES.get(Rock.GRANITE).get(), new BlockPos(5, 4, 10));
+            h.assertEntityNotPresent(net.minecraft.world.entity.EntityType.FALLING_BLOCK);
+            h.assertItemEntityPresent(FFItems.ARCH_STONES.get(Rock.GRANITE).get());
+            opt.set(was);
+        });
+    }
+
+    /** returnFormwork false: the formwork is used up when the vault cures (true, the default, is checked in romanConcreteVault). */
+    @GameTest(template = T, batch = "config", timeoutTicks = 200)
+    public static void configReturnFormwork(GameTestHelper h) {
+        floor(h);
+        Map<Kind, KindStats> original = new java.util.HashMap<>(KindStatsManager.all());
+        Map<Kind, KindStats> fast = new java.util.HashMap<>(original);
+        fast.put(Kind.ROMAN_CONCRETE, new KindStats(0, 0, 0, 40));
+        KindStatsManager.set(fast);
+        var opt = dev.travelboy.firmafulcra.FFConfig.SERVER.returnFormwork;
+        boolean was = opt.get();
+        opt.set(false);
+        BlockPos keep = new BlockPos(6, 6, 6);
+        for (BlockPos rel : new BlockPos[] {keep}) {
+            h.setBlock(rel, FFBlocks.FORMWORK.get());
+            ((FormworkBlockEntity) h.getBlockEntity(rel)).tank().fill(new FluidStack(FFFluids.ROMAN_CONCRETE.get(), 1000), IFluidHandler.FluidAction.EXECUTE);
+        }
+        h.succeedWhen(() -> {
+            h.assertBlockPresent(FFBlocks.ROMAN_CONCRETE_VAULT.get(), keep);
+            h.assertItemEntityCountIs(FFBlocks.FORMWORK.get().asItem(), keep.below(), 2.0, 0);
+            KindStatsManager.set(original);
+            opt.set(was);
+        });
     }
 }
