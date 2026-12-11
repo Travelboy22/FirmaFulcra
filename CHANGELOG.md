@@ -7,7 +7,7 @@
   - Firma Fulcra registers the blocks and item under the pack's own namespace (span: item `<id>`, blocks `<id>_post`, `<id>_beam`; column: `<id>` and `<id>_capital`) and generates their blockstates, models, English names, loot tables, mineable tags, `#firmafulcra:supports` tag, TFC support data and support kind data in a built-in pack at the bottom of the pack list, so any of it can be overridden. Custom supports collapse, show in the TFC Support Indicator, Jade and EMI, and build like the mod's own.
 - KubeJS events `FirmaFulcraEvents.span` (server, cancellable, `e.kind`, `e.gap`, `e.maxSpan`, `e.from`, `e.to`, `e.player`, `e.level`, `e.setMessage`) and `FirmaFulcraEvents.vaultCured` (server, `e.setReturnsFormwork`).
 - KubeJS binding `FirmaFulcra`: `kinds()`, `customSupports()`, `postHeight(kind)`, `span(kind)`, `spanWithShoes(kind)`, `cureTicks(kind)`, `isSupported(level, pos)`, `reach(blockState)`.
-- Forge 1.20.1 version, for TerraFirmaCraft 3.2. Same content and features as the 1.21.1 version.
+- Forge 1.20.1 version, for TerraFirmaCraft 3.2. Same content and features as the 1.21.1 version, except tuff supports (TerraFirmaCraft 3.2 has no tuff).
 
 ## Changed
 - Support kinds are an open registry instead of a fixed list; kind ids of custom supports are their full `namespace:path`.
