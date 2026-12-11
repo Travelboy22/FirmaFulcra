@@ -208,7 +208,7 @@ def main():
         lang['item.%s.rock.rubble_support.%s' % (NS, r)] = '%s Rubble Support' % title(r)
         recipe('crafting/rock/rubble_support/' + r, {
             'type': 'tfc:damage_inputs_shaped_crafting',
-            'recipe': {'type': 'minecraft:crafting_shaped', 'pattern': ['AB', 'AC', 'AC'],
+            'recipe': {'type': 'minecraft:crafting_shaped', 'pattern': ['ABA', 'CAC'],
                        'key': {'A': [{'item': 'tfc:rock/loose/' + r}, {'item': 'tfc:rock/mossy_loose/' + r}],
                                'B': {'tag': 'tfc:chisels'}, 'C': {'item': 'tfc:mortar'}},
                        'result': {'item': '%s:rock/rubble_support/%s' % (NS, r), 'count': 8}}})

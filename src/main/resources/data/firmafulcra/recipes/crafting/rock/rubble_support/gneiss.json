@@ -3,9 +3,8 @@
   "recipe": {
     "type": "minecraft:crafting_shaped",
     "pattern": [
-      "AB",
-      "AC",
-      "AC"
+      "ABA",
+      "CAC"
     ],
     "key": {
       "A": [
