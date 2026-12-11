@@ -337,6 +337,8 @@ def main():
     write('data/%s/tags/blocks/supports.json' % NS, {'values': all_supports})
     write('data/%s/tags/items/pozzolana.json' % NS, {'values': ['tfc:powder/wood_ash']})
     write('data/%s/tags/fluids/roman_concrete.json' % NS, {'values': ['%s:roman_concrete' % NS]})
+    # TFC 3.2's self test wants fluid blocks to be replaceable
+    write('data/minecraft/tags/blocks/replaceable.json', {'replace': False, 'values': ['%s:fluid/roman_concrete' % NS]})
     for tag in ['usable_in_barrel', 'usable_in_wooden_bucket', 'usable_in_red_steel_bucket', 'usable_in_blue_steel_bucket']:
         write('data/tfc/tags/fluids/%s.json' % tag, {'replace': False, 'values': ['%s:roman_concrete' % NS]})
 

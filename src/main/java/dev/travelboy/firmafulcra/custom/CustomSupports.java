@@ -1,5 +1,11 @@
 package dev.travelboy.firmafulcra.custom;
 
+import net.minecraftforge.registries.RegisterEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.core.registries.Registries;
+import java.util.function.Supplier;
+import java.util.function.Consumer;
 import java.io.IOException;
 import java.io.Reader;
 import java.nio.file.Files;
@@ -36,8 +42,8 @@ import dev.travelboy.firmafulcra.kind.Kind;
 import dev.travelboy.firmafulcra.kind.KindStats;
 
 /**
- * Supports defined by a modpack. Collected once, in the mod's constructor (after KubeJS has loaded its startup
- * scripts), from:
+ * Supports defined by a modpack. Collected once, at the first registry event (Forge constructs mods in parallel,
+ * so this is the first point where KubeJS has certainly run its startup scripts), from:
  * <ol>
  *   <li>JSON files in {@code config/firmafulcra/supports/*.json} (see {@code _example.json.txt} there), and</li>
  *   <li>the KubeJS startup event {@code FirmaFulcraEvents.registerSupports} (only when KubeJS is installed).</li>
@@ -71,13 +77,36 @@ public final class CustomSupports {
         """;
 
     /** A registered custom support: its kind, blocks and items. */
-    public record Registered(CustomSupportDef def, Kind kind, RegistryObject<?> main, RegistryObject<?> second,
-                             RegistryObject<? extends Item> item, RegistryObject<? extends Item> secondItem) {}
+    public record Registered(CustomSupportDef def, Kind kind, Supplier<? extends Block> main, Supplier<? extends Block> second,
+                             Supplier<? extends Item> item, Supplier<? extends Item> secondItem) {}
+
+    /** Filled in when the registry event creates the object. */
+    private static final class Ref<T> implements Supplier<T> {
+        private final String name;
+        private T value;
+
+        Ref(String name) {
+            this.name = name;
+        }
+
+        T set(T v) {
+            value = v;
+            return v;
+        }
+
+        @Override
+        public T get() {
+            if (value == null) throw new IllegalStateException("Custom support object " + name + " is not registered yet");
+            return value;
+        }
+    }
+
+    private record Pending(Consumer<RegisterEvent> blocks, Consumer<RegisterEvent> items) {}
 
     private static final List<CustomSupportDef> DEFS = new ArrayList<>();
     private static final List<Registered> REGISTERED = new ArrayList<>();
-    private static final Map<String, DeferredRegister<net.minecraft.world.level.block.Block>> BLOCKS = new HashMap<>();
-    private static final Map<String, DeferredRegister<net.minecraft.world.item.Item>> ITEMS = new HashMap<>();
+    private static final List<Pending> PENDING = new ArrayList<>();
+    private static boolean collected;
 
     private CustomSupports() {}
 
@@ -95,8 +124,20 @@ public final class CustomSupports {
         DEFS.add(def);
     }
 
-    /** Reads every definition and registers blocks, items and kinds. Call from the mod constructor. */
+    /** Call from the mod constructor: definitions are read and registered during the registry events. */
     public static void load(IEventBus modBus) {
+        modBus.addListener(EventPriority.HIGHEST, CustomSupports::onRegister);
+    }
+
+    private static void onRegister(RegisterEvent event) {
+        collect();
+        if (event.getRegistryKey().equals(Registries.BLOCK)) PENDING.forEach(p -> p.blocks().accept(event));
+        else if (event.getRegistryKey().equals(Registries.ITEM)) PENDING.forEach(p -> p.items().accept(event));
+    }
+
+    private static synchronized void collect() {
+        if (collected) return;
+        collected = true;
         loadJsonFiles();
         if (ModList.get().isLoaded("kubejs")) {
             try {
@@ -108,8 +149,6 @@ public final class CustomSupports {
         for (CustomSupportDef def : DEFS) {
             register(def);
         }
-        BLOCKS.values().forEach(r -> r.register(modBus));
-        ITEMS.values().forEach(r -> r.register(modBus));
         if (!DEFS.isEmpty()) FirmaFulcra.LOGGER.info("Registered {} custom supports: {}", DEFS.size(), DEFS.stream().map(d -> d.id).toList());
     }
 
@@ -167,12 +206,8 @@ public final class CustomSupports {
         return d;
     }
 
-    private static DeferredRegister<net.minecraft.world.level.block.Block> blocks(String ns) {
-        return BLOCKS.computeIfAbsent(ns, n -> DeferredRegister.create(ForgeRegistries.BLOCKS, n));
-    }
-
-    private static DeferredRegister<net.minecraft.world.item.Item> items(String ns) {
-        return ITEMS.computeIfAbsent(ns, n -> DeferredRegister.create(ForgeRegistries.ITEMS, n));
+    private static ResourceLocation rl(String ns, String path) {
+        return new ResourceLocation(ns, path);
     }
 
     private static void register(CustomSupportDef def) {
@@ -181,19 +216,26 @@ public final class CustomSupports {
         KindStats stats = new KindStats(def.postHeight, def.type == CustomSupportDef.Type.SPAN ? def.span : 0, 0, 0);
         Kind kind = Kind.custom(def.id.toString(), stats, def.postMin(), def.postMax(), def.beamBottom(), def.displayNameOrDefault());
         if (def.type == CustomSupportDef.Type.SPAN) {
-            @SuppressWarnings("unchecked")
-            RegistryObject<? extends Item>[] item = new RegistryObject[1];
-            @SuppressWarnings("unchecked")
-            RegistryObject<KindBeamBlock>[] beam = new RegistryObject[1];
-            RegistryObject<KindPostBlock> post = blocks(ns).register(path + "_post", () -> new KindPostBlock(kind, props(def)));
-            beam[0] = blocks(ns).register(path + "_beam", () -> new KindBeamBlock(kind, () -> (Item) item[0].get(), props(def)));
-            item[0] = items(ns).register(path, () -> new SpanSupportItem(post.get(), kind, beam[0], new Item.Properties()));
-            REGISTERED.add(new Registered(def, kind, post, beam[0], item[0], null));
+            Ref<KindPostBlock> post = new Ref<>(def.id + "_post");
+            Ref<KindBeamBlock> beam = new Ref<>(def.id + "_beam");
+            Ref<SpanSupportItem> item = new Ref<>(def.id.toString());
+            PENDING.add(new Pending(e -> {
+                e.register(Registries.BLOCK, rl(ns, path + "_post"), () -> post.set(new KindPostBlock(kind, props(def))));
+                e.register(Registries.BLOCK, rl(ns, path + "_beam"), () -> beam.set(new KindBeamBlock(kind, item::get, props(def))));
+            }, e -> e.register(Registries.ITEM, rl(ns, path), () -> item.set(new SpanSupportItem(post.get(), kind, beam, new Item.Properties())))));
+            REGISTERED.add(new Registered(def, kind, post, beam, item, null));
         } else {
-            RegistryObject<CapitalBlock> capital = blocks(ns).register(path + "_capital", () -> new CapitalBlock(kind, props(def).properties()));
-            RegistryObject<ColumnBlock> drum = blocks(ns).register(path, () -> new ColumnBlock(kind, props(def).properties()));
-            RegistryObject<ColumnItem> drumItem = items(ns).register(path, () -> new ColumnItem(drum.get(), capital.get(), new Item.Properties()));
-            RegistryObject<ColumnItem> capitalItem = items(ns).register(path + "_capital", () -> new ColumnItem(capital.get(), capital.get(), new Item.Properties()));
+            Ref<CapitalBlock> capital = new Ref<>(def.id + "_capital");
+            Ref<ColumnBlock> drum = new Ref<>(def.id.toString());
+            Ref<ColumnItem> drumItem = new Ref<>(def.id.toString());
+            Ref<ColumnItem> capitalItem = new Ref<>(def.id + "_capital");
+            PENDING.add(new Pending(e -> {
+                e.register(Registries.BLOCK, rl(ns, path + "_capital"), () -> capital.set(new CapitalBlock(kind, props(def).properties())));
+                e.register(Registries.BLOCK, rl(ns, path), () -> drum.set(new ColumnBlock(kind, props(def).properties())));
+            }, e -> {
+                e.register(Registries.ITEM, rl(ns, path), () -> drumItem.set(new ColumnItem(drum.get(), capital.get(), new Item.Properties())));
+                e.register(Registries.ITEM, rl(ns, path + "_capital"), () -> capitalItem.set(new ColumnItem(capital.get(), capital.get(), new Item.Properties())));
+            }));
             REGISTERED.add(new Registered(def, kind, drum, capital, drumItem, capitalItem));
         }
     }
