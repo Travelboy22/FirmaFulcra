@@ -200,8 +200,8 @@ def main():
         lang['block.%s.rock.rubble_beam.%s' % (NS, r)] = '%s Rubble Beam' % title(r)
         lang['item.%s.rock.rubble_support.%s' % (NS, r)] = '%s Rubble Support' % title(r)
         recipe('crafting/rock/rubble_support/' + r, {
-            'type': 'tfc:advanced_shaped_crafting', 'category': 'building', 'input_column': 0,
-            'pattern': ['AB', 'AC', 'AC'],
+            'type': 'tfc:advanced_shaped_crafting', 'category': 'building', 'input_row': 0, 'input_column': 1,  # the chisel: TFC damages only this primary input and keeps it
+            'pattern': ['ABA', 'CAC'],
             'key': {'A': [{'item': 'tfc:rock/loose/' + r}, {'item': 'tfc:rock/mossy_loose/' + r}],
                     'B': {'tag': 'c:tools/chisel'}, 'C': {'item': 'tfc:mortar'}},
             'remainder': {'modifiers': [{'type': 'tfc:damage_crafting_remainder'}]},

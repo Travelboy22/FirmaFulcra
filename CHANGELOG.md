@@ -1,3 +1,9 @@
+# Firma Fulcra 1.0.7 for Minecraft 1.21.1 (NeoForge) and 1.20.1 (Forge)
+
+## Fixed
+- Crafting rubble supports on 1.21.1 used up the chisel. The chisel now stays in the grid and loses one point of durability, as on 1.20.1.
+- The rubble support recipe is now laid out rock, chisel, rock over mortar, rock, mortar (same ingredients as before). The field guide on 1.20.1 showed the old layout scrambled.
+
 # Firma Fulcra 1.0.6 for Minecraft 1.21.1 (NeoForge) and 1.20.1 (Forge)
 
 ## New

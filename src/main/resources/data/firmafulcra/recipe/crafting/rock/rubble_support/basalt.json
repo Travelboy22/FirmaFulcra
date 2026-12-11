@@ -1,11 +1,11 @@
 {
   "type": "tfc:advanced_shaped_crafting",
   "category": "building",
-  "input_column": 0,
+  "input_row": 0,
+  "input_column": 1,
   "pattern": [
-    "AB",
-    "AC",
-    "AC"
+    "ABA",
+    "CAC"
   ],
   "key": {
     "A": [

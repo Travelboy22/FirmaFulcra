@@ -463,4 +463,21 @@ public class SupportGameTests {
             opt.set(was);
         });
     }
+
+    /** The rubble recipe keeps the chisel (one point of wear) and uses up the rocks and mortar. */
+    @GameTest(template = T)
+    public static void rubbleRecipeKeepsChisel(GameTestHelper h) {
+        ItemStack rock = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:rock/loose/granite")));
+        ItemStack chisel = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:metal/chisel/copper")));
+        ItemStack mortar = new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("tfc:mortar")));
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(3, 2, java.util.List.of(rock, chisel, rock.copy(), mortar, rock.copy(), mortar.copy()));
+        var found = h.getLevel().getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, h.getLevel());
+        check(h, found.isPresent(), "rubble recipe matches rock, chisel, rock / mortar, rock, mortar");
+        ItemStack out = found.get().value().assemble(input, h.getLevel().registryAccess());
+        check(h, out.getItem() == FFItems.RUBBLE_SUPPORTS.get(Rock.GRANITE).get() && out.getCount() == 8, "makes 8 granite rubble supports");
+        var left = found.get().value().getRemainingItems(input);
+        check(h, left.get(1).getItem() == chisel.getItem() && left.get(1).getDamageValue() == 1, "chisel stays, worn by 1: " + left.get(1));
+        check(h, left.get(0).isEmpty() && left.get(3).isEmpty(), "rocks and mortar are used up");
+        h.succeed();
+    }
 }
